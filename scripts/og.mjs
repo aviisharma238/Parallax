@@ -4,7 +4,7 @@
  * Graph card. The result is committed; run this again when the figures or the
  * card change.
  *
- *   pnpm build && pnpm --filter @hairline/site start     (in one terminal)
+ *   pnpm build && pnpm --filter @parallax/site start     (in one terminal)
  *   node scripts/og.mjs [http://localhost:3000]          (in another)
  */
 import { createRequire } from "node:module";
@@ -20,7 +20,7 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, dev
 try {
   await page.goto(`${base}/og`, { waitUntil: "networkidle" });
 } catch {
-  console.error(`Nothing at ${base}/og. Build and start the site first:\n  pnpm build && pnpm --filter @hairline/site start`);
+  console.error(`Nothing at ${base}/og. Build and start the site first:\n  pnpm build && pnpm --filter @parallax/site start`);
   await browser.close();
   process.exit(1);
 }

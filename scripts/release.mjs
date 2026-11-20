@@ -44,8 +44,8 @@ step("build", "pnpm", ["-w", "build"]);
 step("typecheck (includes the type tests)", "pnpm", ["-w", "typecheck"]);
 step("unit and component tests", "pnpm", ["-w", "test"]);
 /* One suite at a time: run together, the first to fail interrupts the other, and the tail shows the wrong one. */
-step("browser tests, the package's (includes parity with the site)", "pnpm", ["--filter", "@lucasmarkes/hairline", "run", "test:browser"]);
-step("browser tests, the site's", "pnpm", ["--filter", "@hairline/site", "run", "test:browser"]);
+step("browser tests, the package's (includes parity with the site)", "pnpm", ["--filter", "parallax-ui", "run", "test:browser"]);
+step("browser tests, the site's", "pnpm", ["--filter", "@parallax/site", "run", "test:browser"]);
 
 console.log("\n▸ package");
 step("publint --strict", "pnpm", ["exec", "publint", "--strict"], { cwd: PKG });
