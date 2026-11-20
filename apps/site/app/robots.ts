@@ -1,8 +1,29 @@
 import type { MetadataRoute } from "next";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL!;
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://parallaxui.vercel.app";
 
-/** Every crawler may read every page. /og stays open too: its own tag keeps it out of an index, and a crawler has to read the page to see it. */
+/** Every crawler may read every page, explicitly welcoming search engines and AI citation bots. */
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${SITE}/sitemap.xml` };
+  return {
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+      },
+      {
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "Applebot",
+          "GPTBot",
+          "PerplexityBot",
+          "ClaudeBot",
+          "Google-Extended",
+          "CCBot",
+        ],
+        allow: "/",
+      },
+    ],
+    sitemap: `${SITE}/sitemap.xml`,
+  };
 }

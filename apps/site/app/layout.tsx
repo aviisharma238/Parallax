@@ -87,7 +87,7 @@ const jsonLd = {
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "All",
       "url": SITE,
-      "description": "Thirty-three isometric line figures that answer the pointer. Interactive Components. Motion. Depth. SVG, no dependencies.",
+      "description": "Fifty isometric line figures that answer the pointer. Interactive Components. Motion. Depth. SVG, 0 dependencies.",
       "browserRequirements": "Requires JavaScript. Requires HTML5.",
       "softwareVersion": "0.5.1",
       "author": {
@@ -99,6 +99,19 @@ const jsonLd = {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD",
+      },
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": `${SITE}/#code`,
+      "name": "parallax-ui",
+      "programmingLanguage": ["TypeScript", "JavaScript", "React", "SVG"],
+      "codeRepository": "https://github.com/aviisharma238/Parallax",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@type": "Person",
+        "name": "Ayush Sharma",
+        "url": "https://github.com/aviisharma238",
       },
     },
     {
