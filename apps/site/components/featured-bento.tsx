@@ -1,6 +1,6 @@
 "use client";
 
-import { Exploded, Phosphor } from "parallax-ui/react";
+import { Exploded, Keyboard, Phosphor, Terminal } from "parallax-ui/react";
 import { MadeFrame } from "./made-frame";
 
 interface BentoCardProps {
@@ -161,7 +161,31 @@ export function FeaturedBento() {
           <Phosphor play className="w-full h-full" />
         </BentoCard>
 
-        {/* Figure 5: Pipeline & Liftoff */}
+        {/* Figure 5: Mechanical 60% Keyboard */}
+        <BentoCard
+          shelf="Devices & Input"
+          shelfHref="/figures#devices"
+          shelfColor="#ec4899"
+          name="Mechanical 60%"
+          tagline="60 Harmonic Switches"
+          description="Sixty-key tactile board where pressed switches depress with neighbor spring coupling and velocity dissipation."
+        >
+          <Keyboard play className="w-full h-full" />
+        </BentoCard>
+
+        {/* Figure 6: Developer Terminal */}
+        <BentoCard
+          shelf="Coding & Devtools"
+          shelfHref="/figures#coding"
+          shelfColor="#10b981"
+          name="Terminal Shell"
+          tagline="History Line Lift"
+          description="Monospace terminal console scrolling through history buffer with dynamic perspective lift on highlighted lines."
+        >
+          <Terminal play className="w-full h-full" />
+        </BentoCard>
+
+        {/* Figure 7: Pipeline & Liftoff */}
         <BentoCard
           shelf="Coding & Devtools"
           shelfHref="/figures#coding"
@@ -169,6 +193,7 @@ export function FeaturedBento() {
           name="Pipeline Stream"
           tagline="Continuous CI/CD Stages"
           description="Continuous multi-stage delivery pipeline with animated flow beacons and state transitions answering user interaction."
+          className="md:col-span-2 lg:col-span-2"
         >
           <MadeFrame
             src="/skill/hairline-pipeline.html?theme=light&play=1"

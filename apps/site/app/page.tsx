@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { Assembly } from "@/components/assembly";
 import { Footer, Topbar } from "@/components/chrome";
 import { Comparison } from "@/components/comparison";
+import { ComponentGallery } from "@/components/component-gallery";
 import { PreFooterCTA } from "@/components/cta";
 import { FAQ } from "@/components/faq";
 import { FeaturedBento } from "@/components/featured-bento";
@@ -82,7 +83,10 @@ export default function Page() {
         {/* 4. Multi-Component Interactive Live Playground */}
         <LivePlayground />
 
-        {/* 5. Production Use Cases */}
+        {/* 5. Comprehensive Interactive Component Gallery */}
+        <ComponentGallery />
+
+        {/* 6. Production Use Cases */}
         <UseCases />
 
         {/* 6. Comparison Table */}
