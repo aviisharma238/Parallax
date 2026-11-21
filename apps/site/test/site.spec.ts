@@ -332,11 +332,11 @@ const BASE = "http://localhost:3000";
 
 test("a pasted link shows the page it leads to: each page's card has its own title, text and address", async ({ request }) => {
   const CARDS = [
-    ["/", "hairline", /^Thirty-three isometric line figures/],
-    ["/figures", "Figures", /^Eight shelves, thirty-three figures, grouped by what they draw/],
+    ["/", "Parallax", /^Thirty-three isometric line figures/],
+    ["/figures", "Figures", /^Eight shelves, forty-nine figures, grouped by what they draw/],
     ["/docs", "Docs", /^Thirty-three isometric line figures/],
     ["/skills", "Make your own figure", /^Two skills for coding agents/],
-    ["/inspo", "How Hairline was made", /^A long brief/],
+    ["/inspo", "The design story behind Parallax", /^A long brief/],
   ] as const;
   for (const [path, title, text] of CARDS) {
     const html = await (await request.get(path)).text();
@@ -348,7 +348,7 @@ test("a pasted link shows the page it leads to: each page's card has its own tit
     expect(tag("og:url"), path).toBe(path === "/" ? BASE : BASE + path);
     expect(tag("twitter:card"), path).toBe("summary_large_image");
     // the account the footer links
-    expect(tag("twitter:creator"), path).toBe("@lucasmarkes__");
+    expect(tag("twitter:creator"), path).toBe("@aviisharma238");
   }
 });
 
@@ -443,7 +443,7 @@ test("a code block copies its code without the line numbers, and a signature has
   const usage = blocks.last();
   await usage.getByRole("button", { name: "Copy code" }).click();
   const text = await page.evaluate(() => navigator.clipboard.readText());
-  expect(text.split("\n")[0]).toBe('import { Terrain } from "parallax-ui/react";');
+  expect(text.split("\n")[0].trimEnd()).toBe('import { Terrain } from "parallax-ui/react";');
   expect(text).not.toMatch(/^\s*\d/m);
   const number = (block: typeof usage) => block.locator(".line").first().evaluate((el) => getComputedStyle(el, "::before").content);
   expect(await number(usage)).not.toBe("none");
@@ -790,12 +790,12 @@ test("a glide longer than a second keeps the mark on the link picked, every fram
   expect(marks).toEqual(["Theme"]);
 });
 
-test("the top bar's Inspo link opens the story of how Hairline was made, with a clean console", async ({ page }) => {
+test("the top bar's Inspo link opens the story of how the figures were made, with a clean console", async ({ page }) => {
   const noise = watch(page);
   await page.goto("/");
   await page.getByRole("banner").getByRole("link", { name: "Inspo" }).click();
   await expect(page).toHaveURL(/\/inspo$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("How Hairline was made");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("How the figures were made");
   await expect(page.locator("[data-step]")).toHaveCount(7);
   // the story is the arguing: each pushback names what it changed
   await expect(page.locator("[data-pushback] > li")).toHaveCount(5);

@@ -21,14 +21,14 @@ export function PreFooterCTA() {
     <section className="section-deferred mt-36 mb-16" aria-labelledby="cta-heading">
       <div className="relative overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-white via-white to-stone/30 p-8 sm:p-14 text-center shadow-[var(--lift-lg)]">
         <div className="mx-auto max-w-[680px]">
-          <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
+          <span className="text-[11.5px] uppercase tracking-wider text-muted">
             Start Building
           </span>
           <h2
             id="cta-heading"
             className="mt-3 text-[30px] sm:text-[40px] font-normal tracking-tight text-ink"
           >
-            Bring <em className="font-serif italic text-[1.18em]">motion & depth</em> to your next project.
+            Bring <em className="italic">motion & depth</em> to your next project.
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-muted">
             Over fifty isometric line figures with organic spring physics, zero runtime dependencies,
@@ -43,7 +43,7 @@ export function PreFooterCTA() {
                   key={manager}
                   type="button"
                   onClick={() => setPm(manager)}
-                  className={`rounded-t-lg px-3 py-1 font-mono text-[12px] transition-colors ${
+                  className={`rounded-t-lg px-3 py-1 text-[12px] transition-colors ${
                     pm === manager
                       ? "bg-white font-medium text-ink border-t border-x border-line shadow-sm"
                       : "text-muted hover:text-ink"
@@ -54,9 +54,9 @@ export function PreFooterCTA() {
               ))}
             </div>
             <div className="flex items-center justify-between px-4 py-3">
-              <div className="flex items-center gap-2 font-mono text-[13.5px] text-ink overflow-x-auto">
+              <div className="flex items-center gap-2 text-[13.5px] text-ink overflow-x-auto">
                 <span className="text-faint">$</span>
-                <span>{activeCommand}</span>
+                <code className="font-mono">{activeCommand}</code>
               </div>
               <CopyIcon text={activeCommand} label={`Copy ${pm} install command`} />
             </div>

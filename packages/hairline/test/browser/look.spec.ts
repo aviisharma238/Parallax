@@ -37,7 +37,7 @@ function wrote(cwd: string, png: string) {
 }
 /* The examples give no points of their own, so a figure that does is Terrain with these keys added to its hairline({ … }) call. */
 function declaring(keys: string) {
-  const src = readFileSync(SKILL + "examples/terrain.js", "utf8").replace("  range: [1.5, 3, 5],\n", `  range: [1.5, 3, 5],\n${keys}`);
+  const src = readFileSync(SKILL + "examples/terrain.js", "utf8").replace(/  range: \[1\.5, 3, 5\],\r?\n/, `  range: [1.5, 3, 5],\n${keys}`);
   expect(src).toContain(keys);
   return src;
 }

@@ -15,13 +15,13 @@ export function HeroMetrics() {
             key={m.label}
             className="flex flex-col items-center justify-center rounded-xl border border-line bg-white/70 p-4 text-center backdrop-blur-sm shadow-[var(--card)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--lift)]"
           >
-            <span className="font-mono text-[22px] sm:text-[24px] font-semibold tracking-tight text-ink">
+            <span className="text-[22px] sm:text-[24px] font-semibold tracking-tight text-ink">
               {m.value}
             </span>
             <span className="mt-1 text-[12.5px] font-medium text-ink">
               {m.label}
             </span>
-            <span className="mt-0.5 font-mono text-[11px] text-faint">
+            <span className="mt-0.5 text-[11px] text-faint">
               {m.hint}
             </span>
           </div>

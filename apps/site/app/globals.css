@@ -73,7 +73,7 @@ footer a::after { content: ""; position: absolute; inset: -12px -8px; }
 /* under 400px the name and the first link would run together: the version, the item least needed there, goes; under
    360px the links also draw closer, each 7px clear of its neighbours */
 @media (max-width: 399px) { .topbar [data-version] { display: none; } }
-@media (max-width: 359px) { .topbar-link { padding: 0 7px; } .topbar nav { margin-right: -7px; } }
+@media (max-width: 359px) { .topbar-link { padding: 0 5.5px; } .topbar nav { margin-right: -5.5px; } }
 
 .btn {
   display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px;

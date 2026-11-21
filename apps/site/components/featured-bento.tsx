@@ -38,12 +38,12 @@ function BentoCard({
           />
           <a
             href={shelfHref}
-            className="text-[11.5px] font-mono tracking-wide text-muted hover:text-ink transition-colors uppercase"
+            className="text-[11.5px] tracking-wide text-muted hover:text-ink transition-colors uppercase"
           >
             {shelf}
           </a>
         </div>
-        <span className="text-[11px] font-mono text-faint">Interactive Canvas</span>
+        <span className="text-[11px] text-faint">Interactive Canvas</span>
       </div>
 
       {/* Interactive Figure Stage */}
@@ -59,7 +59,7 @@ function BentoCard({
           <h3 className="text-[16px] font-medium tracking-tight text-ink group-hover:text-black">
             {name}
           </h3>
-          <span className="text-[11.5px] font-mono text-muted">{tagline}</span>
+          <span className="text-[11.5px] text-muted">{tagline}</span>
         </div>
         <p className="mt-2 text-[13px] leading-relaxed text-muted">
           {description}
@@ -90,14 +90,14 @@ export function FeaturedBento() {
   return (
     <section className="mt-32" aria-labelledby="featured-bento-heading">
       <div className="flex flex-col items-center text-center">
-        <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
+        <span className="text-[11.5px] uppercase tracking-wider text-muted">
           Curated Showcase
         </span>
         <h2
           id="featured-bento-heading"
           className="mt-2 text-[28px] md:text-[34px] font-normal tracking-tight text-ink"
         >
-          Kinetic depth, drawn with <em className="font-serif italic text-[1.15em]">precision</em>.
+          Kinetic depth, drawn with <em className="italic">precision</em>.
         </h2>
         <p className="mt-3 max-w-[620px] text-[14.5px] leading-relaxed text-muted">
           Every figure calculates harmonic velocity, edge clipping, and isometric perspective

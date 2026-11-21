@@ -465,14 +465,14 @@ export function LivePlayground() {
   return (
     <section className="section-deferred mt-32" aria-labelledby="playground-heading">
       <div className="flex flex-col items-center text-center">
-        <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
+        <span className="text-[11.5px] uppercase tracking-wider text-muted">
           Hands-On Sandbox
         </span>
         <h2
           id="playground-heading"
           className="mt-2 text-[28px] md:text-[34px] font-normal tracking-tight text-ink"
         >
-          Inspect, tune, and <em className="font-serif italic text-[1.15em]">integrate</em>.
+          Inspect, tune, and <em className="italic">integrate</em>.
         </h2>
         <p className="mt-3 max-w-[620px] text-[14.5px] leading-relaxed text-muted">
           Switch between 12 interactive figures, test responsiveness across varying spring intensities,
@@ -515,7 +515,7 @@ export function LivePlayground() {
               >
                 <span>{fig.name}</span>
                 <span
-                  className={`text-[10.5px] font-mono ${
+                  className={`text-[10.5px] ${
                     isSelected ? "text-stone/70" : "text-faint"
                   }`}
                 >
@@ -537,7 +537,7 @@ export function LivePlayground() {
                 <button
                   type="button"
                   onClick={() => setFrameworkTab("react")}
-                  className={`rounded-md px-3 py-1.5 text-[12.5px] font-mono transition-colors ${
+                  className={`rounded-md px-3 py-1.5 text-[12.5px] transition-colors ${
                     frameworkTab === "react"
                       ? "bg-white font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.05)] border border-line"
                       : "text-muted hover:text-ink"
@@ -548,7 +548,7 @@ export function LivePlayground() {
                 <button
                   type="button"
                   onClick={() => setFrameworkTab("vanilla")}
-                  className={`rounded-md px-3 py-1.5 text-[12.5px] font-mono transition-colors ${
+                  className={`rounded-md px-3 py-1.5 text-[12.5px] transition-colors ${
                     frameworkTab === "vanilla"
                       ? "bg-white font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.05)] border border-line"
                       : "text-muted hover:text-ink"
@@ -559,7 +559,7 @@ export function LivePlayground() {
                 <button
                   type="button"
                   onClick={() => setFrameworkTab("cli")}
-                  className={`rounded-md px-3 py-1.5 text-[12.5px] font-mono transition-colors ${
+                  className={`rounded-md px-3 py-1.5 text-[12.5px] transition-colors ${
                     frameworkTab === "cli"
                       ? "bg-white font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.05)] border border-line"
                       : "text-muted hover:text-ink"
@@ -572,14 +572,12 @@ export function LivePlayground() {
             </div>
 
             {/* Code Body */}
-            <div className="p-5 font-mono text-[13px] leading-relaxed text-[#262626] overflow-x-auto min-h-[260px]">
-              <pre className="m-0">
-                <code>{currentSnippet}</code>
-              </pre>
-            </div>
+            <pre className="m-0 p-5 font-mono text-[13px] leading-relaxed text-[#262626] overflow-x-auto min-h-[260px]">
+              <code>{currentSnippet}</code>
+            </pre>
 
             {/* Code Footer Info */}
-            <div className="border-t border-line px-5 py-3 text-[12px] font-mono text-muted flex items-center justify-between">
+            <div className="border-t border-line px-5 py-3 text-[12px] text-muted flex items-center justify-between">
               <span>TypeScript Included · ESM & CJS</span>
               <span className="text-faint">{activeConfig.name} Props</span>
             </div>
@@ -593,14 +591,14 @@ export function LivePlayground() {
                 <span className="text-[13.5px] font-medium text-ink">
                   {activeConfig.name} Live Stage
                 </span>
-                <span className="text-[11px] font-mono text-muted border border-line px-2 py-0.5 rounded">
+                <span className="text-[11px] text-muted border border-line px-2 py-0.5 rounded">
                   {activeConfig.categoryLabel}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setPlay(!play)}
-                className="font-mono text-[11.5px] text-muted hover:text-ink transition-colors border border-line px-2.5 py-0.5 rounded-full"
+                className="text-[11.5px] text-muted hover:text-ink transition-colors border border-line px-2.5 py-0.5 rounded-full"
               >
                 {play ? "Pause Motion" : "Resume Auto-Play"}
               </button>
@@ -622,7 +620,7 @@ export function LivePlayground() {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="intensity-slider"
-                  className="font-mono text-[12px] text-muted flex items-center gap-2"
+                  className="text-[12px] text-muted flex items-center gap-2"
                 >
                   <span>Spring Intensity</span>
                   <span className="font-semibold text-ink">
@@ -632,7 +630,7 @@ export function LivePlayground() {
                 <button
                   type="button"
                   onClick={() => setIntensity(activeConfig.defaultIntensity)}
-                  className="font-mono text-[11px] text-faint hover:text-ink transition-colors"
+                  className="text-[11px] text-faint hover:text-ink transition-colors"
                 >
                   Reset ({Math.round(activeConfig.defaultIntensity * 100)}%)
                 </button>
@@ -649,7 +647,7 @@ export function LivePlayground() {
                 className="w-full accent-ink cursor-pointer"
               />
 
-              <div className="flex items-center justify-between text-[12px] font-mono bg-stone/50 px-3 py-2 rounded-lg border border-line">
+              <div className="flex items-center justify-between text-[12px] bg-stone/50 px-3 py-2 rounded-lg border border-line">
                 <span className="text-muted">Kinematic Readout:</span>
                 <span className="text-ink font-medium truncate max-w-[220px]">
                   {reads || "ambient idle"}

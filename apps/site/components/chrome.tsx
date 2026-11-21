@@ -14,14 +14,7 @@ export function Topbar() {
   return (
     <header className="topbar">
       <div className="flex items-center gap-2.5">
-        <a href="/" className="flex items-center gap-2 group">
-          <img
-            src="/icon.svg"
-            alt="Parallax"
-            className="h-[22px] w-[22px] rounded-[5px] transition-transform duration-200 group-hover:scale-105"
-          />
-          <span className="topbar-name text-[15px] font-medium tracking-[-0.02em]">Parallax</span>
-        </a>
+        <a href="/" className="topbar-name">Parallax</a>
         <span className="topbar-version" data-version>v{pkg.version}</span>
       </div>
       <nav className="flex items-center">
@@ -39,7 +32,7 @@ export function Footer() {
   return (
     <footer className="mx-auto flex max-w-[1080px] flex-wrap items-baseline gap-x-6 gap-y-6 border-t border-line px-[clamp(18px,5vw,28px)] py-8 text-[13px] text-muted">
       <p>
-        MIT licensed. Parallax by <a className="text-ink font-medium" href="https://aviisharma.vercel.app/">Ayush Sharma</a>
+        Parallax by <a className="text-ink font-medium" href="https://github.com/aviisharma238">Ayush Sharma</a>. Original design by <a className="text-ink font-medium" href="https://lucasmarkes.com">Lucas Marques</a>.
       </p>
       <nav className="flex gap-5 md:ml-auto">
         <a className="text-ink" href={LINKS.github}>GitHub</a>

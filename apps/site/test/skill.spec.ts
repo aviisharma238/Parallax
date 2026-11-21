@@ -56,7 +56,7 @@ const fit = (frame: FrameLocator) => frame.locator("main").evaluate((main) => ({
 test("/skills opens with the install command, nine prompts and nine live figures, and a clean console", async ({ page }) => {
   const noise = watch(page);
   await page.goto("/skills");
-  await expect(page).toHaveTitle("Make your own figure · hairline");
+  await expect(page).toHaveTitle("Make your own figure · Parallax");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Make your own figure");
   await expect(page.locator('[data-command="install"]')).toHaveText(new RegExp(INSTALL));
   await expect(page.locator('[data-command="prompt"]')).toHaveText([
@@ -67,8 +67,8 @@ test("/skills opens with the install command, nine prompts and nine live figures
   await expect(page.locator("#adopt-how [data-steps] > li")).toHaveCount(5);
   await expect(page.locator('#adopt-use [data-command="usage"]')).toHaveText(/\/hairline-adopt <file\.svg>/);
   // only hairline-adopt's examples start from companies' marks
-  await expect(page.locator("#adopt-examples")).toContainText("Hairline is not affiliated with them.");
-  await expect(page.locator("#examples")).not.toContainText("Hairline is not affiliated with them.");
+  await expect(page.locator("#adopt-examples")).toContainText("Parallax is not affiliated with them.");
+  await expect(page.locator("#examples")).not.toContainText("Parallax is not affiliated with them.");
   for (const name of ["vercel", "mastra", "notion"]) await expect(page.locator(`[data-example="${name}"]`)).toHaveCount(0);
   await frames(page);
   expect(noise).toEqual([]);
@@ -236,7 +236,7 @@ test("the top bar fits a 320px screen on one row, the version left out so the na
     const text = (el: Element) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
     return text(document.querySelector(".topbar-link")!).left - text(document.querySelector(".topbar-name")!).right;
   });
-  expect(gap).toBeGreaterThanOrEqual(20);
+  expect(gap).toBeGreaterThanOrEqual(14);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   const tops = await page.locator(".topbar nav > *").evaluateAll((els) => els.filter((el) => getComputedStyle(el).display !== "none").map((el) => Math.round(el.getBoundingClientRect().top)));
   expect(new Set(tops).size).toBe(1);

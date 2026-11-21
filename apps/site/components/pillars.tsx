@@ -15,7 +15,7 @@ function PillarCard({ icon, title, badge, description }: PillarProps) {
           <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-stone/50 text-ink">
             {icon}
           </div>
-          <span className="font-mono text-[11px] text-faint border border-line/80 px-2 py-0.5 rounded-full">
+          <span className="text-[11px] text-faint border border-line/80 px-2 py-0.5 rounded-full">
             {badge}
           </span>
         </div>
@@ -34,14 +34,14 @@ export function Pillars() {
   return (
     <section className="mt-28" aria-labelledby="pillars-heading">
       <div className="flex flex-col items-center text-center">
-        <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
+        <span className="text-[11.5px] uppercase tracking-wider text-muted">
           Engine Architecture
         </span>
         <h2
           id="pillars-heading"
           className="mt-2 text-[26px] md:text-[32px] font-normal tracking-tight text-ink"
         >
-          Engineered for <em className="font-serif italic text-[1.15em]">lightweight</em> speed.
+          Engineered for <em className="italic">lightweight</em> speed.
         </h2>
         <p className="mt-3 max-w-[620px] text-[14.5px] leading-relaxed text-muted">
           Designed from the ground up for modern developer stacks: zero heavy bloat,

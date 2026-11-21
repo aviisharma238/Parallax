@@ -41,14 +41,14 @@ export function UseCases() {
   return (
     <section className="section-deferred mt-32" aria-labelledby="use-cases-heading">
       <div className="flex flex-col items-center text-center">
-        <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
+        <span className="text-[11.5px] uppercase tracking-wider text-muted">
           Design Applications
         </span>
         <h2
           id="use-cases-heading"
           className="mt-2 text-[28px] md:text-[34px] font-normal tracking-tight text-ink"
         >
-          Built for <em className="font-serif italic text-[1.15em]">high-craft</em> interfaces.
+          Built for <em className="italic">high-craft</em> interfaces.
         </h2>
         <p className="mt-3 max-w-[620px] text-[14.5px] leading-relaxed text-muted">
           From developer landing pages to complex data platforms, Parallax brings depth and motion
@@ -64,10 +64,10 @@ export function UseCases() {
           >
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-line">
-                <span className="font-mono text-[11px] font-medium text-ink bg-stone/70 border border-line px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                <span className="text-[11px] font-medium text-ink bg-stone/70 border border-line px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                   {uc.badge}
                 </span>
-                <span className="text-[12px] font-mono text-faint">
+                <span className="text-[12px] text-faint">
                   Production Pattern
                 </span>
               </div>
@@ -88,7 +88,7 @@ export function UseCases() {
                 {uc.figures.map((fig) => (
                   <span
                     key={fig}
-                    className="rounded bg-stone/60 px-2 py-0.5 font-mono text-[11px] text-muted border border-line/40"
+                    className="rounded bg-stone/60 px-2 py-0.5 text-[11px] text-muted border border-line/40"
                   >
                     {fig}
                   </span>

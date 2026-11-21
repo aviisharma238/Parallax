@@ -28,51 +28,48 @@ export default function Page() {
     <>
       <Topbar />
       <main className="mx-auto max-w-[1080px] px-[clamp(18px,5vw,28px)] pb-24 pt-[clamp(40px,7vh,80px)]">
+        {/* Eyebrow Release Badge */}
+        <div className="mb-4 flex justify-center">
+          <a
+            href="/figures"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-stone/60 px-3.5 py-1 text-[12px] text-muted transition-colors hover:bg-stone hover:text-ink"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+            <code>v{pkg.version}</code>
+            <span className="text-faint">·</span>
+            <span>50+ Isometric Figures</span>
+            <span className="text-faint">·</span>
+            <span>0 Dependencies</span>
+          </a>
+        </div>
+
         {/* 1. Hero Section */}
         <section aria-labelledby="parallax-hero" className="hero-rise grid grid-cols-[minmax(0,1fr)] justify-items-center text-center">
-          {/* Eyebrow Release Badge */}
-          <div style={at(0)} className="mb-4">
-            <a
-              href="/figures"
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-stone/60 px-3.5 py-1 text-[12px] font-mono text-muted transition-colors hover:bg-stone hover:text-ink"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-ink" />
-              <span>v{pkg.version}</span>
-              <span className="text-faint">·</span>
-              <span>50+ Isometric Figures</span>
-              <span className="text-faint">·</span>
-              <span>0 Dependencies</span>
-            </a>
-          </div>
-
-          <h1 id="parallax-hero" className="hero-title" style={at(1)}>
+          <h1 id="parallax-hero" className="hero-title" style={at(0)}>
             Line drawings that <em>answer</em> the pointer.
           </h1>
-          <p className="hero-sub" style={at(2)}>
+          <p className="hero-sub" style={at(1)}>
             {cap(COUNT)} isometric figures for the modern web. Interactive Components. Motion. Depth.
           </p>
 
-          <div className="hero-get" style={at(3)}>
+          <div className="hero-get" style={at(2)}>
             <Install commands={install(SITE)} />
-            <a className="btn btn-primary press" href="/figures">
-              Browse Figures →
-            </a>
-            <a className="btn press" href="/docs">
-              Get Started
+            <a className="btn btn-primary press" href="/docs">
+              Get started
             </a>
           </div>
 
-          <p className="hero-skill" style={at(4)}>
+          <p className="hero-skill" style={at(3)}>
             <SkillLink />
           </p>
 
-          <div className="hero-art" style={at(5)}>
+          <div className="hero-art" style={at(4)}>
             <Assembly />
           </div>
-
-          {/* Hero Performance & Architecture Metrics */}
-          <HeroMetrics />
         </section>
+
+        {/* Hero Performance & Architecture Metrics */}
+        <HeroMetrics />
 
         {/* 2. Curated Bento Grid Showcase */}
         <FeaturedBento />

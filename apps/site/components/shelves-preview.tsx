@@ -62,14 +62,14 @@ export function ShelvesPreview() {
   return (
     <section className="section-deferred mt-28" aria-labelledby="shelves-heading">
       <div className="flex flex-col items-center text-center">
-        <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
+        <span className="text-[11.5px] uppercase tracking-wider text-muted">
           Catalog Architecture
         </span>
         <h2
           id="shelves-heading"
           className="mt-2 text-[26px] md:text-[32px] font-normal tracking-tight text-ink"
         >
-          Organized across <em className="font-serif italic text-[1.15em]">domain shelves</em>.
+          Organized across <em className="italic">domain shelves</em>.
         </h2>
         <p className="mt-3 max-w-[620px] text-[14.5px] leading-relaxed text-muted">
           Over 50 figures categorized by function: from tactile micro-interactions to mechanical
@@ -96,7 +96,7 @@ export function ShelvesPreview() {
                     {cat.title}
                   </h3>
                 </div>
-                <span className="font-mono text-[11px] text-faint border border-line/80 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] text-faint border border-line/80 px-2 py-0.5 rounded-full">
                   {cat.badge}
                 </span>
               </div>
@@ -109,7 +109,7 @@ export function ShelvesPreview() {
               {cat.figures.map((fig) => (
                 <span
                   key={fig}
-                  className="rounded bg-stone/70 px-2 py-0.5 font-mono text-[11px] text-muted group-hover:bg-stone group-hover:text-ink transition-colors"
+                  className="rounded bg-stone/70 px-2 py-0.5 text-[11px] text-muted group-hover:bg-stone group-hover:text-ink transition-colors"
                 >
                   {fig}
                 </span>

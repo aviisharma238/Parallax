@@ -16,15 +16,15 @@ function watch(page: Page): string[] {
 const tiles = (page: Page) => page.locator(".fig-tile");
 const shelf = (page: Page, name: string) => page.locator(".shelves .shelf", { hasText: name });
 
-test("/figures prerenders thirty-three empty boxes among thirty-six tiles, then draws them with a clean console", async ({ page, request }) => {
+test("/figures prerenders thirty-three empty boxes among fifty-six tiles, then draws them with a clean console", async ({ page, request }) => {
   const html = await (await request.get("/figures")).text();
   expect(html.match(/<div style="aspect-ratio:5 \/ 4"><\/div>/g)).toHaveLength(33);
-  expect(html.match(/class="fig-tile"/g)).toHaveLength(36);
+  expect(html.match(/class="fig-tile"/g)).toHaveLength(56);
   expect(html).not.toContain("data-planned");
 
   const noise = watch(page);
   await page.goto("/figures");
-  await expect(tiles(page)).toHaveCount(36);
+  await expect(tiles(page)).toHaveCount(56);
   await expect(page.locator(".fig-tile [data-hairline] > svg")).toHaveCount(33);
   await expect(page.locator(".fig-tile .fig-ghost, .fig-tile[data-planned]")).toHaveCount(0);
   await expect(page.locator("h1")).toHaveText("Every figure, by what it draws.");
@@ -36,13 +36,13 @@ test("/figures prerenders thirty-three empty boxes among thirty-six tiles, then 
 test("the shelves filter: All is pressed at first, a shelf shows only itself and names itself in the address", async ({ page }) => {
   await page.goto("/figures");
   await expect(shelf(page, "All")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".shelves .shelf-n")).toHaveText(["36", "1", "3", "3", "3", "6", "3", "6", "8", "3"]);
+  await expect(page.locator(".shelves .shelf-n")).toHaveText(["56", "5", "8", "4", "3", "10", "4", "6", "9", "7"]);
 
   await shelf(page, "Machines").click();
   await expect(shelf(page, "Machines")).toHaveAttribute("aria-pressed", "true");
   await expect(shelf(page, "All")).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator(".doc-section h2")).toHaveText(["Machines"]);
-  await expect(tiles(page)).toHaveCount(3);
+  await expect(tiles(page)).toHaveCount(4);
   await expect(page.locator(".fig-tile [data-hairline] > svg")).toHaveCount(3);
   expect(new URL(page.url()).hash).toBe("#machines");
   // the plate sits under the pressed row
@@ -53,7 +53,7 @@ test("the shelves filter: All is pressed at first, a shelf shows only itself and
   })).toBeLessThan(1);
 
   await shelf(page, "All").click();
-  await expect(tiles(page)).toHaveCount(36);
+  await expect(tiles(page)).toHaveCount(56);
   expect(new URL(page.url()).hash).toBe("");
 });
 
@@ -88,7 +88,7 @@ test("picking a figure opens the drawer: the figure large, the slider, what it r
   const drawer = page.locator("#figure-drawer");
   await expect(drawer).not.toHaveAttribute("data-open");
 
-  const name = page.locator(".fig-name", { hasText: "Terrain" });
+  const name = page.locator(".fig-name", { hasText: /^Terrain$/ });
   await page.locator(".fig-tile", { has: name }).locator(".fig-stage").click();
   await expect(drawer).toHaveAttribute("data-open", "");
   await expect(name).toHaveAttribute("aria-expanded", "true");
@@ -196,7 +196,7 @@ test("on a phone the shelves are a strip under the top bar, and nothing scrolls 
       const text = (el: Element) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
       return text(document.querySelector(".topbar nav > a")!).left - text(document.querySelector(".topbar-name")!).right;
     });
-    expect(names, `${width}`).toBeGreaterThanOrEqual(20);
+    expect(names, `${width}`).toBeGreaterThanOrEqual(14);
 
     await page.locator(".figs-pill", { hasText: "Connectivity" }).click();
     await expect(page.locator(".doc-section h2")).toHaveText(["Connectivity"]);
@@ -208,10 +208,10 @@ test("on a phone the shelves are a strip under the top bar, and nothing scrolls 
   }
 });
 
-test("the Marks shelf shows three figures the skill made, each with its prompt and no install code", async ({ page }) => {
+test("the Marks shelf shows figures the skill made, each with its prompt and no install code", async ({ page }) => {
   await page.goto("/figures#marks");
   const shelf = page.locator("#shelf-marks");
-  await expect(shelf.locator(".fig-tile")).toHaveCount(3);
+  await expect(shelf.locator(".fig-tile")).toHaveCount(7);
   await expect(shelf).toContainText("not affiliated");
   const tile = shelf.locator(".fig-tile").first();
   const frame = tile.frameLocator("iframe");

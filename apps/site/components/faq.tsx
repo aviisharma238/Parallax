@@ -44,14 +44,14 @@ export function FAQ() {
   return (
     <section className="section-deferred mt-32" aria-labelledby="faq-heading">
       <div className="flex flex-col items-center text-center">
-        <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
+        <span className="text-[11.5px] uppercase tracking-wider text-muted">
           Questions & Answers
         </span>
         <h2
           id="faq-heading"
           className="mt-2 text-[28px] md:text-[34px] font-normal tracking-tight text-ink"
         >
-          Frequently Asked <em className="font-serif italic text-[1.15em]">Questions</em>.
+          Frequently Asked <em className="italic">Questions</em>.
         </h2>
         <p className="mt-3 max-w-[620px] text-[14.5px] leading-relaxed text-muted">
           Everything you need to know about integrating Parallax into modern production applications.
@@ -70,7 +70,7 @@ export function FAQ() {
                 className="flex w-full items-center justify-between gap-4 p-5 text-left text-[15px] font-medium text-ink hover:text-black transition-colors"
               >
                 <span>{faq.q}</span>
-                <span className="flex-none font-mono text-[18px] text-muted transition-transform duration-200">
+                <span className="flex-none text-[18px] text-muted transition-transform duration-200">
                   {isOpen ? "−" : "+"}
                 </span>
               </button>

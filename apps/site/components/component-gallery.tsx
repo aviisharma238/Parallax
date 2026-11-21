@@ -284,7 +284,7 @@ function GalleryCard({ item }: { item: GalleryItem }) {
   return (
     <article className="group relative flex flex-col justify-between rounded-xl border border-line bg-white p-3.5 shadow-[var(--card)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--lift)]">
       {/* Card Header */}
-      <div className="flex items-center justify-between pb-2.5 border-b border-line text-[11.5px] font-mono">
+      <div className="flex items-center justify-between pb-2.5 border-b border-line text-[11.5px]">
         <div className="flex items-center gap-1.5">
           <span className="font-medium text-ink">{item.name}</span>
           <span className="text-faint">·</span>
@@ -308,10 +308,10 @@ function GalleryCard({ item }: { item: GalleryItem }) {
 
       {/* Real-time Kinematic Readout */}
       <div className="flex items-center justify-between pt-1">
-        <span className="font-mono text-[10.5px] text-faint uppercase tracking-wider">
+        <span className="text-[10.5px] text-faint uppercase tracking-wider">
           {item.badge}
         </span>
-        <span className="font-mono text-[11px] text-ink font-medium truncate max-w-[140px]">
+        <span className="text-[11px] text-ink font-medium truncate max-w-[140px]">
           {readout || "ambient"}
         </span>
       </div>
@@ -321,7 +321,7 @@ function GalleryCard({ item }: { item: GalleryItem }) {
         <span className="text-muted text-[11px] line-clamp-1">{item.summary}</span>
         <a
           href={item.shelfHref}
-          className="ml-1 text-ink hover:underline underline-offset-2 font-mono text-[11px] shrink-0"
+          className="ml-1 text-ink hover:underline underline-offset-2 text-[11px] shrink-0"
         >
           Inspect →
         </a>
@@ -341,14 +341,14 @@ export function ComponentGallery() {
   return (
     <section className="section-deferred mt-32" aria-labelledby="gallery-heading">
       <div className="flex flex-col items-center text-center">
-        <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
+        <span className="text-[11.5px] uppercase tracking-wider text-muted">
           Interactive Library
         </span>
         <h2
           id="gallery-heading"
           className="mt-2 text-[28px] md:text-[34px] font-normal tracking-tight text-ink"
         >
-          Thirty-three isometric figures, <em className="font-serif italic text-[1.15em]">live</em> on your canvas.
+          Thirty-three isometric figures, <em className="italic">live</em> on your canvas.
         </h2>
         <p className="mt-3 max-w-[640px] text-[14.5px] leading-relaxed text-muted">
           Zero third-party graphics engines. Every component is self-contained mathematical SVG with
@@ -377,7 +377,7 @@ export function ComponentGallery() {
               >
                 <span>{cat.label}</span>
                 <span
-                  className={`text-[10.5px] font-mono ${
+                  className={`text-[10.5px] ${
                     isSelected ? "text-ink font-semibold" : "text-faint"
                   }`}
                 >

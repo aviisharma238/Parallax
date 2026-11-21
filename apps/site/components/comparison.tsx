@@ -54,14 +54,14 @@ export function Comparison() {
   return (
     <section className="section-deferred mt-32" aria-labelledby="comparison-heading">
       <div className="flex flex-col items-center text-center">
-        <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
+        <span className="text-[11.5px] uppercase tracking-wider text-muted">
           Architectural Edge
         </span>
         <h2
           id="comparison-heading"
           className="mt-2 text-[28px] md:text-[34px] font-normal tracking-tight text-ink"
         >
-          Why choose <em className="font-serif italic text-[1.15em]">Parallax</em>?
+          Why choose <em className="italic">Parallax</em>?
         </h2>
         <p className="mt-3 max-w-[620px] text-[14.5px] leading-relaxed text-muted">
           Compare Parallax against traditional heavy 3D canvases, baked animations, and brittle CSS.
@@ -90,16 +90,16 @@ export function Comparison() {
                 <td className="py-3.5 px-5 font-medium text-ink whitespace-nowrap">
                   {row.feature}
                 </td>
-                <td className="py-3.5 px-5 font-mono text-[12.5px] font-semibold text-ink bg-stone/40 border-x border-line/60 whitespace-nowrap">
+                <td className="py-3.5 px-5 text-[12.5px] font-semibold text-ink bg-stone/40 border-x border-line/60 whitespace-nowrap">
                   {row.parallax}
                 </td>
-                <td className="py-3.5 px-5 font-mono text-[12px] text-muted whitespace-nowrap">
+                <td className="py-3.5 px-5 text-[12px] text-muted whitespace-nowrap">
                   {row.threejs}
                 </td>
-                <td className="py-3.5 px-5 font-mono text-[12px] text-muted whitespace-nowrap">
+                <td className="py-3.5 px-5 text-[12px] text-muted whitespace-nowrap">
                   {row.lottie}
                 </td>
-                <td className="py-3.5 px-5 font-mono text-[12px] text-muted whitespace-nowrap">
+                <td className="py-3.5 px-5 text-[12px] text-muted whitespace-nowrap">
                   {row.cssOnly}
                 </td>
               </tr>

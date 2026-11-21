@@ -33,14 +33,14 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "rm -rf dist && tsup",
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "clean": "rm -rf dist .turbo",
+    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.turbo', { recursive: true, force: true })\"",
     "test:browser": "playwright test",
     "capture": "node test/parity/capture.mjs",
-    "prepack": "cp ../../README.md ../../LICENSE .",
+    "prepack": "node -e \"fs.copyFileSync('../../README.md', './README.md'); fs.copyFileSync('../../LICENSE', './LICENSE')\"",
     "lint:package": "publint --strict && attw --pack . --profile esm-only",
     "size": "size-limit"
   },
