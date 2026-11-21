@@ -47,7 +47,7 @@ jobs:
           fi
           echo "VERSION=$TAG" >> "$GITHUB_ENV"
           # A version with a pre-release suffix (0.1.0-rc.0) goes to the `next`
-          # dist-tag, so `npm install @lucasmarkes/hairline` never picks it up.
+          # dist-tag, so `npm install parallax-ui` never picks it up.
           case "$TAG" in
             *-*) echo "DIST_TAG=next" >> "$GITHUB_ENV" ;;
             *)   echo "DIST_TAG=latest" >> "$GITHUB_ENV" ;;
@@ -72,7 +72,7 @@ jobs:
         run: |
           STAGING="$(mktemp -d)"
           pnpm -C packages/hairline pack --pack-destination "$STAGING"
-          npm publish "$STAGING/lucasmarkes-hairline-${VERSION}.tgz" --provenance --access public --tag "$DIST_TAG"
+          npm publish "$STAGING/parallax-ui-${VERSION}.tgz" --provenance --access public --tag "$DIST_TAG"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 

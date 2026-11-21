@@ -15,7 +15,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const PKG = "packages/hairline";
-const NAME = "@lucasmarkes/hairline";
+const NAME = "parallax-ui";
 const STATIC = process.argv.includes("--static");
 
 let failures = 0;
@@ -23,7 +23,7 @@ const fail = (msg) => { failures++; console.error(`  ✗ ${msg}`); };
 const pass = (msg) => console.log(`  ✓ ${msg}`);
 const note = (msg) => console.log(`  – ${msg}`);
 const check = (ok, good, bad) => (ok ? pass(good) : fail(bad));
-const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", stdio: "pipe", ...opts });
+const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", stdio: "pipe", shell: process.platform === "win32", ...opts });
 /** Runs a step and reports it; on failure prints the end of what the command said. */
 function step(label, cmd, args, opts) {
   try { run(cmd, args, opts); pass(label); return true; }
@@ -53,13 +53,13 @@ step("are the types wrong (esm-only)", "pnpm", ["exec", "attw", "--pack", ".", "
 step("size budgets", "pnpm", ["exec", "size-limit"], { cwd: PKG });
 
 console.log("\n▸ tarball");
-const staging = mkdtempSync(join(tmpdir(), "hairline-release-"));
+const staging = mkdtempSync(join(tmpdir(), "parallax-release-"));
 step("pnpm pack", "pnpm", ["pack", "--pack-destination", staging], { cwd: PKG });
 const tgz = readdirSync(staging).filter((f) => f.endsWith(".tgz")).map((f) => join(staging, f))[0];
 let version = "";
 if (!tgz) fail("no tarball was written");
 else {
-  const files = run("tar", ["-tzf", tgz]).trim().split("\n").map((f) => f.replace(/^package\//, ""));
+  const files = run("tar", ["-tzf", tgz]).trim().split(/\r?\n/).map((f) => f.trim().replace(/^package\//, ""));
   const manifest = JSON.parse(run("tar", ["-xzOf", tgz, "package/package.json"]));
   const text = (file) => run("tar", ["-xzOf", tgz, `package/${file}`]);
   version = manifest.version;
@@ -80,7 +80,7 @@ else {
   check(manifest.sideEffects === false, "sideEffects: false", "sideEffects must be false");
   check(manifest.type === "module", "type: module", 'type must be "module"');
   check(manifest.publishConfig?.access === "public", "publishConfig.access = public", 'publishConfig.access must be "public"');
-  check(manifest.repository?.url?.includes("github.com/lucasmarkes/hairline") && manifest.repository?.directory === PKG,
+  check(manifest.repository?.url?.includes("github.com/aviisharma238/Parallax") && manifest.repository?.directory === PKG,
     "repository points at the package's directory", "repository.url and repository.directory must point at packages/hairline: provenance compares them with the workflow's repository");
   check(!!manifest.homepage && !!manifest.bugs?.url, "homepage and bugs", "homepage and bugs.url are missing");
 
@@ -113,7 +113,7 @@ else {
   let whoami = "";
   try { whoami = run("npm", ["whoami"]).trim(); } catch { /* not logged in */ }
   if (!whoami) note("not logged in to npm: the scope is unverified (the publish workflow uses NPM_TOKEN)");
-  else check(whoami === "lucasmarkes", "logged in as the scope's owner", `logged in as ${whoami}, and the scope is @lucasmarkes`);
+  else check(whoami === "aviisharma238", "logged in as the package owner", `logged in as ${whoami}`);
   try {
     const res = await fetch(`https://registry.npmjs.org/${NAME.replace("/", "%2f")}`, { signal: AbortSignal.timeout(15_000) });
     if (res.status === 404) pass(`${NAME} is unclaimed on the registry`);
