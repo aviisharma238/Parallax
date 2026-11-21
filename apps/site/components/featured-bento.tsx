@@ -4,13 +4,13 @@ import { Exploded, Phosphor } from "parallax-ui/react";
 import { MadeFrame } from "./made-frame";
 
 interface BentoCardProps {
-  id: string;
   shelf: string;
   shelfHref: string;
   shelfColor: string;
   name: string;
   tagline: string;
   description: string;
+  className?: string;
   children: React.ReactNode;
 }
 
@@ -21,10 +21,13 @@ function BentoCard({
   name,
   tagline,
   description,
+  className = "",
   children,
 }: BentoCardProps) {
   return (
-    <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white p-5 shadow-[var(--card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--lift-lg)]">
+    <article
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white p-5 shadow-[var(--card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--lift-lg)] ${className}`}
+    >
       {/* Top Shelf Bar */}
       <div className="flex items-center justify-between pb-3 border-b border-line">
         <div className="flex items-center gap-2">
@@ -35,12 +38,12 @@ function BentoCard({
           />
           <a
             href={shelfHref}
-            className="text-[12px] font-mono tracking-wide text-muted hover:text-ink transition-colors uppercase"
+            className="text-[11.5px] font-mono tracking-wide text-muted hover:text-ink transition-colors uppercase"
           >
             {shelf}
           </a>
         </div>
-        <span className="text-[11px] font-mono text-faint">Live Stage</span>
+        <span className="text-[11px] font-mono text-faint">Interactive Canvas</span>
       </div>
 
       {/* Interactive Figure Stage */}
@@ -56,7 +59,7 @@ function BentoCard({
           <h3 className="text-[16px] font-medium tracking-tight text-ink group-hover:text-black">
             {name}
           </h3>
-          <span className="text-[12px] font-mono text-muted">{tagline}</span>
+          <span className="text-[11.5px] font-mono text-muted">{tagline}</span>
         </div>
         <p className="mt-2 text-[13px] leading-relaxed text-muted">
           {description}
@@ -66,7 +69,7 @@ function BentoCard({
             href={shelfHref}
             className="inline-flex items-center gap-1 hover:underline underline-offset-4"
           >
-            Explore in {shelf} catalog
+            Inspect in {shelf}
             <svg
               className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
               fill="none"
@@ -85,14 +88,14 @@ function BentoCard({
 
 export function FeaturedBento() {
   return (
-    <section className="mt-28" aria-labelledby="featured-bento-heading">
+    <section className="mt-32" aria-labelledby="featured-bento-heading">
       <div className="flex flex-col items-center text-center">
         <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
           Curated Showcase
         </span>
         <h2
           id="featured-bento-heading"
-          className="mt-2 text-[26px] md:text-[32px] font-normal tracking-tight text-ink"
+          className="mt-2 text-[28px] md:text-[34px] font-normal tracking-tight text-ink"
         >
           Kinetic depth, drawn with <em className="font-serif italic text-[1.15em]">precision</em>.
         </h2>
@@ -102,16 +105,16 @@ export function FeaturedBento() {
         </p>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Figure 1: Terrain v2 */}
+      <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Figure 1: Terrain v2 (Featured prominent card) */}
         <BentoCard
-          id="terrain-v2"
           shelf="Data & Topological"
           shelfHref="/figures#data"
           shelfColor="#2563eb"
           name="Terrain v2"
-          tagline="70 Columns · Dual Gaussian"
+          tagline="70 Pillars · Dual Gaussian"
           description="Continuous dual-gaussian elevation field with 70 responsive topological pillars answering pointer coordinates."
+          className="md:col-span-2 lg:col-span-2"
         >
           <MadeFrame
             src="/skill/hairline-terrain-v2.html?theme=light&play=1"
@@ -121,10 +124,9 @@ export function FeaturedBento() {
 
         {/* Figure 2: Geneva Mechanism */}
         <BentoCard
-          id="geneva"
           shelf="Machines & Motion"
           shelfHref="/figures#machines"
-          shelfColor="#e11d48"
+          shelfColor="#f59e0b"
           name="Geneva Mechanism"
           tagline="48-Sample Kinematics"
           description="Mechanical intermittent gear movement capturing locking disc geometry, driver pin engagement, and rotational momentum."
@@ -137,7 +139,6 @@ export function FeaturedBento() {
 
         {/* Figure 3: Exploded Layers */}
         <BentoCard
-          id="exploded"
           shelf="Interfaces & Hierarchy"
           shelfHref="/figures#interfaces"
           shelfColor="#059669"
@@ -152,7 +153,6 @@ export function FeaturedBento() {
 
         {/* Figure 4: Phosphor Matrix */}
         <BentoCard
-          id="phosphor"
           shelf="Devices & Retro"
           shelfHref="/figures#devices"
           shelfColor="#7c3aed"
@@ -163,6 +163,21 @@ export function FeaturedBento() {
           <div className="w-full h-full p-4 flex items-center justify-center">
             <Phosphor play />
           </div>
+        </BentoCard>
+
+        {/* Figure 5: Pipeline & Liftoff */}
+        <BentoCard
+          shelf="Coding & Devtools"
+          shelfHref="/figures#coding"
+          shelfColor="#0ea5e9"
+          name="Pipeline Stream"
+          tagline="Continuous CI/CD Stages"
+          description="Continuous multi-stage delivery pipeline with animated flow beacons and state transitions answering user interaction."
+        >
+          <MadeFrame
+            src="/skill/hairline-pipeline.html?theme=light&play=1"
+            title="Pipeline stream preview"
+          />
         </BentoCard>
       </div>
     </section>

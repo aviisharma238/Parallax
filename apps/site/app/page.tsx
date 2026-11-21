@@ -1,13 +1,17 @@
 import type { CSSProperties } from "react";
 import { Assembly } from "@/components/assembly";
 import { Footer, Topbar } from "@/components/chrome";
+import { Comparison } from "@/components/comparison";
+import { PreFooterCTA } from "@/components/cta";
+import { FAQ } from "@/components/faq";
 import { FeaturedBento } from "@/components/featured-bento";
+import { HeroMetrics } from "@/components/hero-metrics";
 import { Install } from "@/components/install";
 import { LivePlayground } from "@/components/live-playground";
 import { Pillars } from "@/components/pillars";
 import { ShelvesPreview } from "@/components/shelves-preview";
 import { SkillLink } from "@/components/skill-link";
-import { PreFooterCTA } from "@/components/cta";
+import { UseCases } from "@/components/use-cases";
 import { COUNT } from "@/lib/figures";
 import { install } from "@/lib/snippets";
 import { cap } from "@/lib/words";
@@ -23,7 +27,7 @@ export default function Page() {
     <>
       <Topbar />
       <main className="mx-auto max-w-[1080px] px-[clamp(18px,5vw,28px)] pb-24 pt-[clamp(40px,7vh,80px)]">
-        {/* Hero Section */}
+        {/* 1. Hero Section */}
         <section aria-labelledby="parallax-hero" className="hero-rise grid grid-cols-[minmax(0,1fr)] justify-items-center text-center">
           {/* Eyebrow Release Badge */}
           <div style={at(0)} className="mb-4">
@@ -64,21 +68,33 @@ export default function Page() {
           <div className="hero-art" style={at(5)}>
             <Assembly />
           </div>
+
+          {/* Hero Performance & Architecture Metrics */}
+          <HeroMetrics />
         </section>
 
-        {/* 1. Bento Grid Showcase */}
+        {/* 2. Curated Bento Grid Showcase */}
         <FeaturedBento />
 
-        {/* 2. Architectural Pillars */}
+        {/* 3. Architectural Pillars */}
         <Pillars />
 
-        {/* 3. Live Hands-On Code Playground */}
+        {/* 4. Multi-Component Interactive Live Playground */}
         <LivePlayground />
 
-        {/* 4. Categorized Shelves Preview */}
+        {/* 5. Production Use Cases */}
+        <UseCases />
+
+        {/* 6. Comparison Table */}
+        <Comparison />
+
+        {/* 7. Domain Shelves Preview */}
         <ShelvesPreview />
 
-        {/* 5. Pre-Footer Call to Action */}
+        {/* 8. Frequently Asked Questions */}
+        <FAQ />
+
+        {/* 9. Pre-Footer Call to Action */}
         <PreFooterCTA />
       </main>
       <Footer />
