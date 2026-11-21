@@ -52,7 +52,7 @@ export function Comparison() {
   ];
 
   return (
-    <section className="mt-32" aria-labelledby="comparison-heading">
+    <section className="section-deferred mt-32" aria-labelledby="comparison-heading">
       <div className="flex flex-col items-center text-center">
         <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
           Architectural Edge

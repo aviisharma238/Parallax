@@ -19,6 +19,7 @@ interface FigureConfig {
   category: string;
   defaultIntensity: number;
   component: React.ComponentType<{
+    className?: string;
     intensity?: number;
     play?: boolean;
     onRead?: (s: string) => void;
@@ -335,9 +336,10 @@ export function LivePlayground() {
             </div>
 
             {/* Live Interactive Figure Component */}
-            <div className="my-6 aspect-[5/4] w-full max-w-[420px] mx-auto flex items-center justify-center rounded-xl bg-stone/30 border border-line/60">
+            <div className="fig-stage my-6 aspect-[5/4] w-full max-w-[420px] mx-auto rounded-xl bg-stone/30 border border-line/60 overflow-hidden">
               <ActiveComponent
                 key={selectedFigure}
+                className="w-full h-full"
                 intensity={intensity}
                 play={play}
                 onRead={setReads}

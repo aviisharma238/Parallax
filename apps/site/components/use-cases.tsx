@@ -39,7 +39,7 @@ const USE_CASES: UseCase[] = [
 
 export function UseCases() {
   return (
-    <section className="mt-32" aria-labelledby="use-cases-heading">
+    <section className="section-deferred mt-32" aria-labelledby="use-cases-heading">
       <div className="flex flex-col items-center text-center">
         <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
           Design Applications

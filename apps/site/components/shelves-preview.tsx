@@ -60,7 +60,7 @@ const CATEGORIES: ShelfCategory[] = [
 
 export function ShelvesPreview() {
   return (
-    <section className="mt-28" aria-labelledby="shelves-heading">
+    <section className="section-deferred mt-28" aria-labelledby="shelves-heading">
       <div className="flex flex-col items-center text-center">
         <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
           Catalog Architecture

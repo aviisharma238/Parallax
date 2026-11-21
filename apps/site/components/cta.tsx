@@ -18,7 +18,7 @@ export function PreFooterCTA() {
   const activeCommand = COMMANDS[pm];
 
   return (
-    <section className="mt-36 mb-16" aria-labelledby="cta-heading">
+    <section className="section-deferred mt-36 mb-16" aria-labelledby="cta-heading">
       <div className="relative overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-white via-white to-stone/30 p-8 sm:p-14 text-center shadow-[var(--lift-lg)]">
         <div className="mx-auto max-w-[680px]">
           <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">

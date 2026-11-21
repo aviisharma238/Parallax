@@ -48,7 +48,7 @@ function BentoCard({
 
       {/* Interactive Figure Stage */}
       <div className="my-4 overflow-hidden rounded-xl bg-stone/40 border border-line/60">
-        <div className="relative aspect-[5/4] w-full flex items-center justify-center">
+        <div className="fig-stage relative aspect-[5/4] w-full">
           {children}
         </div>
       </div>
@@ -146,9 +146,7 @@ export function FeaturedBento() {
           tagline="4 Z-Planes · Spring Settling"
           description="Four UI sheet layers separating in isometric altitude to showcase hierarchy, modal depth, and layout structure."
         >
-          <div className="w-full h-full p-4 flex items-center justify-center">
-            <Exploded play />
-          </div>
+          <Exploded play className="w-full h-full" />
         </BentoCard>
 
         {/* Figure 4: Phosphor Matrix */}
@@ -160,9 +158,7 @@ export function FeaturedBento() {
           tagline="7×7 Decay Grid"
           description="Simulated cathode ray tube pixel matrix exhibiting scan-line persistence, cursor illumination, and fading glow."
         >
-          <div className="w-full h-full p-4 flex items-center justify-center">
-            <Phosphor play />
-          </div>
+          <Phosphor play className="w-full h-full" />
         </BentoCard>
 
         {/* Figure 5: Pipeline & Liftoff */}

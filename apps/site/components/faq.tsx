@@ -42,7 +42,7 @@ export function FAQ() {
   };
 
   return (
-    <section className="mt-32" aria-labelledby="faq-heading">
+    <section className="section-deferred mt-32" aria-labelledby="faq-heading">
       <div className="flex flex-col items-center text-center">
         <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted">
           Questions & Answers
