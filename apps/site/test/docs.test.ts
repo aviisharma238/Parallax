@@ -131,22 +131,30 @@ describe("/llms.txt", () => {
   it("says how to install the skill and links each example, with its follow-up, to the page it produced", () => {
     expect(text).toContain("## Make your own");
     expect(text).toContain(INSTALL);
-    for (const e of EXAMPLES) expect(text).toContain(`- \`${COMMAND} ${e.idea}\`${e.followUp ? `, then "${e.followUp}"` : ""}: https://example.test/skill/${e.file}`);
+    for (const e of EXAMPLES) expect(text).toContain(`- [${e.file}](https://example.test/skill/${e.file}): \`${COMMAND} ${e.idea}\`${e.followUp ? `, then "${e.followUp}"` : ""}`);
     // the two pages a follow-up made say so
-    expect(text).toContain(`- \`${COMMAND} git branches\`, then "The rails almost disappear`);
-    expect(text).toContain(`- \`${COMMAND} weather over a city\`, then "The cloud looks like a stack of cylinders`);
-    expect(text).toContain("https://example.test/skills\n");
+    expect(text).toContain(`\`${COMMAND} git branches\`, then "The rails almost disappear`);
+    expect(text).toContain(`\`${COMMAND} weather over a city\`, then "The cloud looks like a stack of cylinders`);
+    expect(text).toContain("[More on /skills](https://example.test/skills)");
     expect(text.indexOf("## Make your own")).toBeLessThan(text.indexOf("## Links"));
   });
 
   it("says, right after hairline-adopt's examples, which start from companies' marks, that the marks are their owners'", () => {
-    expect(text).toContain(`https://example.test/skill/${ADOPTED.at(-1)!.file}\n\n${NOTICE}\n`);
+    expect(text).toContain(`\`${ADOPT} ${ADOPTED.at(-1)!.idea}\`\n\n${NOTICE}\n`);
+    expect(text).toContain(`(${`https://example.test/skill/${ADOPTED.at(-1)!.file}`})`);
     expect(text.split(NOTICE)).toHaveLength(2);
   });
 
   it("says how to start from an SVG and links each of hairline-adopt's examples to its page", () => {
     expect(text).toContain(`type \`${ADOPT} <file.svg>\``);
-    for (const e of ADOPTED) expect(text).toContain(`- \`${ADOPT} ${e.idea}\`: https://example.test/skill/${e.file}`);
+    for (const e of ADOPTED) expect(text).toContain(`- [${e.file}](https://example.test/skill/${e.file}): \`${ADOPT} ${e.idea}\``);
+  });
+
+  it("follows the llms.txt Markdown spec with H1, blockquote, and Markdown links", () => {
+    expect(text).toMatch(/^# Parallax\n/);
+    expect(text).toMatch(/\n> /);
+    const links = [...text.matchAll(/\[[^\]]+\]\(https?:\/\/[^)]+\)/g)];
+    expect(links.length).toBeGreaterThanOrEqual(15);
   });
 
   it.each(FIGURES)("names $name with its row of the intensity table", (doc) => {

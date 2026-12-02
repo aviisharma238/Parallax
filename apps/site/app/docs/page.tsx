@@ -16,7 +16,9 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL!;
 /** A block's place in the header's entrance. */
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
-export const metadata: Metadata = share("/docs", "Docs");
+const DOCS_DESCRIPTION = `Install parallax-ui, explore React and Vanilla JS APIs, configure intensity, CSS theme tokens, and accessibility across all ${COUNT} SVG figures.`;
+
+export const metadata: Metadata = share("/docs", "Docs", DOCS_DESCRIPTION);
 
 /** Each group of the rail under its own mark and colour. */
 const MARK: Record<Group, Pick<RailGroup, "icon" | "color">> = {

@@ -59,11 +59,9 @@ export function FAQ({ bundleSize, totalCount }: { bundleSize: string; totalCount
                   {isOpen ? "−" : "+"}
                 </span>
               </button>
-              {isOpen && (
-                <div id={panelId} className="px-5 pb-4 text-[13.5px] leading-[1.6] text-muted">
-                  {faq.a}
-                </div>
-              )}
+              <div id={panelId} hidden={!isOpen} className="px-5 pb-4 text-[13.5px] leading-[1.6] text-muted">
+                {faq.a}
+              </div>
             </div>
           );
         })}

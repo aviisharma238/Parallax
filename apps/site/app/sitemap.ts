@@ -17,19 +17,20 @@ const STANDALONE: { path: string; changeFrequency: "weekly" | "monthly"; priorit
   ...[...EXAMPLES, ...MARKS, ...ADOPTED].map((e) => ({ path: `/skill/${e.file}`, changeFrequency: "monthly" as const, priority: 0.5 })),
 ];
 
+const LAST_MODIFIED = "2026-12-02";
+
 /** The pages and standalone endpoints a reader or crawler can load at their canonical address. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date().toISOString();
   return [
     ...PAGES.map((path) => ({
       url: path === "/" ? SITE : `${SITE}${path}`,
-      lastModified,
+      lastModified: LAST_MODIFIED,
       changeFrequency: CONFIG[path]?.changeFrequency ?? "weekly",
       priority: CONFIG[path]?.priority ?? 0.7,
     })),
     ...STANDALONE.map(({ path, changeFrequency, priority }) => ({
       url: `${SITE}${path}`,
-      lastModified,
+      lastModified: LAST_MODIFIED,
       changeFrequency,
       priority,
     })),

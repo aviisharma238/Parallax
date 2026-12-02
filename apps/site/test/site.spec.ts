@@ -339,7 +339,7 @@ test("a pasted link shows the page it leads to: each page's card has its own tit
   const CARDS = [
     ["/", "Parallax", /^Forty-nine isometric line figures/],
     ["/figures", "Figures", /^Eight shelves, forty-nine figures, grouped by what they draw/],
-    ["/docs", "Docs", /^Forty-nine isometric line figures/],
+    ["/docs", "Docs", /^Install parallax-ui/],
     ["/skills", "Make your own figure", /^Two skills for coding agents/],
     ["/inspo", "The design story behind Parallax", /^A long brief/],
   ] as const;
@@ -354,6 +354,10 @@ test("a pasted link shows the page it leads to: each page's card has its own tit
     expect(tag("twitter:card"), path).toBe("summary_large_image");
     // the account the footer links
     expect(tag("twitter:creator"), path).toBe("@aviisharma238");
+    if (path === "/") {
+      expect(html).toContain("<title>Parallax — Isometric Interactive SVG Components for React &amp; JS</title>");
+      expect(html).toContain("Yes. Every component prerenders its 5:4 aspect-ratio box on the server");
+    }
   }
 });
 
@@ -435,12 +439,11 @@ test("a command wider than the pill fades at the edge until it is scrolled to it
   await expect(line).toHaveCSS("mask-image", "none");
 });
 
-test("the footer links the author's site, then X, GitHub, npm and llms.txt", async ({ page }) => {
+test("the footer links the author's GitHub, then GitHub, npm and llms.txt", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator("footer");
   await expect(footer.getByRole("link", { name: "Ayush Sharma" })).toHaveAttribute("href", "https://github.com/aviisharma238");
-  await expect(footer.getByRole("link", { name: "Lucas Marques" })).toHaveAttribute("href", "https://lucasmarkes.com");
-  await expect(footer.getByRole("link")).toHaveText(["Ayush Sharma", "Lucas Marques", "GitHub", "npm", "llms.txt"]);
+  await expect(footer.getByRole("link")).toHaveText(["Ayush Sharma", "GitHub", "npm", "llms.txt"]);
 });
 
 test("a code block copies its code without the line numbers, and a signature has none", async ({ page, context }) => {

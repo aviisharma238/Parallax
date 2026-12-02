@@ -21,7 +21,7 @@ const PICTURE = { url: "/og.png", width: 1200, height: 630, alt: "Parallax — I
  */
 export function share(path: (typeof PAGES)[number], title = NAME, description = DESCRIPTION, type: "website" | "article" = "website"): Metadata {
   return {
-    title: title === NAME ? NAME : `${title} · ${NAME}`,
+    title: path === "/" ? { absolute: "Parallax — Isometric Interactive SVG Components for React & JS" } : `${title} · ${NAME}`,
     description,
     alternates: { canonical: path },
     openGraph: { title, description, url: path, siteName: NAME, type, images: [PICTURE] },

@@ -37,7 +37,7 @@ function BentoCard({ shelf, shelfHref, color, name, tagline, description, classN
         <div className="flex items-baseline justify-between gap-2">
           <h3 className="text-[14.5px] font-medium tracking-tight text-ink">{name}</h3>
           <a href={shelfHref} className="doc-more text-[12.5px]">
-            Inspect →
+            Explore {name} →
           </a>
         </div>
         <p className="mt-1.5 text-[13px] leading-[1.55] text-muted">{description}</p>
