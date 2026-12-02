@@ -9,7 +9,7 @@ const LIGHT = "rgb(255, 255, 255)", DARK = "rgb(8, 9, 10)";
 
 const plate = (page: Page) => page.evaluate(() => getComputedStyle(document.querySelector("#host svg .sil")!).fill);
 const mount = (page: Page, options: Record<string, unknown> = {}) =>
-  page.evaluate((options) => { window.__hl.mount("terrain", options); }, options);
+  page.evaluate((options) => { window.__px.mount("terrain", options); }, options);
 
 test.beforeEach(async ({ page }) => { await page.goto("/"); });
 
@@ -40,16 +40,16 @@ test("the theme option wins over both", async ({ page }) => {
   await page.evaluate(() => { document.body.className = "dark"; document.documentElement.style.colorScheme = "dark"; });
   await mount(page, { theme: "light" });
   expect(await plate(page)).toBe(LIGHT);
-  await page.evaluate(() => window.__hl.figure!.update({ theme: "dark" }));
+  await page.evaluate(() => window.__px.figure!.update({ theme: "dark" }));
   await page.evaluate(() => { document.body.className = ""; document.documentElement.style.colorScheme = "light"; });
   expect(await plate(page)).toBe(DARK);
-  await page.evaluate(() => window.__hl.figure!.update({ theme: "auto" }));
+  await page.evaluate(() => window.__px.figure!.update({ theme: "auto" }));
   expect(await plate(page)).toBe(LIGHT);
 });
 
-test("a --hairline-* property wins over every palette, and a page rule over the stylesheet", async ({ page }) => {
+test("a --parallax-* property wins over every palette, and a page rule over the stylesheet", async ({ page }) => {
   await mount(page, { theme: "dark" });
-  await page.addStyleTag({ content: "#host { --hairline-plate: rgb(1, 2, 3); --hairline-stroke: 2; } [data-hairline] { aspect-ratio: 1; }" });
+  await page.addStyleTag({ content: "#host { --parallax-plate: rgb(1, 2, 3); --parallax-stroke: 2; } [data-parallax] { aspect-ratio: 1; }" });
   expect(await plate(page)).toBe("rgb(1, 2, 3)");
   expect(await page.evaluate(() => getComputedStyle(document.querySelector("#host svg .sil")!).strokeWidth)).toBe("2px");
   const box = (await page.locator("#host").boundingBox())!;
@@ -61,7 +61,7 @@ test("without constructable stylesheets it falls back to a style element", async
   await page.goto("/");
   await mount(page, { theme: "dark" });
   await mount(page, { theme: "dark" });
-  expect(await page.locator("style[data-hairline-style]").count()).toBe(1);
+  expect(await page.locator("style[data-parallax-style]").count()).toBe(1);
   expect(await plate(page)).toBe(DARK);
 });
 

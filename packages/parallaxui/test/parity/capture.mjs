@@ -1,5 +1,5 @@
 /**
- * Captures the goldens: what the six figures draw on lucasmarkes.com/lab/hairline,
+ * Captures the goldens: what the six figures draw on the reference page,
  * checkpoint by checkpoint, under the scripts in scripts.mjs. The package's
  * parity test (test/browser/parity.spec.ts) must draw the same.
  *
@@ -25,7 +25,7 @@ async function capture(browser, id) {
   const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, colorScheme: "light", reducedMotion: "no-preference" });
   await context.addInitScript(clock);
   const page = await context.newPage();
-  await page.goto(`${base}/lab/hairline`);
+  await page.goto(`${base}/inspo`);
   if (await page.locator("nextjs-portal").count()) throw new Error("This is the dev server. Capture against a production build (pnpm build && pnpm start).");
   const figure = page.locator("figure.hairline").nth(FIGURES.indexOf(id)), stage = figure.locator(".hl-stage");
   await stage.locator("svg.fg > *").first().waitFor();
@@ -58,7 +58,7 @@ let failed = false;
 for (const id of FIGURES) {
   const first = await capture(browser, id), second = await capture(browser, id);
   if (JSON.stringify(first) !== JSON.stringify(second)) { console.error(`✗ ${id}: two captures differ; the golden would not be reproducible`); failed = true; continue; }
-  const golden = { source: { site: "lucasmarkes.com/lab/hairline", commit }, viewport: VIEWPORT, option: OPTION[id], checkpoints: first };
+  const golden = { source: { site: "parallaxui.vercel.app/inspo", commit }, viewport: VIEWPORT, option: OPTION[id], checkpoints: first };
   writeFileSync(here(`./golden/${id}.json`), JSON.stringify(golden, null, 1) + "\n");
   console.log(`✓ ${id}: ${first.map((c) => `${c.at} "${c.read}"`).join(" · ")}`);
 }

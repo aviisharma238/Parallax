@@ -15,7 +15,7 @@ import {
  * excites them instead, and the loop fades back in 1.2s after it leaves.
  * Ambient: the tick always asks for another frame, so it runs whenever the
  * stage is on screen and the shared observer puts it to sleep when it isn't.
- * Ported from the study's `#phosphor` (design/lab-hairline/cartilha-v2.html).
+ * Ported from the design study.
  */
 
 const N = 7, PITCH = 10, M = 8, EXT = M * 2 + PITCH * (N - 1), T = 5, R = 2.5, DROP = 15, BT = 4, BO = 7;

@@ -8,12 +8,12 @@ import { play } from "../parity/driver.mjs";
 import { INTENSITY, SCRIPTS } from "../parity/scripts.mjs";
 
 /**
- * The skill's bench (skills/hairline-create) with its examples on it: the page
+ * The skill's bench (skills/parallax-create) with its examples on it: the page
  * an agent hands over. It answers the pointer, its controls reach the figure,
  * and it draws what the package draws, so the extracted kernel is the engine.
  */
 const file = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
-const SKILL = fileURLToPath(new URL("../../../../skills/hairline-create/", import.meta.url));
+const SKILL = fileURLToPath(new URL("../../../../skills/parallax-create/", import.meta.url));
 const clock = file("../parity/clock.js") + "\nwindow.__freeze(1000);";
 
 type Step = Record<string, unknown>;
@@ -185,7 +185,7 @@ test("the page fits a 240px screen without scrolling sideways", async ({ page })
 test("destroy leaves the svg empty", async ({ page }) => {
   await page.goto("/bench/terrain");
   await expect(page.locator("#stage svg > *").first()).toBeAttached();
-  await page.evaluate(() => (window as unknown as { hairline: { figure: { destroy(): void } } }).hairline.figure.destroy());
+  await page.evaluate(() => (window as unknown as { parallax: { figure: { destroy(): void } } }).parallax.figure.destroy());
   expect(await page.locator("#stage > svg").evaluate((el) => el.childElementCount)).toBe(0);
 });
 
@@ -197,13 +197,13 @@ test("a figure that throws says so under the stage", async ({ page }) => {
 
 test("the built file draws when opened from disk, narrowed and with the pointer held by its URL", async ({ page }) => {
   const problems = watch(page);
-  const out = join(mkdtempSync(join(tmpdir(), "hl-page-")), "hairline-terrain.html");
+  const out = join(mkdtempSync(join(tmpdir(), "px-page-")), "parallax-terrain.html");
   execFileSync("node", [SKILL + "build.mjs", SKILL + "examples/terrain.js", out]);
   await page.goto(pathToFileURL(out).href + "?w=240&at=200,160");
   await expect(page.locator("#stage svg > *").first()).toBeAttached();
   await expect(page.locator("#read")).toHaveText(/^cell \d·\d$/);
   expect((await page.locator("#stage").boundingBox())!.width).toBeLessThanOrEqual(240);
-  await expect(page).toHaveTitle("Hairline · terrain");
+  await expect(page).toHaveTitle("Parallax · terrain");
   expect(problems).toEqual([]);
 });
 
@@ -223,7 +223,7 @@ test("?play=1 starts it, and each stop is reported in order", async ({ page }) =
   await page.addInitScript(() => {
     (window as any).__stops = [];
     let call: any;
-    Object.defineProperty(window, "hairline", {
+    Object.defineProperty(window, "parallax", {
       configurable: true,
       get: () => call,
       set: (v) => { call = v; v.onStop = (i: number) => (window as any).__stops.push(i); },
@@ -238,7 +238,7 @@ test("?at= holds the pointer over ?play=1", async ({ page }) => {
   await page.addInitScript(() => {
     (window as any).__stops = [];
     let call: any;
-    Object.defineProperty(window, "hairline", {
+    Object.defineProperty(window, "parallax", {
       configurable: true,
       get: () => call,
       set: (v) => { call = v; v.onStop = (i: number) => (window as any).__stops.push(i); },

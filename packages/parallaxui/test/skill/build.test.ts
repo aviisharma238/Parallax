@@ -4,11 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
-import { same } from "../../../../skills/hairline-create/build.mjs";
+import { same } from "../../../../skills/parallax-create/build.mjs";
 
 /** build.mjs puts a figure on the bench: the page is the bench, the kernel and the figure, and nothing else. */
-const SKILL = fileURLToPath(new URL("../../../../skills/hairline-create/", import.meta.url));
-const dir = mkdtempSync(join(tmpdir(), "hl-build-"));
+const SKILL = fileURLToPath(new URL("../../../../skills/parallax-create/", import.meta.url));
+const dir = mkdtempSync(join(tmpdir(), "px-build-"));
 const terrain = readFileSync(SKILL + "examples/terrain.js", "utf8");
 const node = (args: string[], cwd = dir) => spawnSync("node", args, { cwd, encoding: "utf8" });
 
@@ -28,21 +28,21 @@ it("writes the bench with the kernel and the figure in their slots", () => {
 it("names the page after the figure when no path is given", () => {
   const run = node([SKILL + "build.mjs", SKILL + "examples/terrain.js"]);
   expect(run.status).toBe(0);
-  expect(run.stdout.trim().endsWith("hairline-terrain.html")).toBe(true);
+  expect(run.stdout.trim().endsWith("parallax-terrain.html")).toBe(true);
   expect(readFileSync(run.stdout.trim(), "utf8")).toContain("<title>");
 });
 
-it("names the page from the hairline({ … }) call, not from an earlier name: in the figure", () => {
+it("names the page from the parallax({ … }) call, not from an earlier name: in the figure", () => {
   const src = join(dir, "tables.js");
   writeFileSync(src, 'const LINES = [{ name: "other", at: 0 }];\n' + terrain);
   const run = node([SKILL + "build.mjs", src]);
   expect(run.status).toBe(0);
-  expect(run.stdout.trim()).toMatch(/[/\\]hairline-terrain\.html$/);
+  expect(run.stdout.trim()).toMatch(/[/\\]parallax-terrain\.html$/);
 });
 
 it("pastes text literally, so a figure may hold $& and $1", () => {
   const src = join(dir, "dollar.js"), out = join(dir, "dollar.html");
-  const figure = terrain.replace("hairline({", () => 'const odd = "$& and $1 and $$";\nhairline({');
+  const figure = terrain.replace("parallax({", () => 'const odd = "$& and $1 and $$";\nparallax({');
   writeFileSync(src, figure);
   expect(node([SKILL + "build.mjs", src, out]).status).toBe(0);
   expect(readFileSync(out, "utf8")).toContain('const odd = "$& and $1 and $$";');

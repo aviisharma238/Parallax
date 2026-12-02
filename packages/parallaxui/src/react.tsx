@@ -2,7 +2,7 @@ import {
   forwardRef, useCallback, useEffect, useLayoutEffect, useRef,
   type ComponentPropsWithoutRef, type ForwardRefExoticComponent, type RefAttributes,
 } from "react";
-import { basket, branches, cabinet, clearance, cluster, deployLiftoff, dish, drawer, dropdown, elevator, exploded, format, funnel, geneva, histogram, hopper, hub, keyboard, laptop, lockers, loupe, modal, padlock, patch, phone, phosphor, pipeline, plot, plug, query, rail, rebuild, relay, riffle, router, segmented, settle, sheet, sidings, sieve, slow, sparkline, stack, storm, terminal, terrain, terrainV2, turntable, vault, type Figure, type HairlineOptions } from "./index";
+import { basket, branches, cabinet, clearance, cluster, deployLiftoff, dish, drawer, dropdown, elevator, exploded, format, funnel, geneva, histogram, hopper, hub, keyboard, laptop, lockers, loupe, modal, padlock, patch, phone, phosphor, pipeline, plot, plug, query, rail, rebuild, relay, riffle, router, segmented, settle, sheet, sidings, sieve, slow, sparkline, stack, storm, terminal, terrain, terrainV2, turntable, vault, type Figure, type ParallaxOptions } from "./index";
 
 /**
  * parallax-ui/react — the forty-nine figures as components.
@@ -15,14 +15,13 @@ import { basket, branches, cabinet, clearance, cluster, deployLiftoff, dish, dra
  */
 
 /** The figure's options, plus every `<div>` attribute except `children`. */
-export type HairlineProps = HairlineOptions & Omit<ComponentPropsWithoutRef<"div">, "children" | keyof HairlineOptions>;
-export type ParallaxProps = HairlineProps;
-type HairlineComponent = ForwardRefExoticComponent<HairlineProps & RefAttributes<HTMLDivElement>>;
+export type ParallaxProps = ParallaxOptions & Omit<ComponentPropsWithoutRef<"div">, "children" | keyof ParallaxOptions>;
+type ParallaxComponent = ForwardRefExoticComponent<ParallaxProps & RefAttributes<HTMLDivElement>>;
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-function make(name: string, mount: (el: HTMLElement, options?: HairlineOptions) => Figure): HairlineComponent {
-  const Component = forwardRef<HTMLDivElement, HairlineProps>(function Hairline(props, ref) {
+function make(name: string, mount: (el: HTMLElement, options?: ParallaxOptions) => Figure): ParallaxComponent {
+  const Component = forwardRef<HTMLDivElement, ParallaxProps>(function Parallax(props, ref) {
     const { intensity, theme, label, onRead, play, style, ...attrs } = props;
     /* aria-label stays on the div and is the figure's label too, so the two never disagree about the name */
     const named = label ?? props["aria-label"];

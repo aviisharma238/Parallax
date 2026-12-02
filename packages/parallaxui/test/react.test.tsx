@@ -30,7 +30,7 @@ describe("components", () => {
 
   it("renders each figure into one div", () => {
     const { container } = render(<><Riffle /><Terrain /><Exploded /><Phosphor /><Slow /><Turntable /><Keyboard /><Elevator /><Phone /><Laptop /><Terminal /><Cabinet /><Branches /><Vault /><Lockers /><Padlock /><Patch /><Dish /><Router /><Loupe /><Sieve /><Rail /><Plug /><Query /><Drawer /><Basket /><Plot /><Hub /><Relay /><Settle /><Format /><Rebuild /><Stack /><Modal /><Dropdown /><Segmented /><Sheet /><Histogram /><TerrainV2 /><Sparkline /><Funnel /><Storm /><Geneva /><Pipeline /><Cluster /><Sidings /><DeployLiftoff /><Clearance /><Hopper /></>);
-    const ids = [...container.children].map((el) => el.getAttribute("data-hairline"));
+    const ids = [...container.children].map((el) => el.getAttribute("data-parallax"));
     expect(ids).toEqual(["riffle", "terrain", "exploded", "phosphor", "slow", "turntable", "keyboard", "elevator", "phone", "laptop", "terminal", "cabinet", "branches", "vault", "lockers", "padlock", "patch", "dish", "router", "loupe", "sieve", "rail", "plug", "query", "drawer", "basket", "plot", "hub", "relay", "settle", "format", "rebuild", "stack", "modal", "dropdown", "segmented", "sheet", "histogram", "terrainV2", "sparkline", "funnel", "storm", "geneva", "pipeline", "cluster", "sidings", "deployLiftoff", "clearance", "hopper"]);
     for (const el of container.children) expect(el.querySelectorAll(":scope > svg")).toHaveLength(1);
   });
@@ -46,7 +46,7 @@ describe("components", () => {
     expect(el.style.width).toBe("320px");
     expect(el.style.aspectRatio).toBe("5 / 4");
     for (const name of ["intensity", "theme", "label", "onread"]) expect(el.hasAttribute(name)).toBe(false);
-    expect(el.getAttribute("data-hairline-theme")).toBe("dark");
+    expect(el.getAttribute("data-parallax-theme")).toBe("dark");
     expect(el.getAttribute("aria-label")).toBe("Cards");
   });
 
@@ -67,9 +67,9 @@ describe("components", () => {
     const { container, rerender } = render(<Riffle theme="dark" />);
     const el = container.firstElementChild!, drawing = el.querySelector("svg");
     rerender(<Riffle theme="light" />);
-    expect(el.getAttribute("data-hairline-theme")).toBe("light");
+    expect(el.getAttribute("data-parallax-theme")).toBe("light");
     rerender(<Riffle />);
-    expect(el.hasAttribute("data-hairline-theme")).toBe(false);
+    expect(el.hasAttribute("data-parallax-theme")).toBe(false);
     expect(el.querySelector("svg")).toBe(drawing);
   });
 
@@ -115,7 +115,7 @@ describe("components", () => {
     const { container } = render(<StrictMode><Riffle onRead={onRead} /></StrictMode>);
     const el = container.firstElementChild!;
     expect(el.querySelectorAll(":scope > svg")).toHaveLength(1);
-    expect(el.querySelectorAll("[data-hairline-live]")).toHaveLength(1);
+    expect(el.querySelectorAll("[data-parallax-live]")).toHaveLength(1);
     expect(observers.size).toBe(1);
     key(el, "ArrowLeft");
     expect(onRead).toHaveBeenLastCalledWith("01");

@@ -4,14 +4,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { same } from "../../../../skills/hairline-create/validate.mjs";
+import { same } from "../../../../skills/parallax-create/validate.mjs";
 
 /**
  * validate.mjs passes the two examples and fails a page broken in one way,
  * naming that way and no other. The broken pages are Terrain with one change.
  */
-const SKILL = fileURLToPath(new URL("../../../../skills/hairline-create/", import.meta.url));
-const dir = mkdtempSync(join(tmpdir(), "hl-validate-"));
+const SKILL = fileURLToPath(new URL("../../../../skills/parallax-create/", import.meta.url));
+const dir = mkdtempSync(join(tmpdir(), "px-validate-"));
 const terrain = readFileSync(SKILL + "examples/terrain.js", "utf8").replace(/\r\n/g, "\n");
 let n = 0;
 
@@ -25,7 +25,7 @@ function check(figure: string, change?: (page: string) => string, script = SKILL
   return { status: run.status, out: run.stdout, err: run.stderr };
 }
 /** Terrain with a line of code just before its declaration. */
-const plus = (code: string) => terrain.replace("hairline({", () => `${code}\nhairline({`);
+const plus = (code: string) => terrain.replace("parallax({", () => `${code}\nparallax({`);
 
 describe("pages that pass", () => {
   for (const name of ["terrain", "riffle"]) {
@@ -64,7 +64,7 @@ const HONEST: [why: string, figure: string][] = [
   ["the word import inside a longer name", plus("const important = true;")],
   ["a name that starts with import, before a comma", plus("const [important, b] = [1, 2];")],
   ["a name that starts with import, as an argument", plus("f(imported, 1);")],
-  ["a tset given a delay of 0, with a call among its values", plus("HL.tset(HL.tween(0), Math.max(1, 2), performance.now(), 0);")],
+  ["a tset given a delay of 0, with a call among its values", plus("PX.tset(PX.tween(0), Math.max(1, 2), performance.now(), 0);")],
   ["a name that ends in tset", plus("const offset = (a, b) => a + b;\noffset(1, 2);")],
   ["a tset written in a string", plus('const note = "tset(a, b)";')],
   ["a handle returned in shorthand, { set, destroy }", terrain.replace(
@@ -87,7 +87,7 @@ describe("honest changes that pass", () => {
 });
 
 const BROKEN: [id: string, why: string, figure: string, change?: (page: string) => string][] = [
-  ["kernel", "the kernel was edited", terrain, (page) => page.replace("var HL = ", "var HL = /* mine */ ")],
+  ["kernel", "the kernel was edited", terrain, (page) => page.replace("var PX = ", "var PX = /* mine */ ")],
   ["bench", "the bench was edited", terrain, (page) => page.replace("</main>", "<p>better</p></main>")],
   ["text", "a text element", plus('mk("text", {}, document.querySelector("svg"));')],
   ["text", "markup written as a string", plus('document.querySelector("svg").innerHTML = "";')],
@@ -115,8 +115,8 @@ const BROKEN: [id: string, why: string, figure: string, change?: (page: string) 
   ["clock", "an SMIL animateMotion element", plus("mk('animateMotion', { dur: \"1s\", repeatCount: \"indefinite\" });")],
   ["clock", "a timer after a // in a string", plus('const s = "a // b"; setTimeout(() => {}, 1);')],
   ["clock", "no kernel loop", terrain.replace("register(stage,", "((s, t) => ({ wake() {}, unregister() {} }))(stage,")],
-  ["tween", "a tset without its delay", plus("HL.tset(HL.tween(0), 1, performance.now());")],
-  ["tween", "a tset without its delay, with a call among its values", plus("HL.tset(HL.tween(0), Math.max(1, 2), performance.now());")],
+  ["tween", "a tset without its delay", plus("PX.tset(PX.tween(0), 1, performance.now());")],
+  ["tween", "a tset without its delay, with a call among its values", plus("PX.tset(PX.tween(0), Math.max(1, 2), performance.now());")],
   ["hit", "a box measured on screen", plus("stage.getBoundingClientRect();")],
   ["hit", "its own listener", plus('stage.addEventListener("pointermove", () => {});')],
   ["hit", "no pointer", terrain.replace("bag.add(pointer(stage,", "bag.add(((s, h) => () => {})(stage,")],
@@ -126,13 +126,13 @@ const BROKEN: [id: string, why: string, figure: string, change?: (page: string) 
   ["declare", "no means", terrain.replace(/\n {2}means: .*\n/, "\n")],
   ["declare", "a range that turns back", terrain.replace("range: [1.5, 3, 5]", "range: [1.5, 5, 3]")],
   ["declare", "a rule that does not exist", terrain.replace("rules: [1, 3, 5, 9]", "rules: [1, 11]")],
-  ["declare", "no declaration", terrain.replace(/hairline\(\{[\s\S]*$/, "")],
+  ["declare", "no declaration", terrain.replace(/parallax\(\{[\s\S]*$/, "")],
   ["tour", "no tour", terrain.replace(/\n {2}tour: .*\n/, "\n")],
   ["tour", "two stops", terrain.replace(/tour: \[.*\],/, "tour: [[128, 150], null],")],
   ["tour", "seven stops", terrain.replace(/tour: \[.*\],/, "tour: [[10, 10], [20, 20], [30, 30], [40, 40], [50, 50], [60, 60], null],")],
   ["tour", "a stop outside the viewBox", terrain.replace("[272, 150]", "[500, 100]")],
   ["tour", "every stop null", terrain.replace(/tour: \[.*\],/, "tour: [null, null, null],")],
-  ["tour", "a figure that starts its own tour", plus("HL.tour(stage, [[1, 2]]);")],
+  ["tour", "a figure that starts its own tour", plus("PX.tour(stage, [[1, 2]]);")],
   ["length", "over 200 lines", plus(Array.from({ length: 200 }, (_, i) => `const pad${i} = ${i};`).join("\n"))],  ["parse", "a const declared twice, so the module never loads", plus("const twice = 1;\nconst twice = 2;")],
 ];
 

@@ -3,7 +3,7 @@ import { Cam, fit, proj, rad, unproj } from "../src/core/iso";
 import { BLK, DETENT, HOME, detent, paintOrder } from "../src/figures/turntable-geometry";
 
 /**
- * The parts of Hairline that can be checked without a browser. The painter's
+ * The parts of Parallax that can be checked without a browser. The painter's
  * order is the one that can go wrong somewhere in a full turn and look right
  * everywhere else, so it is swept all the way round at the three elevations
  * the turntable reaches (20° to 40°, resting at 30°).

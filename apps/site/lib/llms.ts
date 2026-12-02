@@ -81,7 +81,7 @@ export function llms(base: string): string {
     `- [Source](${LINKS.github}): GitHub repository`,
     `- [npm](${LINKS.npm}): parallax-ui package on npm`,
     `- [The essay the figures come from](${LINKS.essay}): Reference on figure mechanics`,
-    `- [shadcn registry item](${base}/r/hairline.json): Registry JSON for shadcn CLI`, "",
+    `- [shadcn registry item](${base}/r/parallax.json): Registry JSON for shadcn CLI`, "",
   );
   return out.join("\n");
 }

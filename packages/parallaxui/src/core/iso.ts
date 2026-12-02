@@ -1,7 +1,7 @@
 /**
- * Hairline — the drawing maths every figure shares, with no DOM. Ported from
- * the study (design/lab-hairline/cartilha-v2.html) arithmetic-for-arithmetic,
- * so a figure here can be diffed against its IIFE there by eye.
+ * Parallax — the drawing maths every figure shares, with no DOM. Ported
+ * arithmetic-for-arithmetic from the design study, so a figure here can be
+ * diffed against it by eye.
  *
  * Everything is in viewBox units: every figure is drawn in a 400 × 320 box and
  * scaled to its column by the svg, so no number here depends on the viewport.

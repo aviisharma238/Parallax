@@ -10,7 +10,7 @@
 const {
   Cam, clamp, fit, fillet, open, poly, prism, proj, rad, rings, rrect, seg, solid, put,
   spring, stepS, disposer, mk, pointer, register, unproj, facing,
-} = HL;
+} = PX;
 
 const PW = 84, PH = 118, D = 2.5, T0 = 21, ROW = 8, U0 = 17, IND = 6, GAP = 2.6, R = 1.3, G = 6, REST = 5;
 const CS = 18, ZC = 9;
@@ -149,7 +149,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "cursor-tab",
   means: "The mark is the caret over code: point down the page, and each suggested line down to the pointer is accepted, in order.",
   rules: [1, 2, 5, 8, 10],

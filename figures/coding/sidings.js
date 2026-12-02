@@ -14,7 +14,7 @@
 const {
   Cam, clamp, facing, fit, hull, open, poly, seg, prism, proj, ringAt, rings, unproj,
   tween, tset, tval, tdone, flatDot, mk, place, pointer, put, register, disposer, solid,
-} = HL;
+} = PX;
 
 const PITCH = 16, WL = 14, WW = 8, CH = 3.4, GAUGE = 5, G = 17, LEAD = 24, BASE = 7, STEP = 45, PB = 5, TOP = 22;
 const BX0 = -10, BX1 = 117, BY0 = -11, BY1 = 3 * G + 11;
@@ -167,7 +167,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "sidings",
   means: "A trunk line and three sidings: the track under the pointer is checked out, its wagons rising in turn to a bright head.",
   rules: [1, 2, 5, 10],

@@ -10,7 +10,7 @@ import { stepFalloff } from "../slab";
  * rest the field is a designed dune with two rises. A 3 × 3 dot mark rides the
  * lid of the pillar under the pointer, or the peak at rest; pillars above half
  * height take the bright stroke. The slider is the radius, in cells.
- * Ported from the study's `#terrain` (design/lab-hairline/cartilha-v2.html).
+ * Ported from the design study.
  */
 
 const N = 9, CELL = 14, FOOT = 11, HMAX = 58, EXT = N * CELL, PB = 5;

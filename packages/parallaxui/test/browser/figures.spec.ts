@@ -6,8 +6,8 @@ const IDS = ["riffle", "terrain", "exploded", "phosphor", "slow", "turntable", "
 type Id = (typeof IDS)[number];
 
 const mount = (page: Page, id: Id, options: Record<string, unknown> = {}) =>
-  page.evaluate(([id, options]) => { window.__hl.mount(id, options); }, [id, options] as const);
-const read = (page: Page) => page.evaluate(() => window.__hl.read());
+  page.evaluate(([id, options]) => { window.__px.mount(id, options); }, [id, options] as const);
+const read = (page: Page) => page.evaluate(() => window.__px.read());
 /** A pointer event at a point of the 400 × 320 viewBox; no point is a leave. */
 const fire = (page: Page, type: string, pt?: [number, number]) => page.locator("#host").evaluate((el, [type, pt]) => {
   const r = el.getBoundingClientRect();
@@ -34,7 +34,7 @@ test("every figure mounts, answers the pointer and leaves, with nothing on the c
     await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.45, { steps: 6 });
     await page.waitForTimeout(150);
     await page.mouse.move(2, 2);
-    await page.evaluate(() => window.__hl.figure!.destroy());
+    await page.evaluate(() => window.__px.figure!.destroy());
     expect(await host.evaluate((el) => el.outerHTML)).toBe('<div id="host"></div>');
   }
   expect(problems).toEqual([]);
@@ -42,7 +42,7 @@ test("every figure mounts, answers the pointer and leaves, with nothing on the c
 
 test("Riffle walks its cards from the keyboard and says each one in the live region", async ({ page }) => {
   await mount(page, "riffle");
-  const host = page.locator("#host"), live = host.locator("[data-hairline-live]");
+  const host = page.locator("#host"), live = host.locator("[data-parallax-live]");
   await page.keyboard.press("Tab");
   await expect(host).toBeFocused();
   await page.keyboard.press("ArrowLeft");
@@ -73,7 +73,7 @@ test("Turntable settles on a quarter turn after a flick", async ({ page }) => {
   const settled = await read(page);
   await page.waitForTimeout(400);
   expect(await read(page)).toBe(settled);
-  expect(await page.evaluate(() => window.__hl.reads.length)).toBeGreaterThan(3);
+  expect(await page.evaluate(() => window.__px.reads.length)).toBeGreaterThan(3);
 });
 
 test("under reduced motion the loops hold still", async ({ browser }) => {
@@ -98,12 +98,12 @@ test("a figure in a shadow root is styled there, and only there", async ({ page 
     const el = document.createElement("div");
     el.style.width = "400px";
     root.append(el);
-    window.__hl.mount("terrain", { theme: "dark" }, el);
+    window.__px.mount("terrain", { theme: "dark" }, el);
     return {
       fill: getComputedStyle(el.querySelector("svg .sil")!).fill,
       position: getComputedStyle(el).position,
       inShadow: root.adoptedStyleSheets.length,
-      inDocument: document.adoptedStyleSheets.length + document.querySelectorAll("style[data-hairline-style]").length,
+      inDocument: document.adoptedStyleSheets.length + document.querySelectorAll("style[data-parallax-style]").length,
     };
   });
   expect(fill).toEqual({ fill: "rgb(8, 9, 10)", position: "relative", inShadow: 1, inDocument: 0 });
@@ -114,7 +114,7 @@ test("a figure mounted on a detached element is drawn and styled once attached",
   const result = await page.evaluate(async () => {
     const el = document.createElement("div");
     el.style.width = "400px";
-    window.__hl.mount("slow", {}, el);
+    window.__px.mount("slow", {}, el);
     const before = el.querySelector("svg")!.childElementCount;
     document.body.append(el);
     await new Promise((done) => setTimeout(done, 300));

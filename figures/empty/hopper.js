@@ -10,7 +10,7 @@ const {
   Cam, clamp, facing, fit, flatDot, mk, open, place, pointer, poly,
   prism, proj, reflect, register, ringAt, rings, rrect, run, seg,
   solid, spring, stepS, disposer, put, unproj,
-} = HL;
+} = PX;
 
 const BW = 118, BD = 34, BH = 6;
 const HW = 60, HD = 46, H_TOP = 44, TW = 26, TD = 20, H_BOT = 20, CH_BOT = 14, LIFT = 12;
@@ -147,7 +147,7 @@ function mount({ stage, svg, read }, value) {
   return { set: (v) => { amp = v; }, destroy: bag.dispose };
 }
 
-hairline({
+parallax({
   name: "hopper",
   means: "An intake hopper over a bare conveyor: the pointer stirs the intake baffles, but the belt runway below stays empty.",
   rules: [5, 7, 8, 9, 10],

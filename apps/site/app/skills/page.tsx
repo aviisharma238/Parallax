@@ -11,7 +11,7 @@ import { share } from "@/lib/share";
 import { ADOPT, ADOPTED, ADOPT_STEPS, ADOPT_USE, COMMAND, FOLDER, INSTALL, STEPS, SUMMARY, USE, examples, type Shown } from "@/lib/skill";
 
 /** The file the skill writes, set as code where a line names it. USE stays plain text for llms.txt. */
-const FILE = "hairline-<name>.html";
+const FILE = "parallax-<name>.html";
 const named = (line: string) => {
   const i = line.indexOf(FILE);
   if (i < 0) return line;
@@ -25,7 +25,7 @@ export const metadata: Metadata = share("/skills", "Make your own figure", SUMMA
 
 const RAIL = [
   {
-    title: "hairline-create",
+    title: "parallax-create",
     icon: "sparkle" as const,
     color: "#8b5cf6",
     items: [
@@ -36,7 +36,7 @@ const RAIL = [
     ],
   },
   {
-    title: "hairline-adopt",
+    title: "parallax-adopt",
     icon: "path" as const,
     color: "#10b981",
     items: [
@@ -154,7 +154,7 @@ export default function Skills() {
         </Section>
 
         <p className="col-end">
-          The {COUNT} figures and their options are in <a className="doc-more" href="/docs">the docs</a>. The skills&rsquo; files are on GitHub, in <a className="doc-more" href={`${LINKS.github}/tree/main/skills/hairline-create`}>hairline-create</a> and <a className="doc-more" href={`${LINKS.github}/tree/main/skills/hairline-adopt`}>hairline-adopt</a>.
+          The {COUNT} figures and their options are in <a className="doc-more" href="/docs">the docs</a>. The skills&rsquo; files are on GitHub, in <a className="doc-more" href={`${LINKS.github}/tree/main/skills/parallax-create`}>parallax-create</a> and <a className="doc-more" href={`${LINKS.github}/tree/main/skills/parallax-adopt`}>parallax-adopt</a>.
         </p>
       </main>
       <Footer />

@@ -11,7 +11,7 @@ const {
   Cam, clamp, facing, fit, flatDot, hull, mk, open, place, pointer, poly,
   prism, proj, reflect, register, ringAt, rings, rrect, run, seg,
   solid, tdone, tset, tval, tween, disposer, put, unproj,
-} = HL;
+} = PX;
 
 const N = 4;
 const LW = 28, GW = 5, BW = 40, R = 4, CR = 1.4;
@@ -122,7 +122,7 @@ function mount({ stage, svg, read }, value) {
   return { set: (v) => { stag = v; }, destroy: bag.dispose };
 }
 
-hairline({
+parallax({
   name: "pipeline",
   means: "Four canal locks stepping down: the one under the pointer opens its gate, and its pool steps down to the next.",
   rules: [1, 2, 6, 8, 9, 10],

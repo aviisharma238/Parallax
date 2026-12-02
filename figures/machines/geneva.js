@@ -10,7 +10,7 @@ const {
   Cam, clamp, facing, fit, flatDot, mk, open, place, pointer, poly,
   prism, proj, reflect, register, ringAt, rings, rrect, run, seg,
   solid, spring, stepS, disposer, put, unproj, circ, rad,
-} = HL;
+} = PX;
 
 const RD = 22, RS = 26, DIST = 46, PIN_R = 15;
 const CH_W = 112, CH_H = 74, CH_R = 14, CH_CR = 2.4, LIFT = 9;
@@ -148,7 +148,7 @@ function mount({ stage, svg, read }, value) {
   return { set: (v) => { sens = v; }, destroy: bag.dispose };
 }
 
-hairline({
+parallax({
   name: "geneva",
   means: "A Geneva drive indexer: the pointer spins the rotor, advancing the star wheel one slotted notch with tactile detents.",
   rules: [5, 8, 9, 10],

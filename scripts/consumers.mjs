@@ -69,7 +69,7 @@ const COUNT_FRAMES = `(() => {
   raf(tally);
 })();`;
 
-const staging = mkdtempSync(join(tmpdir(), "hairline-consumers-"));
+const staging = mkdtempSync(join(tmpdir(), "parallax-consumers-"));
 console.log("\n▸ tarball");
 step("pnpm pack", "pnpm", ["pack", "--pack-destination", staging], PKG);
 const tgz = readdirSync(staging).filter((f) => f.endsWith(".tgz")).map((f) => join(staging, f))[0];
@@ -84,7 +84,7 @@ for (const [name, fx] of Object.entries(FIXTURES)) {
   if (name === "next") {
     // what `shadcn add` does with the registry item: write its file into the app
     run("node", ["registry/build.mjs"], ROOT);
-    const item = JSON.parse(readFileSync(join(ROOT, "apps/site/public/r/hairline.json"), "utf8"));
+    const item = JSON.parse(readFileSync(join(ROOT, "apps/site/public/r/parallax.json"), "utf8"));
     for (const file of item.files) {
       mkdirSync(join(dir, file.path, ".."), { recursive: true });
       writeFileSync(join(dir, file.path), file.content);
@@ -120,13 +120,13 @@ for (const [name, fx] of Object.entries(FIXTURES)) {
       check(drawn && box.width > 100 && Math.abs(box.width / box.height - 1.25) < 0.01, `${id} is drawn, 5:4`, `${id} is not drawn (box ${JSON.stringify(box)})`);
     }
     if (name === "react") {
-      const hasStaticCss = (await page.locator("style[data-hairline-style]").count()) === 0 && (await page.evaluate(() => document.adoptedStyleSheets.length)) === 0;
+      const hasStaticCss = (await page.locator("style[data-parallax-style]").count()) === 0 && (await page.evaluate(() => document.adoptedStyleSheets.length)) === 0;
       const fill = await page.locator("#riffle svg .sil").first().evaluate((el) => getComputedStyle(el).fill).catch(() => "");
       check(hasStaticCss && fill === "rgb(255, 255, 255)",
         "static styles.css styles all figures without duplicate runtime injection",
         `unexpected runtime sheets or fill (${fill}) when styles.css is imported`);
     } else {
-      check((await page.locator("style[data-hairline-style]").count()) === 0 && (await page.evaluate(() => document.adoptedStyleSheets.length)) === 1,
+      check((await page.locator("style[data-parallax-style]").count()) === 0 && (await page.evaluate(() => document.adoptedStyleSheets.length)) === 1,
         "one adopted stylesheet for every figure", "the figures did not share one adopted stylesheet");
     }
 

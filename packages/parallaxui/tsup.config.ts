@@ -17,7 +17,7 @@ const self: NonNullable<Options["esbuildPlugins"]>[number] = {
   },
 };
 
-const DARK_VARS = "--hl-plate:var(--hairline-plate,#08090a);--hl-hi:var(--hairline-hi,#d0d6e0);--hl-edge:var(--hairline-edge,#5b5d64);--hl-mid:var(--hairline-mid,#3e3e44);--hl-lo:var(--hairline-lo,#29292d);";
+const DARK_VARS = "--hl-plate:var(--parallax-plate,#08090a);--hl-hi:var(--parallax-hi,#d0d6e0);--hl-edge:var(--parallax-edge,#5b5d64);--hl-mid:var(--parallax-mid,#3e3e44);--hl-lo:var(--parallax-lo,#29292d);";
 
 export default defineConfig([
   {
@@ -26,7 +26,7 @@ export default defineConfig([
     onSuccess: async () => {
       const staticCss = css(false).replace(
         ":where(.dark",
-        `@media (prefers-color-scheme:dark){:where([data-hairline]){${DARK_VARS}}}:where(.dark`,
+        `@media (prefers-color-scheme:dark){:where([data-parallax]){${DARK_VARS}}}:where(.dark`,
       );
       writeFileSync("dist/styles.css", `:where(:root,:host){--hl-css:1}${staticCss}\n`);
     },

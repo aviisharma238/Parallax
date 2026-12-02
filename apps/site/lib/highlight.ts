@@ -3,7 +3,7 @@ import { codeToHtml, createCssVariablesTheme } from "shiki";
 /** Highlighting happens here, at build, so no highlighter reaches the browser. */
 
 /** shiki writes var(--code-…) instead of colours; globals.css sets them, in greys. */
-const theme = createCssVariablesTheme({ name: "hairline", variablePrefix: "--code-" });
+const theme = createCssVariablesTheme({ name: "parallax", variablePrefix: "--code-" });
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 

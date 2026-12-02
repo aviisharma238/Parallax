@@ -10,7 +10,7 @@
 const {
   Cam, clamp, facing, fit, prism, proj, rings, unproj, spring, stepS,
   flatDot, mk, place, pointer, put, register, disposer, solid,
-} = HL;
+} = PX;
 
 const NX = 14, NY = 5, CELL = 12, FOOT = 9.2, HMAX = 52, EXT_X = NX * CELL, EXT_Y = NY * CELL, PB = 5;
 
@@ -122,7 +122,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "terrain-v2",
   means: "Seventy pillars in a five by fourteen ribbon: they rise around the pointer and settle back into an undulating ridge wave.",
   rules: [1, 3, 4, 5, 6, 7, 8, 9, 10],

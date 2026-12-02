@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
-import { card, light, nameFor, page, relate, scan } from "../../../../skills/hairline-create/read.mjs";
+import { card, light, nameFor, page, relate, scan } from "../../../../skills/parallax-create/read.mjs";
 
 const FIX = fileURLToPath(new URL("./fixtures/", import.meta.url));
 const svg = (f: string) => readFileSync(FIX + f, "utf8");

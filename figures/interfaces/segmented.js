@@ -7,7 +7,7 @@ const {
   Cam, clamp, facing, fit, flatDot, mk, open, place, pointer, poly,
   prism, proj, reflect, register, ringAt, rings, rrect, run, seg,
   solid, spring, stepS, disposer, put, unproj,
-} = HL;
+} = PX;
 
 const BW = 114, BD = 42, BR = 6, BB = 1.8, BH = 5.5;
 const CW = 90, CD = 22, CR = 3.5, CH = 2.4;
@@ -62,7 +62,7 @@ function mount({ stage, svg, read }, value) {
     const botPts = sRing.map((q) => w(q.u, q.v, z0));
     const inTop = sIn.map((q) => w(q.u, q.v, z1));
 
-    const hullPts = HL.hull ? HL.hull(topPts.concat(botPts)) : topPts;
+    const hullPts = PX.hull ? PX.hull(topPts.concat(botPts)) : topPts;
     sSolid.sil.setAttribute("d", poly(hullPts));
     sSolid.cr.setAttribute("d", open(inTop));
 
@@ -170,7 +170,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "segmented",
   means: "A three-position rocker rail in a machined chassis: scrubbing snaps between detents with acoustic chassis vibration.",
   rules: [1, 4, 7, 8, 9, 10],

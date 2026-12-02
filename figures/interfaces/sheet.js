@@ -7,7 +7,7 @@ const {
   Cam, clamp, facing, fit, flatDot, mk, open, place, pointer, poly,
   prism, proj, reflect, register, ringAt, rings, rrect, run, seg,
   solid, spring, stepS, disposer, put, unproj,
-} = HL;
+} = PX;
 
 const PW = 88, PD = 72, PR = 6, PB = 2.0, PH = 16;
 const TW = 72, TD = 58, TR = 4, TB = 1.2, TH = 5.0;
@@ -64,7 +64,7 @@ function mount({ stage, svg, read }, value) {
     const botPts = tRing.map((q) => w(q.u, q.v, z0));
     const inTop = tIn.map((q) => w(q.u, q.v, z1));
 
-    const hullPts = HL.hull ? HL.hull(topPts.concat(botPts)) : topPts;
+    const hullPts = PX.hull ? PX.hull(topPts.concat(botPts)) : topPts;
     tSolid.sil.setAttribute("d", poly(hullPts));
     tSolid.cr.setAttribute("d", open(inTop));
 
@@ -159,7 +159,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "sheet",
   means: "A precision drawer tray sliding out from under a docked plinth: pointer drag extends the sheet on ball-bearing slides.",
   rules: [1, 4, 5, 6, 7, 9, 10],

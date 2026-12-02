@@ -1,5 +1,5 @@
 {
-  "name": "hairline-fixture-next",
+  "name": "parallax-fixture-next",
   "private": true,
   "scripts": {
     "build": "next build",

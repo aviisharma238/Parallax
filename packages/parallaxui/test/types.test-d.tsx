@@ -4,10 +4,10 @@
  * an error. Vitest does not pick it up (it is not a `.test.` file).
  */
 import { createRef } from "react";
-import { basket, branches, cabinet, clearance, cluster, deployLiftoff, dish, drawer, dropdown, elevator, exploded, format, funnel, geneva, histogram, hopper, hub, keyboard, laptop, lockers, loupe, modal, padlock, patch, phone, phosphor, pipeline, plot, plug, query, rail, rebuild, relay, riffle, router, segmented, settle, sheet, sidings, sieve, slow, sparkline, stack, storm, terminal, terrain, terrainV2, turntable, vault, type Figure, type HairlineOptions } from "../src/index";
+import { basket, branches, cabinet, clearance, cluster, deployLiftoff, dish, drawer, dropdown, elevator, exploded, format, funnel, geneva, histogram, hopper, hub, keyboard, laptop, lockers, loupe, modal, padlock, patch, phone, phosphor, pipeline, plot, plug, query, rail, rebuild, relay, riffle, router, segmented, settle, sheet, sidings, sieve, slow, sparkline, stack, storm, terminal, terrain, terrainV2, turntable, vault, type Figure, type ParallaxOptions } from "../src/index";
 import * as vanilla from "../src/index";
 import * as components from "../src/react";
-import { Basket, Branches, Cabinet, Clearance, Cluster, DeployLiftoff, Dish, Drawer, Dropdown, Elevator, Exploded, Format, Funnel, Geneva, Histogram, Hopper, Hub, Keyboard, Laptop, Lockers, Loupe, Modal, Padlock, Patch, Phone, Phosphor, Pipeline, Plot, Plug, Query, Rail, Rebuild, Relay, Riffle, Router, Segmented, Settle, Sheet, Sidings, Sieve, Slow, Sparkline, Stack, Storm, Terminal, Terrain, TerrainV2, Turntable, Vault, type HairlineProps } from "../src/react";
+import { Basket, Branches, Cabinet, Clearance, Cluster, DeployLiftoff, Dish, Drawer, Dropdown, Elevator, Exploded, Format, Funnel, Geneva, Histogram, Hopper, Hub, Keyboard, Laptop, Lockers, Loupe, Modal, Padlock, Patch, Phone, Phosphor, Pipeline, Plot, Plug, Query, Rail, Rebuild, Relay, Riffle, Router, Segmented, Settle, Sheet, Sidings, Sieve, Slow, Sparkline, Stack, Storm, Terminal, Terrain, TerrainV2, Turntable, Vault, type ParallaxProps } from "../src/react";
 
 declare const el: HTMLElement;
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
@@ -17,7 +17,7 @@ const yes = <T extends true>() => {};
 riffle(el, { intensity: 0.8, theme: "dark", label: "Cards", onRead: (t: string) => t });
 riffle(el);
 for (const mount of [riffle, terrain, exploded, phosphor, slow, turntable, keyboard, elevator, phone, laptop, terminal, cabinet, branches, vault, lockers, padlock, patch, dish, router, loupe, sieve, rail, plug, query, drawer, basket, plot, hub, relay, settle, format, rebuild, stack, modal, dropdown, segmented, sheet, histogram, terrainV2, sparkline, funnel, storm, geneva, pipeline, cluster, sidings, deployLiftoff, clearance, hopper]) {
-  yes<Equal<typeof mount, (el: HTMLElement, options?: HairlineOptions) => Figure>>();
+  yes<Equal<typeof mount, (el: HTMLElement, options?: ParallaxOptions) => Figure>>();
   // @ts-expect-error the old per-figure options are gone
   mount(el, { stagger: 60 });
   // @ts-expect-error the old per-figure options are gone
@@ -33,7 +33,7 @@ slow(el, { intensity: "0.8" });
 exploded(el, { theme: "sepia" });
 // @ts-expect-error the element is required
 riffle();
-yes<Equal<keyof HairlineOptions, "intensity" | "theme" | "label" | "onRead" | "play">>();
+yes<Equal<keyof ParallaxOptions, "intensity" | "theme" | "label" | "onRead" | "play">>();
 terrain(document.createElement("div"), { play: true });
 <Terrain play />;
 
@@ -78,5 +78,5 @@ for (const C of [Riffle, Terrain, Exploded, Phosphor, Slow, Turntable, Keyboard,
 <Riffle>text</Riffle>;
 // @ts-expect-error the ref is to a div
 <Riffle ref={createRef<HTMLSpanElement>()} />;
-const props: HairlineProps = { intensity: 0.8, className: "w-80" };
+const props: ParallaxProps = { intensity: 0.8, className: "w-80" };
 void props;

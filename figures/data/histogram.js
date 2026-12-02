@@ -7,7 +7,7 @@ const {
   Cam, clamp, facing, fit, flatDot, mk, place, pointer, poly,
   prism, proj, reflect, register, rings, seg, solid, spring, stepS,
   disposer, put, unproj,
-} = HL;
+} = PX;
 
 const N = 12;
 const STEP = 11, BW = 8.5, BD = 32, BR = 2.4, BCR = 0.9;
@@ -146,7 +146,7 @@ function mount({ stage, svg, read }, value) {
   return { set: (v) => { spread = v; }, destroy: bag.dispose };
 }
 
-hairline({
+parallax({
   name: "histogram",
   means: "Twelve density bars in a terraced tray: the pointer scrubs the bins, lifting bars in a smooth Gaussian wave with a fluid crest.",
   rules: [1, 2, 4, 5, 8, 9, 10],

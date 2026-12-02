@@ -12,8 +12,8 @@ import {
  * rate down to the slider's value, so everything keeps moving, just slowly
  * enough to read. The crate nearest the pointer lifts and its serial goes to
  * the read-out. The gate's two posts and lintel are depth-sorted with the
- * crates, and brighten as a crate passes under them. Ported from the study's `#slow`
- * (design/lab-hairline/cartilha-v2.html).
+ * crates, and brighten as a crate passes under them. Ported from the design
+ * study.
  *
  * Ambient: the loop runs every frame while the stage is on screen (the stage
  * puts it to sleep offscreen). Under reduced motion the resting rate is 0, so

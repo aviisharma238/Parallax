@@ -14,7 +14,7 @@
 const {
   Cam, fit, proj, facing, rrect, prism, poly, open, clamp,
   spring, stepS, tween, tset, tval, tdone, mk, solid, put, register, pointer, disposer,
-} = HL;
+} = PX;
 
 // The mark's centres, measured off it in pixels at K world units a pixel: u along
 // the board, z up, stretched back by what the camera's tilt and turn take off.
@@ -177,7 +177,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "mastra",
   means: "No agents connected: the pointer draws the lone sphere to the M, a neck forms, stretches, and lets go.",
   rules: [3, 4, 5, 8],

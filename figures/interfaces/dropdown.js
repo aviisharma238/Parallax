@@ -8,7 +8,7 @@ const {
   Cam, clamp, facing, fit, flatDot, mk, open, place, pointer, poly,
   prism, proj, reflect, register, ringAt, rings, rrect, run, seg,
   solid, spring, stepS, disposer, put, unproj,
-} = HL;
+} = PX;
 
 const PW = 74, PD = 24, PR = 4, PB = 1.2, PTH = 3.2;
 const BW = 86, BD = 38, BR = 6, BB = 1.8;
@@ -62,7 +62,7 @@ function mount({ stage, svg, read }, value) {
     const botPts = pRing.map((q) => w(q.u, q.v, z0));
     const inTop = pIn.map((q) => w(q.u, q.v, z1));
 
-    const hullPts = HL.hull ? HL.hull(topPts.concat(botPts)) : topPts;
+    const hullPts = PX.hull ? PX.hull(topPts.concat(botPts)) : topPts;
     pl.sol.sil.setAttribute("d", poly(hullPts));
     pl.sol.cr.setAttribute("d", open(inTop));
 
@@ -178,7 +178,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "dropdown",
   means: "Four cascading menu plates on a post: vertical motion unrolls the tiers, and hovering tilts a plate with detent pips.",
   rules: [1, 2, 4, 7, 9, 10],

@@ -9,7 +9,7 @@
 const {
   Cam, clamp, facing, fit, fillet, hull, open, poly, prism, proj, rings, seg, solid, put,
   spring, stepS, disposer, mk, pointer, register,
-} = HL;
+} = PX;
 
 const R = 14, ZB = 12, CYL = 26, TOP = 64, FIN = 12, NZ = 3.5, PILOT = 14, FL = 32, FR0 = 5, FR = 7.5, TRAIL = 4.5, RMAX = 40;
 const WZ = 36, WR = 6.5, MH = 50, ARM = 40;
@@ -141,7 +141,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "deploy-liftoff",
   means: "A rocket on its pad: the pointer's height is the thrust, and raised high enough it lifts off on a flame and settles back.",
   rules: [1, 3, 5, 8],

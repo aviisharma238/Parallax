@@ -17,11 +17,11 @@ export function FAQ({ bundleSize, totalCount }: { bundleSize: string; totalCount
     },
     {
       q: "How do theme colors and dark mode work?",
-      a: "Figures inherit six CSS custom properties (--hairline-plate, --hairline-hi, --hairline-edge, --hairline-mid, --hairline-lo, --hairline-stroke) and react automatically to .dark, data-theme=\"dark\", or color-scheme.",
+      a: "Figures inherit six CSS custom properties (--parallax-plate, --parallax-hi, --parallax-edge, --parallax-mid, --parallax-lo, --parallax-stroke) and react automatically to .dark, data-theme=\"dark\", or color-scheme.",
     },
     {
       q: "Can I create custom isometric figures?",
-      a: "Yes. Install the hairline-create or hairline-adopt skills to generate self-contained, single-file SVG figures with spring physics from a prompt or existing SVG.",
+      a: "Yes. Install the parallax-create or parallax-adopt skills to generate self-contained, single-file SVG figures with spring physics from a prompt or existing SVG.",
     },
     {
       q: "What is the bundle footprint?",

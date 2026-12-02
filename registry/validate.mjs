@@ -10,7 +10,7 @@ import { join } from "node:path";
 import Ajv from "ajv";
 
 const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
-const file = join(import.meta.dirname, "..", "apps", "site", "public", "r", "hairline.json");
+const file = join(import.meta.dirname, "..", "apps", "site", "public", "r", "parallax.json");
 
 let item;
 try { item = JSON.parse(readFileSync(file, "utf8")); }
@@ -27,7 +27,7 @@ const problems = [];
 if (!validate(item)) for (const e of validate.errors) problems.push(`schema: ${e.instancePath || "/"} ${e.message}`);
 const [source] = item.files ?? [];
 if (item.dependencies?.join() !== "parallax-ui") problems.push("dependencies must be exactly parallax-ui");
-if (source?.path !== "components/ui/hairline.tsx") problems.push("the file must be components/ui/hairline.tsx");
+if (source?.path !== "components/ui/parallax.tsx") problems.push("the file must be components/ui/parallax.tsx");
 if (!source?.content?.startsWith('"use client";')) problems.push('the file must start with "use client"');
 for (const name of ["Riffle", "Terrain", "Exploded", "Phosphor", "Slow", "Turntable", "Keyboard", "Elevator", "Phone", "Laptop", "Terminal", "Cabinet", "Branches", "Vault", "Lockers", "Padlock", "Patch", "Dish", "Router", "Hub", "Relay", "Settle", "Format", "Rebuild", "Stack"]) {
   if (!source?.content?.includes(`export function ${name}(`)) problems.push(`the file does not export ${name}`);
@@ -35,4 +35,4 @@ for (const name of ["Riffle", "Terrain", "Exploded", "Phosphor", "Slow", "Turnta
 if (/localhost/.test(JSON.stringify(item)) && process.env.VERCEL) problems.push("the item points at localhost in a deployed build");
 
 if (problems.length) { console.error(problems.map((p) => `  ✗ ${p}`).join("\n")); process.exit(1); }
-console.log("  ✓ hairline.json is a valid shadcn registry item");
+console.log("  ✓ parallax.json is a valid shadcn registry item");

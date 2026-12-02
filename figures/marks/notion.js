@@ -13,7 +13,7 @@
 const {
   Cam, clamp, facing, fillet, fit, hull, open, poly, proj, rad, ringAt, rrect, run, spring, stepS,
   disposer, mk, pointer, register,
-} = HL;
+} = PX;
 
 const L = 96, H = 86, LT = 10, T = 9, F = 52, R = 12, RD = 3, REST = 58, WIDEST = 125;
 
@@ -124,7 +124,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "notion",
   means: "Notion's cube as a box: the pointer's height lifts the lid on a spring, and inside there are no pages.",
   rules: [1, 5, 6, 9],

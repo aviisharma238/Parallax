@@ -13,7 +13,7 @@
 const {
   Cam, clamp, facing, fit, prism, proj, rings, spring, stepS,
   mk, pointer, put, register, disposer, solid,
-} = HL;
+} = PX;
 
 const N = 12, GAP = 14, RAD = 5, CAP = 40, BURST = 64, PB = 5;
 const X1 = (N - 1) * GAP, PX0 = -22, PX1 = X1 + 22, PY0 = -10, PY1 = 10;
@@ -102,7 +102,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "clearance",
   means: "Each second is a column of requests: a burst lifts the ones near the pointer, and none of them gets past the bar.",
   rules: [1, 3, 5, 9],

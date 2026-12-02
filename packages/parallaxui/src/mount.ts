@@ -3,7 +3,7 @@ import { LAP, tour, type FigureHandle, type FigureMount, type Readout, type Tour
 import { parameter, type FigureId } from "./intensity";
 
 /**
- * Hairline — the public wrapper around an engine. An engine draws into an svg
+ * Parallax — the public wrapper around an engine. An engine draws into an svg
  * it is handed and writes its caption to a read-out; this file makes both,
  * dresses the host element, and gives back the two calls a consumer needs.
  *
@@ -12,7 +12,7 @@ import { parameter, type FigureId } from "./intensity";
  */
 
 /** What every figure takes. */
-export type HairlineOptions = {
+export type ParallaxOptions = {
   /** How strongly the figure answers the pointer, from 0 (subtle) to 1 (strong). Default 0.5. */
   intensity?: number;
   /** `"auto"` follows the page: an ancestor with class `dark` or `data-theme="dark"`, then the page's `color-scheme`. Default `"auto"`. */
@@ -31,7 +31,7 @@ export type HairlineOptions = {
 
 export type Figure = {
   /** Changes options on the running figure. A key set to `undefined` goes back to its default; a key left out stays as it was. */
-  update(options: HairlineOptions): void;
+  update(options: ParallaxOptions): void;
   /** Stops the figure and removes what it added to the element. Safe to call twice. */
   destroy(): void;
 };
@@ -59,16 +59,16 @@ const report = (err: unknown) => {
   else setTimeout(() => { throw err; });
 };
 
-export function create(spec: Spec, el: HTMLElement, options?: HairlineOptions): Figure {
+export function create(spec: Spec, el: HTMLElement, options?: ParallaxOptions): Figure {
   if (typeof document === "undefined") {
-    throw new Error(`hairline: ${spec.id}() needs a DOM. Call it in the browser, once the element exists: in an effect, in onMount, or in a script after the element.`);
+    throw new Error(`parallax: ${spec.id}() needs a DOM. Call it in the browser, once the element exists: in an effect, in onMount, or in a script after the element.`);
   }
   if (!el || el.nodeType !== 1) {
-    throw new TypeError(`hairline: ${spec.id}() takes an element as its first argument, and got ${el === null ? "null" : typeof el}.`);
+    throw new TypeError(`parallax: ${spec.id}() takes an element as its first argument, and got ${el === null ? "null" : typeof el}.`);
   }
   mounted.get(el)?.();
 
-  const opts: HairlineOptions = { ...options };
+  const opts: ParallaxOptions = { ...options };
   const doc = el.ownerDocument;
   const root = el.getRootNode();
   const styleRoot = root.nodeType === 9 || "host" in root ? (root as Document | ShadowRoot) : doc;
@@ -83,10 +83,10 @@ export function create(spec: Spec, el: HTMLElement, options?: HairlineOptions): 
     else { el.setAttribute(name, value); owned.add(name); }
   };
   const dress = () => {
-    attr("data-hairline-theme", opts.theme === "light" || opts.theme === "dark" ? opts.theme : null);
+    attr("data-parallax-theme", opts.theme === "light" || opts.theme === "dark" ? opts.theme : null);
     attr("aria-label", el.hasAttribute("aria-labelledby") ? null : typeof opts.label === "string" ? opts.label : spec.label);
   };
-  attr("data-hairline", spec.id);
+  attr("data-parallax", spec.id);
   attr("role", spec.focusable ? "group" : "img");
   if (spec.focusable) attr("tabindex", "0");
   dress();
@@ -98,7 +98,7 @@ export function create(spec: Spec, el: HTMLElement, options?: HairlineOptions): 
   let live: HTMLElement | null = null;
   if (spec.focusable) {
     live = doc.createElement("span");
-    live.setAttribute("data-hairline-live", "");
+    live.setAttribute("data-parallax-live", "");
     live.setAttribute("aria-live", "polite");
     el.appendChild(live);
   }

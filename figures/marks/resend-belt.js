@@ -9,7 +9,7 @@
 const {
   Cam, clamp, facing, fit, open, poly, prism, proj, rad, seg, solid, put,
   spring, stepS, disposer, mk, pointer, register,
-} = HL;
+} = PX;
 
 const T = 16, W = 48, BH = 7, BW = 17, GAP = 30, X0 = W - 11, XE = W + 96, LIFT = 1.2;
 const TX0 = XE + 3, TX1 = XE + 47, TY = 24, RIM = 5, KEEP = 4, HOP = 560;
@@ -190,7 +190,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "resend-belt",
   means: "The R on its block: while the pointer is over it, the belt runs and the letters come out from under it into the tray.",
   rules: [5, 8, 10],

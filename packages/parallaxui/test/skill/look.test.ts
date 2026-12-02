@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { beats, moved } from "../../../../skills/hairline-create/look.mjs";
+import { beats, moved } from "../../../../skills/parallax-create/look.mjs";
 
 /** moved: the pixels inked in one picture and not the other, over the rest picture's ink. */
 it("is nothing when the two pictures are the same", () => {
@@ -44,7 +44,7 @@ const fakePw = (chromeWorks: boolean) => {
 };
 
 it("launch starts the installed Chrome first, then Playwright's Chromium", async () => {
-  const { launch, playwright } = await import("../../../../skills/hairline-create/look.mjs");
+  const { launch, playwright } = await import("../../../../skills/parallax-create/look.mjs");
   expect(typeof playwright).toBe("function");
   const a = fakePw(true);
   await expect(launch(a.pw)).resolves.toBe("browser");

@@ -46,7 +46,7 @@ function BentoCard({ shelf, shelfHref, color, name, tagline, description, classN
   );
 }
 
-/** Five curated live figures demonstrating package components and hairline-create outputs. */
+/** Five curated live figures demonstrating package components and parallax-create outputs. */
 export function FeaturedBento() {
   const terrainV2 = entry("terrainV2");
   const geneva = entry("geneva");

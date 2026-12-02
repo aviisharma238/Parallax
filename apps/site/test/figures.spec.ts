@@ -25,7 +25,7 @@ test("/figures prerenders forty-nine empty boxes among fifty-six tiles, then dra
   const noise = watch(page);
   await page.goto("/figures");
   await expect(tiles(page)).toHaveCount(56);
-  await expect(page.locator(".fig-tile [data-hairline] > svg")).toHaveCount(49);
+  await expect(page.locator(".fig-tile [data-parallax] > svg")).toHaveCount(49);
   await expect(page.locator(".fig-tile .fig-ghost, .fig-tile[data-planned]")).toHaveCount(0);
   await expect(page.locator("h1")).toHaveText("Every figure, by what it draws.");
   await expect(page.locator(".doc-section h2")).toHaveText(SHELVES);
@@ -43,7 +43,7 @@ test("the shelves filter: All is pressed at first, a shelf shows only itself and
   await expect(shelf(page, "All")).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator(".doc-section h2")).toHaveText(["Machines"]);
   await expect(tiles(page)).toHaveCount(4);
-  await expect(page.locator(".fig-tile [data-hairline] > svg")).toHaveCount(4);
+  await expect(page.locator(".fig-tile [data-parallax] > svg")).toHaveCount(4);
   expect(new URL(page.url()).hash).toBe("#machines");
   // the plate sits under the pressed row
   await expect.poll(() => page.evaluate(() => {
@@ -95,7 +95,7 @@ test("picking a figure opens the drawer: the figure large, the slider, what it r
   await expect(drawer.locator("h2")).toHaveText("Terrain");
   await expect(drawer.locator(".detail-shelf")).toHaveText("Data");
   await expect(drawer.locator(".detail-close")).toBeFocused();
-  await expect(drawer.locator("[data-hairline] > svg")).toHaveCount(1);
+  await expect(drawer.locator("[data-parallax] > svg")).toHaveCount(1);
   await expect(drawer.locator(".detail-sum")).toContainText("Higher intensity: A wider area rises.");
   await expect(drawer.locator(".detail-reads b")).not.toBeEmpty();
 
@@ -223,10 +223,10 @@ test("the Marks shelf shows figures the skill made, each using the unified drawe
   const drawer = page.locator("#figure-drawer");
   await expect(drawer).toContainText("not affiliated");
   await expect(drawer.getByRole("tab")).toHaveText(["React", "Vanilla", "CDN"]);
-  await expect(drawer.locator(".code-body")).toContainText("/skill/hairline-vercel.html?theme=light");
+  await expect(drawer.locator(".code-body")).toContainText("/skill/parallax-vercel.html?theme=light");
   await expect(drawer.locator("input[type=range]")).toHaveCount(1);
   await expect(drawer.locator(".detail-reads b")).not.toBeEmpty();
-  await expect(drawer.getByRole("link", { name: "hairline-create" })).toHaveAttribute("href", "/skills");
+  await expect(drawer.getByRole("link", { name: "parallax-create" })).toHaveAttribute("href", "/skills");
 });
 
 test("Escape pressed inside a made page's frame closes the drawer, as it does outside", async ({ page }) => {
@@ -245,7 +245,7 @@ test("Escape pressed inside a made page's frame closes the drawer, as it does ou
 
 // Review Focus 4: a page that does not load leaves the tile its box
 test("a made tile keeps its box when its page is missing", async ({ page }) => {
-  await page.route("**/skill/hairline-mastra.html*", (route) => route.fulfill({ status: 404, body: "" }));
+  await page.route("**/skill/parallax-mastra.html*", (route) => route.fulfill({ status: 404, body: "" }));
   await page.goto("/figures#marks");
   // the hash is read after mount and the shelves are built again for it: measure the frame that stays
   await expect(page.locator('.shelf[data-filter="marks"]')).toHaveAttribute("aria-pressed", "true");
@@ -257,7 +257,7 @@ test("a made tile keeps its box when its page is missing", async ({ page }) => {
 test("a made tile never shows its page's controls while the page loads", async ({ page }) => {
   let release!: () => void;
   const held = new Promise<void>((done) => (release = done));
-  await page.route("**/skill/hairline-vercel.html*", async (route) => {
+  await page.route("**/skill/parallax-vercel.html*", async (route) => {
     await held;
     await route.continue();
   });

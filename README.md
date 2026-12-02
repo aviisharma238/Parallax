@@ -207,21 +207,21 @@ Parallax components are styled via 6 CSS custom properties. You can declare them
 
 ```css
 :root {
-  --hairline-plate: #ffffff;   /* Fill of base plates hiding background objects */
-  --hairline-hi: #232327;      /* Primary highlighted strokes & active states */
-  --hairline-edge: #a4a4ac;    /* Silhouette boundaries and secondary lines */
-  --hairline-mid: #c3c3c9;     /* Tertiary strokes and passive framework */
-  --hairline-lo: #e0e0e4;      /* Receding guides, dots, and inactive paths */
-  --hairline-stroke: 0.9;      /* Global stroke width in CSS pixels */
+  --parallax-plate: #ffffff;   /* Fill of base plates hiding background objects */
+  --parallax-hi: #232327;      /* Primary highlighted strokes & active states */
+  --parallax-edge: #a4a4ac;    /* Silhouette boundaries and secondary lines */
+  --parallax-mid: #c3c3c9;     /* Tertiary strokes and passive framework */
+  --parallax-lo: #e0e0e4;      /* Receding guides, dots, and inactive paths */
+  --parallax-stroke: 0.9;      /* Global stroke width in CSS pixels */
 }
 
 .dark {
-  --hairline-plate: #0a0a0a;
-  --hairline-hi: #ededed;
-  --hairline-edge: #737373;
-  --hairline-mid: #404040;
-  --hairline-lo: #262626;
-  --hairline-stroke: 0.9;
+  --parallax-plate: #0a0a0a;
+  --parallax-hi: #ededed;
+  --parallax-edge: #737373;
+  --parallax-mid: #404040;
+  --parallax-lo: #262626;
+  --parallax-stroke: 0.9;
 }
 ```
 
@@ -231,8 +231,8 @@ Parallax components are styled via 6 CSS custom properties. You can declare them
 
 Parallax includes autonomous AI creation skills located in `skills/`:
 
-- **`/hairline-create <idea>`** — Automatically constructs a new isometric line figure adhering to Parallax's 10 aesthetic rules, validates geometry, tests spring timing, and outputs a self-contained HTML/JS bundle.
-- **`/hairline-adopt <file.svg>`** — Deconstructs an existing SVG asset or brand logo and translates its silhouette into a reactive isometric 3D component.
+- **`/parallax-create <idea>`** — Automatically constructs a new isometric line figure adhering to Parallax's 10 aesthetic rules, validates geometry, tests spring timing, and outputs a self-contained HTML/JS bundle.
+- **`/parallax-adopt <file.svg>`** — Deconstructs an existing SVG asset or brand logo and translates its silhouette into a reactive isometric 3D component.
 
 ---
 
@@ -262,10 +262,8 @@ parallax/
 - **Author & Maintainer:** **Ayush Sharma** ([@aviisharma238](https://github.com/aviisharma238))
 - **Official Repository:** [https://github.com/aviisharma238/Parallax](https://github.com/aviisharma238/Parallax)
 - **Official Website:** [https://parallaxui.vercel.app/](https://parallaxui.vercel.app/)
-- **Upstream Attribution:** Built upon the original isometric research, core math, and foundation developed by Lucas Marques ([lucasmarkes.com](https://lucasmarkes.com)).
 
 ## License
 
 Parallax is released under the **[MIT License](./LICENSE)**.
 All original contributions Copyright © 2026 Ayush Sharma.
-Upstream foundation Copyright © 2026 Lucas Marques.

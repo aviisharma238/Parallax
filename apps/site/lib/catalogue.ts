@@ -46,8 +46,8 @@ const drawn = (id: FigureId): Entry => {
   return { id, name, summary, stronger, drawn: true };
 };
 
-const COMMAND = "/hairline-create";
-const ADOPT = "/hairline-adopt";
+const COMMAND = "/parallax-create";
+const ADOPT = "/parallax-adopt";
 /** A figure the skill drew: its page in public/skill and the line that asked for it. test/catalogue.test.ts holds both to lib/skill.ts, which a client module cannot import. */
 const made = (
   id: string,
@@ -62,7 +62,7 @@ const made = (
   summary,
   stronger,
   drawn: false,
-  made: { file: `hairline-${id}.html`, prompt: `${command} ${idea}` },
+  made: { file: `parallax-${id}.html`, prompt: `${command} ${idea}` },
 });
 
 export const SHELVES: Shelf[] = [

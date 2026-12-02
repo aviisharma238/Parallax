@@ -6,7 +6,7 @@
 const {
   Cam, clamp, facing, fit, flatDot, mk, open, place, pointer, poly,
   prism, proj, reflect, register, rings, seg, solid, spring, stepS, disposer, put, unproj,
-} = HL;
+} = PX;
 
 const BW = 124, BD = 40, BR = 6, BB = 1.8, BH = 5.0, N = 24, POST_H = 26, POST_R = 3.5;
 
@@ -78,7 +78,7 @@ function mount({ stage, svg, read }, value) {
     const calZ = baseHeights[nearest] - defl * elasticity;
     const w = (x, y, z) => P(cx + x, y, calZ + z);
     const topPts = cRing.map((q) => w(q.u, q.v, 2.5)), botPts = cRing.map((q) => w(q.u, q.v, -1.5));
-    const hullPts = HL.hull ? HL.hull(topPts.concat(botPts)) : topPts;
+    const hullPts = PX.hull ? PX.hull(topPts.concat(botPts)) : topPts;
     cSolid.sil.setAttribute("d", poly(hullPts));
     cSolid.cr.setAttribute("d", open(cIn.map((q) => w(q.u, q.v, 2.5))));
     plumbLine.setAttribute("d", seg(P(cx, 0, calZ - 1.5), P(cx, 0, BH + 0.4)));
@@ -154,7 +154,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "sparkline",
   means: "A 24-station trend wire between tension posts: horizontal scrubbing moves a read caliper that deflects the wire with dynamic drop pips.",
   rules: [1, 2, 4, 5, 7, 8, 9, 10],

@@ -1,7 +1,7 @@
 /**
- * The skill's kernel: packages/hairline/src/core as one plain script that
- * defines a single global, HL. `node scripts/kernel.mjs` writes
- * skills/hairline-create/kernel.js; with `--check` it writes nothing and exits
+ * The skill's kernel: packages/parallaxui/src/core as one plain script that
+ * defines a single global, PX. `node scripts/kernel.mjs` writes
+ * skills/parallax-create/kernel.js; with `--check` it writes nothing and exits
  * 1 when the committed file is not what the source gives now.
  *
  * The output is not minified: an agent reads the index at its top, and a
@@ -15,12 +15,12 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const OUT = join(ROOT, "skills/hairline-create/kernel.js");
+const OUT = join(ROOT, "skills/parallax-create/kernel.js");
 const FILES = ["iso", "motion", "stage", "styles"];
 
-/* One name per line, three spaces in: test/skill/kernel.test.ts holds this list to HL's keys. */
+/* One name per line, three spaces in: test/skill/kernel.test.ts holds this list to PX's keys. */
 const INDEX = `/*
- * HL: everything a figure may call. Read this index; the code under it is the
+ * PX: everything a figure may call. Read this index; the code under it is the
  * package's src/core, unchanged, and a figure should not need to read it.
  *
  * Every figure is drawn in a 400 × 320 viewBox. World space is x/y on the
@@ -114,15 +114,15 @@ export async function kernel() {
     absWorkingDir: ROOT,
     bundle: true,
     format: "iife",
-    globalName: "HL",
+    globalName: "PX",
     target: "es2020",
     charset: "utf8",
     legalComments: "none",
     write: false,
   });
-  const text = result.outputFiles[0].text.trimEnd().replaceAll("// packages/parallaxui/src/core/", "// packages/hairline/src/core/");
-  const body = `${INDEX}\n${text}\n/* /hairline kernel */\n`;
-  return `/* hairline kernel sha256:${createHash("sha256").update(body).digest("hex")} */\n${body}`;
+  const text = result.outputFiles[0].text.trimEnd();
+  const body = `${INDEX}\n${text}\n/* /parallax kernel */\n`;
+  return `/* parallax kernel sha256:${createHash("sha256").update(body).digest("hex")} */\n${body}`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -131,12 +131,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     let have = "";
     try { have = readFileSync(OUT, "utf8"); } catch { /* not generated yet: stale */ }
     if (have !== text) {
-      console.error("skills/hairline-create/kernel.js is stale: run `pnpm kernel` and commit the result.");
+      console.error("skills/parallax-create/kernel.js is stale: run `pnpm kernel` and commit the result.");
       process.exit(1);
     }
     console.log("kernel is current");
   } else {
     writeFileSync(OUT, text);
-    console.log(`wrote skills/hairline-create/kernel.js: ${text.split("\n").length} lines, ${Buffer.byteLength(text)} bytes`);
+    console.log(`wrote skills/parallax-create/kernel.js: ${text.split("\n").length} lines, ${Buffer.byteLength(text)} bytes`);
   }
 }

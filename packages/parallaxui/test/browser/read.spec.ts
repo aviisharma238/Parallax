@@ -12,12 +12,12 @@ import { fileURLToPath } from "node:url";
  * a fixture, with the look's cache holding this repo's playwright-core, so
  * nothing is installed and it drives the same Chrome.
  */
-const SKILL = fileURLToPath(new URL("../../../../skills/hairline-create/", import.meta.url));
+const SKILL = fileURLToPath(new URL("../../../../skills/parallax-create/", import.meta.url));
 const FIX = fileURLToPath(new URL("../skill/fixtures/", import.meta.url));
 const from = (pkg: string, at: string) => createRequire(at).resolve(pkg + "/package.json");
 const CORE = dirname(from("playwright-core", from("playwright", from("@playwright/test", import.meta.url))));
 
-const cache = mkdtempSync(join(tmpdir(), "hl-read-cache-"));
+const cache = mkdtempSync(join(tmpdir(), "px-read-cache-"));
 mkdirSync(join(cache, "node_modules"));
 symlinkSync(CORE, join(cache, "node_modules", "playwright-core"), "dir");
 
@@ -46,10 +46,10 @@ test.describe("read.mjs", () => {
   test.setTimeout(60_000);
 
   test("writes the picture and the full card for an icon, and prints the card", async () => {
-    const cwd = mkdtempSync(join(tmpdir(), "hl-read-"));
-    const run = await read(cwd, { HAIRLINE_LOOK_CACHE: cache }, FIX + "rocket.svg");
+    const cwd = mkdtempSync(join(tmpdir(), "px-read-"));
+    const run = await read(cwd, { PARALLAX_LOOK_CACHE: cache }, FIX + "rocket.svg");
     expect(run.code, run.out).toBe(0);
-    const png = join(cwd, "hairline-rocket-source.png"), txt = join(cwd, "hairline-rocket-source.txt");
+    const png = join(cwd, "parallax-rocket-source.png"), txt = join(cwd, "parallax-rocket-source.txt");
     const bytes = readFileSync(png);
     expect(bytes.subarray(0, 8).toString("hex")).toBe(PNG);
     /* 400 × 400 CSS pixels, taken at twice the density */
@@ -63,15 +63,15 @@ test.describe("read.mjs", () => {
     expect(card).toMatch(/^#2 {2}circle {2}g#rocket {2}box 10\.5\.\.13\.5 × 7\.\.10 .* filled {2}closed, curves {2}inside #1, middle$/m);
     expect(card).toMatch(/^#4 {2}path {4}g#rocket .* mirror of #3$/m);
     expect(card).toMatch(/^#5 {2}path {4}g#flame .* filled {2}closed, curves {2}below #1, touching$/m);
-    expect(run.out).toMatch(/^picture .*hairline-rocket-source\.png$/m);
-    expect(run.out).toMatch(/^card .*hairline-rocket-source\.txt$/m);
+    expect(run.out).toMatch(/^picture .*parallax-rocket-source\.png$/m);
+    expect(run.out).toMatch(/^card .*parallax-rocket-source\.txt$/m);
   });
 
   test("measures a file with width and height and no viewBox, and leaves <defs> out", async () => {
-    const cwd = mkdtempSync(join(tmpdir(), "hl-read-"));
-    const run = await read(cwd, { HAIRLINE_LOOK_CACHE: cache }, FIX + "mixed.svg", "--name", "Mixed One");
+    const cwd = mkdtempSync(join(tmpdir(), "px-read-"));
+    const run = await read(cwd, { PARALLAX_LOOK_CACHE: cache }, FIX + "mixed.svg", "--name", "Mixed One");
     expect(run.code, run.out).toBe(0);
-    const card = readFileSync(join(cwd, "hairline-mixed-one-source.txt"), "utf8");
+    const card = readFileSync(join(cwd, "parallax-mixed-one-source.txt"), "utf8");
     expect(card.split("\n")[0]).toBe("mixed.svg  viewBox 0 0 48 32 (from width and height)  (1.5:1)  2 shapes in 0 groups");
     /* the rect, and the circle the <use> brings in at 8,8; nothing from <defs> itself */
     expect(card).toMatch(/^#1 {2}rect /m);
@@ -81,43 +81,43 @@ test.describe("read.mjs", () => {
   });
 
   test("puts a transformed shape where it is drawn, not where its own coordinates say", async () => {
-    const cwd = mkdtempSync(join(tmpdir(), "hl-read-"));
-    const run = await read(cwd, { HAIRLINE_LOOK_CACHE: cache }, FIX + "moved.svg");
+    const cwd = mkdtempSync(join(tmpdir(), "px-read-"));
+    const run = await read(cwd, { PARALLAX_LOOK_CACHE: cache }, FIX + "moved.svg");
     expect(run.code, run.out).toBe(0);
-    expect(readFileSync(join(cwd, "hairline-moved-source.txt"), "utf8")).toMatch(/^#1 {2}rect {4}g#moved {3}box 20\.\.30 × 40\.\.50 /m);
+    expect(readFileSync(join(cwd, "parallax-moved-source.txt"), "utf8")).toMatch(/^#1 {2}rect {4}g#moved {3}box 20\.\.30 × 40\.\.50 /m);
   });
 
   test("measures a shape inside a nested <svg> where it is drawn", async () => {
-    const cwd = mkdtempSync(join(tmpdir(), "hl-read-"));
-    const run = await read(cwd, { HAIRLINE_LOOK_CACHE: cache }, FIX + "nested.svg");
+    const cwd = mkdtempSync(join(tmpdir(), "px-read-"));
+    const run = await read(cwd, { PARALLAX_LOOK_CACHE: cache }, FIX + "nested.svg");
     expect(run.code, run.out).toBe(0);
-    expect(readFileSync(join(cwd, "hairline-nested-source.txt"), "utf8")).toMatch(/^#2 {2}rect {4}- {9}box 0\.\.12 × 0\.\.12 /m);
+    expect(readFileSync(join(cwd, "parallax-nested-source.txt"), "utf8")).toMatch(/^#2 {2}rect {4}- {9}box 0\.\.12 × 0\.\.12 /m);
   });
 
   test("never runs the SVG's scripts: the card is of the drawing as written", async () => {
-    const cwd = mkdtempSync(join(tmpdir(), "hl-read-"));
-    const run = await read(cwd, { HAIRLINE_LOOK_CACHE: cache }, FIX + "scripted.svg");
+    const cwd = mkdtempSync(join(tmpdir(), "px-read-"));
+    const run = await read(cwd, { PARALLAX_LOOK_CACHE: cache }, FIX + "scripted.svg");
     expect(run.code, run.out).toBe(0);
-    expect(readFileSync(join(cwd, "hairline-scripted-source.txt"), "utf8")).toMatch(/^#1 {2}rect {4}- {9}box 10\.\.90 × 10\.\.90 /m);
+    expect(readFileSync(join(cwd, "parallax-scripted-source.txt"), "utf8")).toMatch(/^#1 {2}rect {4}- {9}box 10\.\.90 × 10\.\.90 /m);
   });
 
   test("draws light ink on dark, and says so on the ink line", async () => {
-    const cwd = mkdtempSync(join(tmpdir(), "hl-read-"));
-    const run = await read(cwd, { HAIRLINE_LOOK_CACHE: cache }, FIX + "light.svg");
+    const cwd = mkdtempSync(join(tmpdir(), "px-read-"));
+    const run = await read(cwd, { PARALLAX_LOOK_CACHE: cache }, FIX + "light.svg");
     expect(run.code, run.out).toBe(0);
-    const card = readFileSync(join(cwd, "hairline-light-source.txt"), "utf8");
+    const card = readFileSync(join(cwd, "parallax-light-source.txt"), "utf8");
     expect(card.split("\n")[2]).toBe("ink: 4..20 × 4..20  (67% × 67% of the viewBox)  light ink: the picture is on dark");
-    expect(corner(readFileSync(join(cwd, "hairline-light-source.png")))).toEqual([24, 24, 27]);
+    expect(corner(readFileSync(join(cwd, "parallax-light-source.png")))).toEqual([24, 24, 27]);
     /* dark ink stays on white */
-    await read(cwd, { HAIRLINE_LOOK_CACHE: cache }, FIX + "rocket.svg");
-    expect(corner(readFileSync(join(cwd, "hairline-rocket-source.png")))).toEqual([255, 255, 255]);
+    await read(cwd, { PARALLAX_LOOK_CACHE: cache }, FIX + "rocket.svg");
+    expect(corner(readFileSync(join(cwd, "parallax-rocket-source.png")))).toEqual([255, 255, 255]);
   });
 
   test("lists each piece of a path drawn in several, a relative move after a close included", async () => {
-    const cwd = mkdtempSync(join(tmpdir(), "hl-read-"));
-    const run = await read(cwd, { HAIRLINE_LOOK_CACHE: cache }, FIX + "compound.svg");
+    const cwd = mkdtempSync(join(tmpdir(), "px-read-"));
+    const run = await read(cwd, { PARALLAX_LOOK_CACHE: cache }, FIX + "compound.svg");
     expect(run.code, run.out).toBe(0);
-    const card = readFileSync(join(cwd, "hairline-compound-source.txt"), "utf8");
+    const card = readFileSync(join(cwd, "parallax-compound-source.txt"), "utf8");
     expect(card.split("\n")[0]).toBe("compound.svg  viewBox 0 0 20 20  (1:1)  3 shapes in 0 groups");
     expect(card).toMatch(/^#1 {2}path {4}- {9}box 2\.\.8 × 2\.\.8 .* closed, lines, part 1 of 3/m);
     /* m10 0 after z starts at the first piece's start, 2,2, so at 12,2 */
@@ -126,27 +126,27 @@ test.describe("read.mjs", () => {
   });
 
   test("without a browser, writes the reduced card, no picture, and exits 0", async () => {
-    const cwd = mkdtempSync(join(tmpdir(), "hl-read-"));
+    const cwd = mkdtempSync(join(tmpdir(), "px-read-"));
     /* an empty cache, no npm on the PATH and no NODE_PATH (pnpm sets one): playwright-core cannot be had */
-    const empty = mkdtempSync(join(tmpdir(), "hl-read-nocache-"));
-    const run = await read(cwd, { HAIRLINE_LOOK_CACHE: empty, PATH: "", NODE_PATH: "" }, FIX + "rocket.svg");
+    const empty = mkdtempSync(join(tmpdir(), "px-read-nocache-"));
+    const run = await read(cwd, { PARALLAX_LOOK_CACHE: empty, PATH: "", NODE_PATH: "" }, FIX + "rocket.svg");
     expect(run.code, run.out).toBe(0);
-    expect(existsSync(join(cwd, "hairline-rocket-source.png"))).toBe(false);
-    const card = readFileSync(join(cwd, "hairline-rocket-source.txt"), "utf8");
+    expect(existsSync(join(cwd, "parallax-rocket-source.png"))).toBe(false);
+    const card = readFileSync(join(cwd, "parallax-rocket-source.txt"), "utf8");
     expect(card).toContain("shapes: 4 path, 1 circle");
     expect(card).toContain("no browser: boxes and the picture were not taken");
     expect(run.out).toMatch(/^no browser: /m);
   });
 
   test("refuses what it cannot read, with one line and exit 2", async () => {
-    const cwd = mkdtempSync(join(tmpdir(), "hl-read-"));
-    const bad = await read(cwd, { HAIRLINE_LOOK_CACHE: cache }, FIX + "broken.txt");
+    const cwd = mkdtempSync(join(tmpdir(), "px-read-"));
+    const bad = await read(cwd, { PARALLAX_LOOK_CACHE: cache }, FIX + "broken.txt");
     expect(bad.code).toBe(2);
     expect(bad.out.trim()).toBe("read: broken.txt is not an SVG: no <svg> root");
-    const none = await read(cwd, { HAIRLINE_LOOK_CACHE: cache }, join(cwd, "missing.svg"));
+    const none = await read(cwd, { PARALLAX_LOOK_CACHE: cache }, join(cwd, "missing.svg"));
     expect(none.code).toBe(2);
     expect(none.out).toMatch(/^read: cannot read .*missing\.svg$/m);
-    const usage = await read(cwd, { HAIRLINE_LOOK_CACHE: cache });
+    const usage = await read(cwd, { PARALLAX_LOOK_CACHE: cache });
     expect(usage.code).toBe(2);
     expect(usage.out).toMatch(/^usage: node read\.mjs <file\.svg> \[--name <name>\]$/m);
   });

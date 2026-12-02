@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { forwardEscape } from "./example-frame";
 
-const QUIET = "hl-site-stage";
+const QUIET = "px-site-stage";
 /** Everything of the skill's page but its stage, hidden from the site's side: the page itself stays as the skill wrote it. */
 const ONLY_STAGE = "#name, #read, #rules, #means, .controls { display: none !important; } html, body { background: transparent !important; } body { padding: 0 !important; min-height: 0 !important; } main { max-width: none !important; } .plate { border: 0 !important; border-radius: 0 !important; }";
 

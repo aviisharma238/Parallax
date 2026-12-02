@@ -327,7 +327,7 @@ function Detail({
           <h2 id="figure-drawer-name" className="detail-name">{entry.name}</h2>
           <p className="detail-meta">
             <span className="detail-shelf" style={tint(shelf.color)}>{ICONS[shelf.id]}{shelf.title}</span>
-            {made ? <a className="doc-more" href="/skills">hairline-create</a> : null}
+            {made ? <a className="doc-more" href="/skills">parallax-create</a> : null}
           </p>
         </div>
         <button ref={closeRef} type="button" className="detail-close" aria-label="Close" onClick={(event) => onClose(event.detail === 0)}>

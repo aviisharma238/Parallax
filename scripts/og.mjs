@@ -24,7 +24,7 @@ try {
   await browser.close();
   process.exit(1);
 }
-await page.waitForFunction(() => document.querySelectorAll("[data-hairline] > svg > *").length >= 1 && document.fonts.status === "loaded");
+await page.waitForFunction(() => document.querySelectorAll("[data-parallax] > svg > *").length >= 1 && document.fonts.status === "loaded");
 // let the figure finish its first frames, then sweep the pointer across it so its layers stand open, and let them settle
 await page.waitForTimeout(1200);
 for (let x = 560; x <= 1160; x += 24) await page.mouse.move(x, 300, { steps: 2 });

@@ -110,15 +110,15 @@ footer a::after { content: ""; position: absolute; inset: -12px -8px; }
 .code-tab:active { transform: scale(0.96); }
 /* The tabs' highlight slides to the selected tab, under the tabs and never in the pointer's way. */
 .slide { position: relative; display: flex; isolation: isolate; }
-.slide-hl { position: absolute; top: 0; left: 0; z-index: -1; pointer-events: none; }
-.slide[data-ready] .slide-hl, .slide[data-ready] .slide-hl::before { transition: transform 200ms var(--ease-out), clip-path 200ms var(--ease-out); }
+.slide-tab { position: absolute; top: 0; left: 0; z-index: -1; pointer-events: none; }
+.slide[data-ready] .slide-tab, .slide[data-ready] .slide-tab::before { transition: transform 200ms var(--ease-out), clip-path 200ms var(--ease-out); }
 /* a choice made with the keyboard lands at once */
-.slide[data-keyed] .slide-hl, .slide[data-keyed] .slide-hl::before { transition: none; }
+.slide[data-keyed] .slide-tab, .slide[data-keyed] .slide-tab::before { transition: none; }
 /* Once measured, the selected tab's white plate and its ring are one highlight that slides: a stone layer clipped to
    the tab plus a pixel, and a white one over it clipped to the tab. */
-.code-tabs[data-hl] .code-tab[aria-selected="true"] { background: none; box-shadow: none; }
-.code-tabs .slide-hl { top: -1px; left: -1px; background: var(--color-stone); clip-path: inset(var(--t) var(--r) var(--b) var(--l) round 8px); }
-.code-tabs .slide-hl::before { content: ""; position: absolute; inset: 0; background: #fff; clip-path: inset(calc(var(--t) + 1px) calc(var(--r) + 1px) calc(var(--b) + 1px) calc(var(--l) + 1px) round 7px); }
+.code-tabs[data-tab-slide] .code-tab[aria-selected="true"] { background: none; box-shadow: none; }
+.code-tabs .slide-tab { top: -1px; left: -1px; background: var(--color-stone); clip-path: inset(var(--t) var(--r) var(--b) var(--l) round 8px); }
+.code-tabs .slide-tab::before { content: ""; position: absolute; inset: 0; background: #fff; clip-path: inset(calc(var(--t) + 1px) calc(var(--r) + 1px) calc(var(--b) + 1px) calc(var(--l) + 1px) round 7px); }
 .code-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--color-muted); }
 .code-tabs + .code-title { text-align: right; }
 .code-body { overflow-x: auto; padding: 16px 18px; font: 400 13px/1.65 var(--font-mono); }
@@ -136,7 +136,7 @@ footer a::after { content: ""; position: absolute; inset: -12px -8px; }
 .figure-row .tile { box-shadow: inset 0 0 0 1px var(--color-stone); }
 /* the empty state drawn live: the figure at 200px, a heading and one action under it, on a card */
 .empty-demo { display: grid; justify-items: center; gap: 12px; padding: 32px 16px; border-radius: 12px; background: #fff; box-shadow: var(--card); text-align: center; }
-.empty-demo > [data-hairline] { max-width: 100%; }
+.empty-demo > [data-parallax] { max-width: 100%; }
 .empty-demo-title { font-size: 14px; font-weight: 500; line-height: 1.4; text-wrap: balance; }
 .props, .intensity { width: 100%; border-collapse: collapse; font-size: 13px; }
 :is(.props, .intensity) th { padding: 8px 14px 8px 0; text-align: left; font-size: 13px; font-weight: 500; color: var(--color-muted); }
@@ -381,7 +381,7 @@ footer a::after { content: ""; position: absolute; inset: -12px -8px; }
   .skill-link-hex, .skill-link-edge, .skill-link:hover .skill-link-edge { transition: none; }
   .icopy-b, .icopy[data-copied] .icopy-a { transform: none; filter: none; }
   [data-live] > .doc-dot, .doc-strip [data-live] .doc-link[aria-current] > span, .doc-strip [data-live] .doc-link > span { transition: none; }
-  .slide[data-ready] .slide-hl, .slide[data-ready] .slide-hl::before { transition: none; }
+  .slide[data-ready] .slide-tab, .slide[data-ready] .slide-tab::before { transition: none; }
   .rail [data-live] ul::after, .rail [data-live] li::after, .rail [data-live] li:has(> [aria-current])::after,
   .rail [data-live] .doc-link::before, .rail [data-live] .doc-link[aria-current]::before { transition: none; }
 }
@@ -466,9 +466,9 @@ footer a::after { content: ""; position: absolute; inset: -12px -8px; }
 .fig-tile { position: relative; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--color-stone), var(--lift); cursor: pointer; transition: box-shadow 180ms ease; }
 @media (hover: hover) { .fig-tile:hover { box-shadow: inset 0 0 0 1px #ebebeb, 0 1px 2px #00000008, 0 12px 28px -18px #0000002b; } }
 .fig-tile[data-picked] { box-shadow: inset 0 0 0 1.5px var(--color-ink), var(--lift); }
-/* All hairline / parallax figures expand to full container width by default */
-[data-hairline], :where([data-hairline]) { width: 100%; }
-.fig-stage { position: relative; width: 100%; aspect-ratio: 5 / 4; --hairline-plate: #fff; }
+/* All parallax figures expand to full container width by default */
+[data-parallax], :where([data-parallax]) { width: 100%; }
+.fig-stage { position: relative; width: 100%; aspect-ratio: 5 / 4; --parallax-plate: #fff; }
 .fig-stage > div { width: 100%; }
 
 .fig-foot { display: flex; padding: 10px 14px 12px; border-top: 1px solid var(--color-line); }

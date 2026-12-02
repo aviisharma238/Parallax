@@ -21,19 +21,18 @@ const BASE = resolved.url.replace(/\/+$/, "");
 
 const item = {
   $schema: "https://ui.shadcn.com/schema/registry-item.json",
-  name: "hairline",
+  name: "parallax",
   type: "registry:ui",
   title: "Parallax",
   description: "Isometric line figures that answer the pointer, with their palette mapped to your theme's tokens.",
   dependencies: ["parallax-ui"],
-  files: [{ path: "components/ui/hairline.tsx", type: "registry:ui", content: readFileSync(join(SRC, "hairline.tsx"), "utf8") }],
+  files: [{ path: "components/ui/parallax.tsx", type: "registry:ui", content: readFileSync(join(SRC, "parallax.tsx"), "utf8") }],
   docs: `Docs: ${BASE}`,
 };
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-writeFileSync(join(OUT, "hairline.json"), JSON.stringify(item, null, 2) + "\n");
-writeFileSync(join(OUT, "parallax.json"), JSON.stringify({ ...item, name: "parallax" }, null, 2) + "\n");
+writeFileSync(join(OUT, "parallax.json"), JSON.stringify(item, null, 2) + "\n");
 writeFileSync(join(OUT, "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "parallax", homepage: BASE, items: [item] }, null, 2) + "\n");
 
-console.log(`[registry] ${BASE}/r/hairline.json (base from ${resolved.source})`);
+console.log(`[registry] ${BASE}/r/parallax.json (base from ${resolved.source})`);

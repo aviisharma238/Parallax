@@ -13,7 +13,7 @@
 const {
   Cam, clamp, fillet, fit, hull, open, poly, proj, prism, put, rad, ringAt, rings, rrect, run, seg,
   spring, stepS, disposer, facing, mk, pointer, register, solid,
-} = HL;
+} = PX;
 
 const L = 72, HT = (L * Math.sqrt(3)) / 2, T = 7, H0 = 26, LEAN = 5, CR = 1.4, B = 1.7;
 const PL = L / 2 + 22, PN = 28, PB = 6, SM = 3.2, TH = -30, SEAT = 0.45;
@@ -116,7 +116,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "vercel",
   means: "No deployments yet: the triangle hovers over its empty slot, and the nearer the pointer, the lower it settles, until it seats.",
   rules: [1, 3, 5, 9],

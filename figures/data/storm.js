@@ -14,7 +14,7 @@
 const {
   Cam, clamp, facing, fit, prism, proj, rings, rrect, unproj, spring, stepS, seg, poly,
   mk, pointer, put, register, disposer, solid,
-} = HL;
+} = PX;
 
 const N = 5, CELL = 14, FOOT = 10, EXT = N * CELL, PB = 5, ZC = 46, RMAX = 24;
 const IN = (CELL - FOOT) / 2, LO = CELL * 0.8, HI = EXT - CELL * 0.8;
@@ -174,7 +174,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "storm",
   means: "A cloud you steer over a district rains on the roofs under it; only the rain from its middle reaches them.",
   rules: [1, 3, 5, 6],

@@ -10,9 +10,9 @@
 const {
   Cam, clamp, facing, fit, poly, prism, proj, rad, rrect, seg, solid, put,
   spring, stepS, disposer, mk, pointer, register, unproj,
-} = HL;
+} = PX;
 
-const R = 60, K = R / 12, H = 2, TH = 2, CL = 12, CW = 6.5, PX = 14.5, N = 12, REST = 3, YD = -17;
+const R = 60, K = R / 12, H = 2, TH = 2, CL = 12, CW = 6.5, CX = 14.5, N = 12, REST = 3, YD = -17;
 
 /**
  * The chords of the mark, read from its path (a 24 square, y down, the disc's centre at 12,12):
@@ -68,7 +68,7 @@ function mount({ stage, svg, read }, value) {
   const cards = Array.from({ length: N }, (_, i) => {
     const [y, z] = slot(i, REST), el = mk("g", {}, deck);
     return {
-      i, el, x: ((i % 3) - 1) * PX, ys: pair(y), zs: pair(z), lf: spr(0), want: [y, z], due: 0, at: [0, y, z], body: solid(el),
+      i, el, x: ((i % 3) - 1) * CX, ys: pair(y), zs: pair(z), lf: spr(0), want: [y, z], due: 0, at: [0, y, z], body: solid(el),
       ring: mk("path", { class: "nf" }, el), mark: mk("path", { class: "dot m" }, el), title: mk("path", { class: "nf lo" }, el),
     };
   });
@@ -145,7 +145,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "linear-cycle",
   means: "The mark's stripes are lanes: point up across them, the way it moves, and the issues glide lane to lane until they stack, done, on the disc.",
   rules: [1, 5, 8, 10],

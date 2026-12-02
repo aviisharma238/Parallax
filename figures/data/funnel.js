@@ -11,7 +11,7 @@
 const {
   Cam, clamp, extremes, facing, fit, prism, proj, rings, seg, unproj, tdone, tset, tval, tween, disposer, flatDot, mk, place,
   pointer, register, solid, put,
-} = HL;
+} = PX;
 
 const STAGES = ["lead", "call", "demo", "deal"];
 const WIDE = [136, 100, 64, 30], BEADS = [[8, 2], [4, 2], [2, 2], [1, 1]];
@@ -117,7 +117,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "funnel",
   means: "Four trays step down, each narrower with fewer beads: the stage under the pointer lifts, its neighbours rising less in turn.",
   rules: [1, 2, 5, 10],

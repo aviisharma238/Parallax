@@ -1,6 +1,6 @@
 # Changelog
 
-Every release of `parallax-ui` (formerly `@lucasmarkes/hairline`). The format follows
+Every release of `parallax-ui`. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [semver](https://semver.org/).
 
@@ -16,8 +16,8 @@ Every release of `parallax-ui` (formerly `@lucasmarkes/hairline`). The format fo
 
 ### Added
 
-- `hairline-adopt`, a skill that reads an existing SVG and hands it to
-  `hairline-create`, which rebuilds it as a figure. `hairline-create` gains
+- `parallax-adopt`, a skill that reads an existing SVG and hands it to
+  `parallax-create`, which rebuilds it as a figure. `parallax-create` gains
   step 0, `read.mjs` and `source.md`; `look.mjs --source` puts the SVG beside
   the rest picture on the sheet.
 
@@ -64,7 +64,7 @@ Every release of `parallax-ui` (formerly `@lucasmarkes/hairline`). The format fo
 
 ### Changed
 
-- `hairline-create`: every figure declares a `tour`, three to six stops in the viewBox, in its `hairline()` call, and `validate.mjs` requires it. The page it writes has a play button and `?play=1`, and the person is asked to judge the lap at handoff. The seven made pages on the site declare theirs.
+- `parallax-create`: every figure declares a `tour`, three to six stops in the viewBox, in its `parallax()` call, and `validate.mjs` requires it. The page it writes has a play button and `?play=1`, and the person is asked to judge the lap at handoff. The seven made pages on the site declare theirs.
 - Site: the catalogue's tiles walk their figures until a hand arrives, and the docs list five options.
 
 ## 0.3.0 - 2026-10-05
@@ -148,10 +148,10 @@ First release.
 
 - Six isometric line figures, each a function that draws into an element:
   `riffle`, `terrain`, `exploded`, `phosphor`, `slow`, `turntable`.
-- A React entry, `@lucasmarkes/hairline/react`, with one component per figure.
+- A React entry, `@parallax-ui/react`, with one component per figure.
   It is a client module, so it can be rendered from a Server Component.
 - An `intensity` option on every figure, from 0 (subtle) to 1 (strong).
-- Theming with six CSS custom properties (`--hairline-plate`, `--hairline-hi`,
-  `--hairline-edge`, `--hairline-mid`, `--hairline-lo`, `--hairline-stroke`),
+- Theming with six CSS custom properties (`--parallax-plate`, `--parallax-hi`,
+  `--parallax-edge`, `--parallax-mid`, `--parallax-lo`, `--parallax-stroke`),
   a `theme` option, and automatic light and dark.
-- A shadcn registry item at `https://hairline.lucasmarkes.com/r/hairline.json`.
+- A shadcn registry item at `https://parallaxui.vercel.app/r/parallax.json`.

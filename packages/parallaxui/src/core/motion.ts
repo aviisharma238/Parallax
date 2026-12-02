@@ -1,14 +1,14 @@
 import { clamp } from "./iso";
 
 /**
- * Hairline — the two clocks, with no DOM. A discrete change (which card) gets
+ * Parallax — the two clocks, with no DOM. A discrete change (which card) gets
  * a long ease-out on a tween; a continuous input (where the pointer is) gets
  * a spring, because its target moves every frame and a timed ease would
- * always be chasing it. Both from the study (design/lab-hairline/cartilha-v2.html).
+ * always be chasing it. Both from the design study.
  *
  * Reduced motion is one flag here rather than a `matchMedia` call, so this
- * file stays pure and a test can flip it. The stage (components/hairline/
- * stage.ts) owns the only media query and writes the flag through
+ * file stays pure and a test can flip it. The stage (src/core/stage.ts)
+ * owns the only media query and writes the flag through
  * `setReducedMotion` before any figure ticks; figures read it with
  * `reducedMotion()`. With it on, springs and tweens land on their target in
  * one step.

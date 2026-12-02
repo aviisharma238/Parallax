@@ -10,7 +10,7 @@ const {
   Cam, clamp, facing, fit, flatDot, mk, open, place, pointer, poly,
   prism, proj, reflect, register, ringAt, rings, rrect, run, seg,
   solid, tdone, tset, tval, tween, disposer, put, unproj, circ, rad,
-} = HL;
+} = PX;
 
 const R_ORB = 34, R_LEAD = 10, H_LEAD = 20, R_WORK = 7.5, H_WORK = 14;
 const CH_W = 108, CH_H = 92, CH_R = 14, CH_CR = 2.4, LIFT = 22;
@@ -155,7 +155,7 @@ function mount({ stage, svg, read }, value) {
   return { set: (v) => { stag = v; }, destroy: bag.dispose };
 }
 
-hairline({
+parallax({
   name: "cluster",
   means: "Seven container pods in a hexagonal rack: the pointer targets a node, routing network traffic outward along bus tracks.",
   rules: [2, 4, 7, 8, 9, 10],

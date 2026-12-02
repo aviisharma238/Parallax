@@ -9,8 +9,7 @@ import { disposer, flatDot, mk, place, pointer, put, register, solid, type Figur
  * Exploded — an app window taken apart into surface, sidebar, card and
  * popover. The pointer's x scrubs the gap through a spring; its y picks a
  * layer, which gets the bright edge, and its name and lift go to the
- * read-out. The bright edge is the whole callout. From the study's third
- * figure (design/lab-hairline/cartilha-v2.html).
+ * read-out. The bright edge is the whole callout. From the design study.
  *
  * Picking is tested against the target gap, not the gap on screen, so the
  * layer under the pointer is the one it will be under once the spring lands.

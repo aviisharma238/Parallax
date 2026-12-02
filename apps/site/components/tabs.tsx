@@ -6,7 +6,7 @@ import { CopyIcon } from "./copy";
 export type Tab = { label: string; file: string; html: string };
 
 /** Where the reader's tab is kept between visits. */
-const KEY = "hairline:docs-tab";
+const KEY = "parallax:docs-tab";
 
 /**
  * Code under tabs, in the same frame as CodeBlock: the tabs on the left, the
@@ -77,9 +77,9 @@ export function Tabs({ tabs, label }: { tabs: Tab[]; label: string }) {
   return (
     <div className="code" data-code>
       <div className="code-bar">
-        <div ref={list} role="tablist" aria-label={label} onKeyDown={onKeyDown} onPointerDown={() => setKeyed(false)} className="code-tabs slide" data-hl={box ? "" : undefined} data-ready={ready || undefined} data-keyed={keyed || undefined}>
+        <div ref={list} role="tablist" aria-label={label} onKeyDown={onKeyDown} onPointerDown={() => setKeyed(false)} className="code-tabs slide" data-tab-slide={box ? "" : undefined} data-ready={ready || undefined} data-keyed={keyed || undefined}>
           {/* a pixel larger than the row on every side, for the ring around the plate */}
-          {box ? <span className="slide-hl" aria-hidden="true" style={{ width: box.rowW + 2, height: box.rowH + 2, "--t": `${box.y}px`, "--r": `${box.rowW - box.x - box.w}px`, "--b": `${box.rowH - box.y - box.h}px`, "--l": `${box.x}px` } as CSSProperties} /> : null}
+          {box ? <span className="slide-tab" aria-hidden="true" style={{ width: box.rowW + 2, height: box.rowH + 2, "--t": `${box.y}px`, "--r": `${box.rowW - box.x - box.w}px`, "--b": `${box.rowH - box.y - box.h}px`, "--l": `${box.x}px` } as CSSProperties} /> : null}
           {tabs.map((tab, i) => (
             <button key={tab.label} type="button" role="tab" id={`${id}-tab-${i}`} aria-selected={i === at} aria-controls={`${id}-panel`} tabIndex={i === at ? 0 : -1} onClick={() => pick(i)} className="code-tab">
               {tab.label}

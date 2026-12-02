@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
 
 /** The skill folder is what an agent installs: these hold its shape. */
-const SKILL = fileURLToPath(new URL("../../../../skills/hairline-create/", import.meta.url));
+const SKILL = fileURLToPath(new URL("../../../../skills/parallax-create/", import.meta.url));
 const FILES = ["SKILL.md", "bench.html", "build.mjs", "concepts.md", "examples/riffle.js", "examples/terrain.js", "kernel.js", "look.md", "look.mjs", "read.mjs", "rules.md", "source.md", "validate.mjs"];
 const text = (p: string) => readFileSync(SKILL + p, "utf8").replace(/\r\n/g, "\n");
 
@@ -19,7 +19,7 @@ it("holds exactly its thirteen files", () => {
 it("SKILL.md opens with a name that is its folder's and a description that says when to use it", () => {
   const m = /^---\nname: (.+)\ndescription: (.+)\nargument-hint: (.+)\n---\n/.exec(text("SKILL.md"));
   expect(m).not.toBeNull();
-  expect(m![1]).toBe("hairline-create");
+  expect(m![1]).toBe("parallax-create");
   expect(m![2]).toMatch(/^Use when /);
   expect(m![2].length).toBeLessThanOrEqual(1024);
   expect(text("SKILL.md").split("\n").length).toBeLessThan(120);
@@ -74,9 +74,9 @@ it("look.mjs reads points as world or viewBox points, and keeps its cache outsid
   expect(look.point("42,28,52")).toEqual([42, 28, 52]);
   expect(look.point("220,120")).toEqual([220, 120]);
   for (const bad of ["", "1", "1,2,3,4", "a,b", "1,,2"]) expect(look.point(bad), bad).toBeNull();
-  expect(look.cacheDir({ HAIRLINE_LOOK_CACHE: "/x" }, "linux", "/h")).toBe(resolve("/x"));
-  expect(look.cacheDir({}, "darwin", "/h")).toBe(join("/h", "Library", "Caches", "hairline-look"));
-  expect(look.cacheDir({}, "linux", "/h")).toBe(join("/h", ".cache", "hairline-look"));
+  expect(look.cacheDir({ PARALLAX_LOOK_CACHE: "/x" }, "linux", "/h")).toBe(resolve("/x"));
+  expect(look.cacheDir({}, "darwin", "/h")).toBe(join("/h", "Library", "Caches", "parallax-look"));
+  expect(look.cacheDir({}, "linux", "/h")).toBe(join("/h", ".cache", "parallax-look"));
   expect(look.SHOTS.map((s: string[]) => s[0])).toEqual(["rest", "answer", "small", "small-answer", "low", "high", "dark", "light"]);
 });
 

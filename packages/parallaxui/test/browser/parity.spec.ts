@@ -28,7 +28,7 @@ for (const id of FIGURES as string[]) {
     const intensity = (INTENSITY as Record<string, number>)[id];
     await context.addInitScript(clock);
     await page.goto("/");
-    await page.evaluate((id) => { window.__hl.mount(id as "riffle"); }, id);
+    await page.evaluate((id) => { window.__px.mount(id as "riffle"); }, id);
     const stage = page.locator("#host");
     await stage.locator("svg > *").first().waitFor();
     /* a figure sleeps until its IntersectionObserver reports it on screen, and that report comes on the browser's own time */
@@ -47,8 +47,8 @@ for (const id of FIGURES as string[]) {
 
     const got: Checkpoint[] = await play(page, {
       stage,
-      snap: () => page.evaluate(() => ({ svg: document.querySelector("#host > svg")!.innerHTML, read: window.__hl.read() })),
-      set: () => page.evaluate((intensity) => window.__hl.figure!.update({ intensity }), intensity),
+      snap: () => page.evaluate(() => ({ svg: document.querySelector("#host > svg")!.innerHTML, read: window.__px.read() })),
+      set: () => page.evaluate((intensity) => window.__px.figure!.update({ intensity }), intensity),
     }, (SCRIPTS as Record<string, object[]>)[id]);
 
     expect(got.map((c) => c.at)).toEqual(golden.checkpoints.map((c) => c.at));

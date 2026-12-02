@@ -14,7 +14,7 @@ export function install(base: string): { label: string; code: string }[] {
     { label: "pnpm", code: `pnpm add ${PACKAGE}` },
     { label: "yarn", code: `yarn add ${PACKAGE}` },
     { label: "bun", code: `bun add ${PACKAGE}` },
-    { label: "shadcn", code: `npx shadcn@latest add ${base}/r/hairline.json` },
+    { label: "shadcn", code: `npx shadcn@latest add ${base}/r/parallax.json` },
   ];
 }
 
@@ -50,7 +50,7 @@ export const VANILLA = vanillaFor("terrain");
 export const CDN = cdnFor("terrain");
 
 export const CSS = `/* On a figure or anything above it. Without them a figure is light,
-   or dark when the page says so. --hairline-plate must be the colour
+   or dark when the page says so. --parallax-plate must be the colour
    the figure sits on: it hides what is drawn behind each plate. */
 .figures {
 ${THEME.map((t) => `  ${t.property}: ${t.light};`).join("\n")}
@@ -118,8 +118,8 @@ ${OPTIONS.map((o) => `  ${o.name}?: ${o.type}`).join("\n")}
 />
 `;
 
-export const VANILLA_SIGNATURE = `terrain(element: HTMLElement, options?: HairlineOptions): {
-  update(options: HairlineOptions): void
+export const VANILLA_SIGNATURE = `terrain(element: HTMLElement, options?: ParallaxOptions): {
+  update(options: ParallaxOptions): void
   destroy(): void
 }
 `;

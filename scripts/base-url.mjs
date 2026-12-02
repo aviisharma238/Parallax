@@ -15,7 +15,7 @@
 export const FALLBACK = "http://localhost:3000";
 
 export function resolveBase() {
-  const explicit = (process.env.PARALLAX_REGISTRY_URL ?? process.env.HAIRLINE_REGISTRY_URL)?.trim();
+  const explicit = process.env.PARALLAX_REGISTRY_URL?.trim();
   if (explicit) return { url: explicit, source: "PARALLAX_REGISTRY_URL" };
 
   const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();

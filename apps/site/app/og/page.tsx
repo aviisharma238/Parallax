@@ -6,7 +6,7 @@ import { Exploded } from "parallax-ui/react";
 export const metadata: Metadata = { robots: { index: false } };
 
 /* heavier, darker lines than the site's, through the figure's public theme, so they survive a feed shrinking the card */
-const feed = { "--hairline-stroke": "1.35", "--hairline-mid": "#9a9aa2", "--hairline-lo": "#cfcfd5", "--hairline-edge": "#7c7c85" } as CSSProperties;
+const feed = { "--parallax-stroke": "1.35", "--parallax-mid": "#9a9aa2", "--parallax-lo": "#cfcfd5", "--parallax-edge": "#7c7c85" } as CSSProperties;
 
 export default function Og() {
   return (

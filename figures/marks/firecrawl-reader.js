@@ -11,7 +11,7 @@
 const {
   Cam, clamp, facing, fit, open, poly, prism, proj, rad, rings, rrect, seg, solid, put,
   spring, stepS, tween, tset, tval, tdone, disposer, mk, pointer, register,
-} = HL;
+} = PX;
 
 const PW = 96, PH = 130, D = 3, T0 = 16, T1 = 126, REST = 30, FS = 2.2, UF = PW - 22, XF = 8;
 const DX0 = 18, YL = 20, YR = -40, DT = 2, K = 0.5, N = 10, LAG = 0.55;
@@ -182,7 +182,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "firecrawl-reader",
   means: "The flame reads a page: point down the page, and every part it passes peels off and settles, in order, on a sheet of markdown.",
   rules: [1, 5, 8, 10],

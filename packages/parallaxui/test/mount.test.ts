@@ -13,7 +13,7 @@ describe("mount", () => {
     const el = host();
     el.className = "mine";
     const f = mount(el);
-    expect(el.getAttribute("data-hairline")).toBe(id);
+    expect(el.getAttribute("data-parallax")).toBe(id);
     expect(el.querySelectorAll(":scope > svg")).toHaveLength(1);
     expect(el.querySelector("svg")!.getAttribute("viewBox")).toBe("0 0 400 320");
     expect(el.querySelector("svg")!.childElementCount).toBeGreaterThan(0);
@@ -27,10 +27,10 @@ describe("mount", () => {
     riffle(a); terrain(b);
     expect(a.getAttribute("role")).toBe("group");
     expect(a.getAttribute("tabindex")).toBe("0");
-    expect(a.querySelector("[data-hairline-live]")!.getAttribute("aria-live")).toBe("polite");
+    expect(a.querySelector("[data-parallax-live]")!.getAttribute("aria-live")).toBe("polite");
     expect(b.getAttribute("role")).toBe("img");
     expect(b.hasAttribute("tabindex")).toBe(false);
-    expect(b.querySelector("[data-hairline-live]")).toBeNull();
+    expect(b.querySelector("[data-parallax-live]")).toBeNull();
   });
 
   it("leaves the host's own attributes alone, at mount and at destroy", () => {
@@ -75,10 +75,10 @@ describe("mount", () => {
     riffle(el);
     terrain(el);
     expect(el.querySelectorAll(":scope > svg")).toHaveLength(1);
-    expect(el.getAttribute("data-hairline")).toBe("terrain");
+    expect(el.getAttribute("data-parallax")).toBe("terrain");
     expect(el.getAttribute("role")).toBe("img");
     expect(el.hasAttribute("tabindex")).toBe(false);
-    expect(el.querySelector("[data-hairline-live]")).toBeNull();
+    expect(el.querySelector("[data-parallax-live]")).toBeNull();
   });
 
   it("draws no hit bands on Riffle, and the stylesheet has no rules for them", () => {
@@ -91,7 +91,7 @@ describe("mount", () => {
   it("puts the stylesheet in the document once, however many figures mount", () => {
     riffle(host()); terrain(host()); slow(host());
     const sheets = document.adoptedStyleSheets?.length ?? 0;
-    expect(sheets + document.querySelectorAll("style[data-hairline-style]").length).toBe(1);
+    expect(sheets + document.querySelectorAll("style[data-parallax-style]").length).toBe(1);
   });
 
   it("skips runtime injection when static styles.css already defines --hl-css", () => {
@@ -103,7 +103,7 @@ describe("mount", () => {
     const f = terrain(inner);
     try {
       expect(shadow.adoptedStyleSheets?.length ?? 0).toBe(0);
-      expect(shadow.querySelectorAll("style[data-hairline-style]").length).toBe(0);
+      expect(shadow.querySelectorAll("style[data-parallax-style]").length).toBe(0);
     } finally {
       f.destroy();
     }
@@ -134,14 +134,14 @@ describe("options", () => {
   it("sets and clears the theme attribute", () => {
     const el = host();
     const f = terrain(el, { theme: "dark" });
-    expect(el.getAttribute("data-hairline-theme")).toBe("dark");
+    expect(el.getAttribute("data-parallax-theme")).toBe("dark");
     f.update({ theme: "light" });
-    expect(el.getAttribute("data-hairline-theme")).toBe("light");
+    expect(el.getAttribute("data-parallax-theme")).toBe("light");
     f.update({ theme: "auto" });
-    expect(el.hasAttribute("data-hairline-theme")).toBe(false);
+    expect(el.hasAttribute("data-parallax-theme")).toBe(false);
     f.update({ theme: "dark" });
     f.update({ theme: undefined });
-    expect(el.hasAttribute("data-hairline-theme")).toBe(false);
+    expect(el.hasAttribute("data-parallax-theme")).toBe(false);
   });
 
   it("updates the label, and goes back to the default when it is removed", () => {
@@ -278,13 +278,13 @@ describe("the caption", () => {
     const f = riffle(el, { onRead, labels: ["Radial menu", "Drum"] } as never);
     key(el, "ArrowLeft");
     expect(onRead).toHaveBeenLastCalledWith("01");
-    expect(el.querySelector("[data-hairline-live]")!.textContent).toBe("01");
+    expect(el.querySelector("[data-parallax-live]")!.textContent).toBe("01");
     f.update({ labels: ["Radial menu"] } as never);
     key(el, "ArrowRight");
     expect(onRead).toHaveBeenLastCalledWith("02");
     for (let i = 0; i < 7; i++) key(el, "ArrowRight");
     expect(onRead).toHaveBeenLastCalledWith("08");
-    expect(el.querySelector("[data-hairline-live]")!.textContent).toBe("08");
+    expect(el.querySelector("[data-parallax-live]")!.textContent).toBe("08");
     key(el, "Escape");
     expect(onRead).toHaveBeenLastCalledWith("rest");
   });
@@ -330,8 +330,8 @@ describe("teardown", () => {
     terrain(el);
     old.update({ theme: "dark", label: "late" });
     old.destroy();
-    expect(el.getAttribute("data-hairline")).toBe("terrain");
-    expect(el.hasAttribute("data-hairline-theme")).toBe(false);
+    expect(el.getAttribute("data-parallax")).toBe("terrain");
+    expect(el.hasAttribute("data-parallax-theme")).toBe(false);
     expect(el.getAttribute("aria-label")).not.toBe("late");
     expect(el.querySelectorAll(":scope > svg")).toHaveLength(1);
     expect(el.querySelector("svg")!.childElementCount).toBeGreaterThan(0);
@@ -746,7 +746,7 @@ describe("play", () => {
   it("a playing Riffle keeps quiet in its live region while it walks itself; the keyboard and a hand on it still speak there", () => {
     const el = host(), reads: string[] = [];
     const f = riffle(el, { play: true, onRead: (t) => reads.push(t) });
-    const live = el.querySelector("[data-hairline-live]")!;
+    const live = el.querySelector("[data-parallax-live]")!;
     const said = new Set<string | null>();
     for (let i = 0; i < 1500; i++) { frames(); said.add(live.textContent); }
     /* 25 s: the tour walked the cards, the caption followed, the live region did not */
@@ -772,7 +772,7 @@ describe("play", () => {
   it("with play off the live region follows every caption, a hand or not", () => {
     const el = host(), reads: string[] = [];
     const f = riffle(el, { onRead: (t) => reads.push(t) });
-    const live = el.querySelector("[data-hairline-live]")!;
+    const live = el.querySelector("[data-parallax-live]")!;
     el.dispatchEvent(new PointerEvent("pointermove", { pointerType: "mouse", pointerId: 1, bubbles: true, clientX: 150, clientY: 120 }));
     frames(30);
     expect(reads.at(-1)).not.toBe("rest");

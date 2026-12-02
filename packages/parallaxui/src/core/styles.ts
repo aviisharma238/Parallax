@@ -1,11 +1,11 @@
 /**
- * Hairline — the stylesheet, as a string, and the one function that puts it
+ * Parallax — the stylesheet, as a string, and the one function that puts it
  * in a document or a shadow root.
  *
  * Every selector is inside `:where()`, so each rule has zero specificity: a
  * rule of the page's always wins, and between these rules only their order
  * decides. The order below is therefore part of the design. The six
- * `--hairline-*` properties are the public theme; `--hl-*` are private and
+ * `--parallax-*` properties are the public theme; `--hl-*` are private and
  * read them with the palette as the fallback.
  */
 
@@ -14,27 +14,27 @@ const DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44",
 const KEYS = ["plate", "hi", "edge", "mid", "lo"] as const;
 type Palette = Record<(typeof KEYS)[number], string>;
 
-const vars = (p: Palette) => KEYS.map((k) => `--hl-${k}:var(--hairline-${k},${p[k]});`).join("");
+const vars = (p: Palette) => KEYS.map((k) => `--hl-${k}:var(--parallax-${k},${p[k]});`).join("");
 const EASE = "cubic-bezier(0.5,0,0.1,1)";
-const SVG = ":where([data-hairline]>svg)";
+const SVG = ":where([data-parallax]>svg)";
 
 /** The stylesheet. `lightDark` adds the rule that follows the page's `color-scheme`, for browsers that have `light-dark()`. */
 export function css(lightDark: boolean): string {
   const both = Object.fromEntries(KEYS.map((k) => [k, `light-dark(${LIGHT[k]},${DARK[k]})`])) as Palette;
   return [
     // the box, and the palette: light unless something below says otherwise
-    `:where([data-hairline]){display:block;position:relative;aspect-ratio:5/4;touch-action:pan-y;user-select:none;-webkit-user-select:none;--hl-sw:var(--hairline-stroke,0.9);${vars(LIGHT)}}`,
+    `:where([data-parallax]){display:block;position:relative;aspect-ratio:5/4;touch-action:pan-y;user-select:none;-webkit-user-select:none;--hl-sw:var(--parallax-stroke,0.9);${vars(LIGHT)}}`,
     // the page's color-scheme
-    lightDark ? `:where([data-hairline]){${vars(both)}}` : "",
+    lightDark ? `:where([data-parallax]){${vars(both)}}` : "",
     // an ancestor that says dark
-    `:where(.dark,[data-theme="dark"]) :where([data-hairline]){${vars(DARK)}}`,
+    `:where(.dark,[data-theme="dark"]) :where([data-parallax]){${vars(DARK)}}`,
     // the figure's own theme option
-    `:where([data-hairline][data-hairline-theme="light"]){${vars(LIGHT)}}`,
-    `:where([data-hairline][data-hairline-theme="dark"]){${vars(DARK)}}`,
-    `:where([data-hairline]:focus-visible){outline:1.5px solid var(--hl-hi);outline-offset:2px}`,
+    `:where([data-parallax][data-parallax-theme="light"]){${vars(LIGHT)}}`,
+    `:where([data-parallax][data-parallax-theme="dark"]){${vars(DARK)}}`,
+    `:where([data-parallax]:focus-visible){outline:1.5px solid var(--hl-hi);outline-offset:2px}`,
     `${SVG}{position:absolute;inset:0;width:100%;height:100%;display:block}`,
     // Riffle's live region: read, not seen
-    `:where([data-hairline]>[data-hairline-live]){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`,
+    `:where([data-parallax]>[data-parallax-live]){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`,
     // the drawing: plates are filled with the plate colour and painted back to front
     `${SVG} :where(path,polygon,ellipse,line){fill:var(--hl-plate);stroke:var(--hl-mid);stroke-width:var(--hl-sw);vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;transition:stroke 260ms ${EASE}}`,
     `${SVG} :where(.nf){fill:none}`,
@@ -70,7 +70,7 @@ export function inject(root: Document | ShadowRoot): void {
     }
   }
   const style = doc.createElement("style");
-  style.setAttribute("data-hairline-style", "");
+  style.setAttribute("data-parallax-style", "");
   style.textContent = text;
   (root.nodeType === 9 ? doc.head ?? doc.documentElement : root).appendChild(style);
 }

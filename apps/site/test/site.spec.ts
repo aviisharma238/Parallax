@@ -7,7 +7,7 @@ const MANAGERS = [
   ["yarn", "yarn add parallax-ui"],
   ["bun", "bun add parallax-ui"],
   // the build's base URL, which is localhost:3000 off Vercel
-  ["shadcn", "npx shadcn@latest add http://localhost:3000/r/hairline.json"],
+  ["shadcn", "npx shadcn@latest add http://localhost:3000/r/parallax.json"],
 ] as const;
 
 function watch(page: Page): string[] {
@@ -30,7 +30,7 @@ test("the home prerenders the drawing's empty box and figure stages, then draws 
   const noise = watch(page);
   await page.goto("/");
   await expect(page.locator("[data-assembly] > svg")).toHaveCount(1);
-  await expect(page.locator("[data-hairline] > svg").first()).toBeAttached();
+  await expect(page.locator("[data-parallax] > svg").first()).toBeAttached();
   await expect(page.locator("[data-install]").first()).toHaveText(/npm i parallax-ui/);
   await expect(page.locator("[data-version]")).toHaveText(/^v\d+\.\d+\.\d+/);
   expect(noise).toEqual([]);
@@ -86,8 +86,8 @@ test("the docs prerender an empty box per figure, then draw one figure per row w
 
   const noise = watch(page);
   await page.goto("/docs");
-  await expect(page.locator("[data-hairline] > svg")).toHaveCount(IDS.length + 1);
-  for (const id of IDS) await expect(page.locator(`[data-row="${id}"] [data-hairline] > svg > *`).first()).toBeAttached();
+  await expect(page.locator("[data-parallax] > svg")).toHaveCount(IDS.length + 1);
+  for (const id of IDS) await expect(page.locator(`[data-row="${id}"] [data-parallax] > svg > *`).first()).toBeAttached();
   await expect(page.locator("[data-size]")).toHaveText(/^\d+\.\d kB$/);
   expect(noise).toEqual([]);
 });
@@ -96,7 +96,7 @@ test("the empty-states section draws its snippet live: a sieve at 200px over a h
   await page.goto("/docs");
   const section = page.locator("#empty-states");
   const demo = section.locator("[data-empty]");
-  const figure = demo.locator("[data-hairline]");
+  const figure = demo.locator("[data-parallax]");
   await expect(figure.locator("> svg > *").first()).toBeAttached();
   await expect(figure).toHaveAttribute("aria-label", /empty sieve/i);
   expect((await figure.boundingBox())!.width).toBeCloseTo(200, 0);
@@ -311,7 +311,7 @@ test("Get started leads to the docs, whose quick start pastes three ways and cop
   const quick = page.locator("#quick-start");
   await expect(quick.getByRole("tab")).toHaveText(["React", "Vanilla", "CDN"]);
   await expect(quick.locator(".code-title")).toHaveText("app/page.tsx");
-  await quick.locator(".slide-hl").waitFor();
+  await quick.locator(".slide-tab").waitFor();
   await quick.getByRole("tab", { name: "CDN" }).click();
   await expect(quick.locator(".code-title")).toHaveText("index.html");
   await expect(quick.getByRole("tabpanel")).toContainText("https://esm.sh/parallax-ui");
@@ -325,10 +325,10 @@ test("llms.txt and the registry item are served", async ({ request }) => {
   expect(llms.headers()["content-type"]).toContain("text/plain");
   expect(await llms.text()).toContain("# Parallax");
 
-  const item = await (await request.get("/r/hairline.json")).json();
-  expect(item.name).toBe("hairline");
+  const item = await (await request.get("/r/parallax.json")).json();
+  expect(item.name).toBe("parallax");
   expect(item.dependencies).toEqual(["parallax-ui"]);
-  expect(item.files[0].path).toBe("components/ui/hairline.tsx");
+  expect(item.files[0].path).toBe("components/ui/parallax.tsx");
   expect(item.files[0].content).toContain('"use client"');
 });
 
@@ -370,7 +370,7 @@ test("robots.txt lets every crawler in and names the sitemap, which lists all pa
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   expect(locs.slice(0, 6)).toEqual([BASE, `${BASE}/figures`, `${BASE}/docs`, `${BASE}/skills`, `${BASE}/inspo`, `${BASE}/llms.txt`]);
   expect(locs.slice(6)).toHaveLength(12);
-  for (const loc of locs.slice(6)) expect(loc).toMatch(new RegExp(`^${BASE}/skill/hairline-[a-z0-9-]+\\.html$`));
+  for (const loc of locs.slice(6)) expect(loc).toMatch(new RegExp(`^${BASE}/skill/parallax-[a-z0-9-]+\\.html$`));
 });
 
 test("the page fits a phone, with the longest install command, and its buttons", async ({ page }) => {
@@ -402,7 +402,7 @@ const families = (page: Page) =>
   page.evaluate(() =>
     [...document.querySelectorAll("body *")]
       // the install pill is code, prompt and all
-      .filter((el) => !el.closest("h1 em, code, pre, .pill, [data-hairline]") && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()))
+      .filter((el) => !el.closest("h1 em, code, pre, .pill, [data-parallax]") && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()))
       .map((el) => `${el.tagName} ${getComputedStyle(el).fontFamily}`),
   );
 
@@ -852,7 +852,7 @@ test("the rules on /inspo say they are rules, so their numbers don't read as ste
 test("unknown routes render the styled 404 empty state, and the landing page fits 375px, 768px, and 1440px", async ({ page }) => {
   await page.goto("/this-route-does-not-exist");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
-  await expect(page.locator(".empty-demo [data-hairline] > svg")).toHaveCount(1);
+  await expect(page.locator(".empty-demo [data-parallax] > svg")).toHaveCount(1);
 
   for (const width of [375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });

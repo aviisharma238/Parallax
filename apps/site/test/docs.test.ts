@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as components from "parallax-ui/react";
 import * as figures from "parallax-ui";
-import type { HairlineOptions } from "parallax-ui";
+import type { ParallaxOptions } from "parallax-ui";
 import { TABLE } from "../../../packages/parallaxui/src/intensity";
 import { NOTICE } from "@/lib/catalogue";
 import { SECTIONS } from "@/lib/docs";
@@ -16,8 +16,8 @@ import { CDN, CSS, EMPTY, QUICKSTART, REACT, REACT_SIGNATURE, VANILLA, VANILLA_S
 
 /** The docs describe the package, and these check that nothing was written by hand around it. */
 
-/* a key added to or taken from HairlineOptions fails the typecheck here, before the table can drift */
-const KEYS = { intensity: true, theme: true, label: true, onRead: true, play: true } satisfies Record<keyof HairlineOptions, true>;
+/* a key added to or taken from ParallaxOptions fails the typecheck here, before the table can drift */
+const KEYS = { intensity: true, theme: true, label: true, onRead: true, play: true } satisfies Record<keyof ParallaxOptions, true>;
 
 describe("the figures", () => {
   it("are the package's, each with a function and a component", () => {
@@ -31,7 +31,7 @@ describe("the figures", () => {
 });
 
 describe("the options table", () => {
-  it("has the five keys of HairlineOptions, in that order", () => {
+  it("has the five keys of ParallaxOptions, in that order", () => {
     expect(OPTIONS.map((r) => r.name)).toEqual(Object.keys(KEYS));
   });
 
@@ -45,7 +45,7 @@ describe("the install commands", () => {
     const commands = install("https://example.test");
     expect(commands.map((c) => c.label)).toEqual(["npm", "pnpm", "yarn", "bun", "shadcn"]);
     expect(commands[0].code).toBe("npm i parallax-ui");
-    expect(commands[4].code).toBe("npx shadcn@latest add https://example.test/r/hairline.json");
+    expect(commands[4].code).toBe("npx shadcn@latest add https://example.test/r/parallax.json");
   });
 });
 
@@ -59,7 +59,7 @@ describe("the quick start", () => {
 
 describe("the theme's CSS", () => {
   it("sets all six theme properties", () => {
-    for (const key of ["plate", "hi", "edge", "mid", "lo", "stroke"]) expect(CSS).toContain(`--hairline-${key}:`);
+    for (const key of ["plate", "hi", "edge", "mid", "lo", "stroke"]) expect(CSS).toContain(`--parallax-${key}:`);
   });
 });
 
@@ -77,8 +77,8 @@ describe("the signatures", () => {
   });
 
   it("give the function's handle its two methods", () => {
-    expect(VANILLA_SIGNATURE).toBe(`terrain(element: HTMLElement, options?: HairlineOptions): {
-  update(options: HairlineOptions): void
+    expect(VANILLA_SIGNATURE).toBe(`terrain(element: HTMLElement, options?: ParallaxOptions): {
+  update(options: ParallaxOptions): void
   destroy(): void
 }
 `);
@@ -139,13 +139,13 @@ describe("/llms.txt", () => {
     expect(text.indexOf("## Make your own")).toBeLessThan(text.indexOf("## Links"));
   });
 
-  it("says, right after hairline-adopt's examples, which start from companies' marks, that the marks are their owners'", () => {
+  it("says, right after parallax-adopt's examples, which start from companies' marks, that the marks are their owners'", () => {
     expect(text).toContain(`\`${ADOPT} ${ADOPTED.at(-1)!.idea}\`\n\n${NOTICE}\n`);
     expect(text).toContain(`(${`https://example.test/skill/${ADOPTED.at(-1)!.file}`})`);
     expect(text.split(NOTICE)).toHaveLength(2);
   });
 
-  it("says how to start from an SVG and links each of hairline-adopt's examples to its page", () => {
+  it("says how to start from an SVG and links each of parallax-adopt's examples to its page", () => {
     expect(text).toContain(`type \`${ADOPT} <file.svg>\``);
     for (const e of ADOPTED) expect(text).toContain(`- [${e.file}](https://example.test/skill/${e.file}): \`${ADOPT} ${e.idea}\``);
   });
@@ -166,8 +166,8 @@ describe("/llms.txt", () => {
 
   it("documents the five options, every theme property and the registry item", () => {
     for (const row of OPTIONS) expect(text).toContain(`- \`${row.name}\``);
-    for (const key of ["plate", "hi", "edge", "mid", "lo", "stroke"]) expect(text).toContain(`--hairline-${key}`);
-    expect(text).toContain("https://example.test/r/hairline.json");
+    for (const key of ["plate", "hi", "edge", "mid", "lo", "stroke"]) expect(text).toContain(`--parallax-${key}`);
+    expect(text).toContain("https://example.test/r/parallax.json");
   });
 
   it("mentions no option the package dropped", () => {

@@ -8,8 +8,7 @@ import { disposer, flatDot, mk, place, pointer, put, register, solid, type Figur
  * platter pushes its near edge, friction bleeds the spin off, and once it is
  * slow a spring pulls it into the nearest quarter-turn detent, so every stop
  * is 2:1 again. Pointer y springs the elevation. The blocks are re-ordered
- * every frame (lib/hairline/turntable-geometry.ts). From the study's sixth
- * figure (design/lab-hairline/cartilha-v2.html).
+ * every frame (./turntable-geometry.ts). From the design study.
  *
  * The slider is `coast`: the friction's time constant, in ms.
  */

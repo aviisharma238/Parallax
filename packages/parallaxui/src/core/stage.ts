@@ -5,7 +5,7 @@ import {
 import { EASE_LIFT, reducedMotion, setReducedMotion } from "./motion";
 
 /**
- * Hairline — the DOM side every figure shares: making svg nodes, the helpers
+ * Parallax — the DOM side every figure shares: making svg nodes, the helpers
  * that write a solid or a dot into them, one frame loop for all six figures,
  * the pointer, and the only reduced-motion query.
  *

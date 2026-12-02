@@ -11,7 +11,7 @@ const {
   Cam, clamp, facing, fit, flatDot, mk, open, place, pointer, poly,
   prism, proj, reflect, register, ringAt, rings, rrect, run, seg,
   solid, spring, stepS, disposer, put, unproj,
-} = HL;
+} = PX;
 
 const BW = 114, BH = 88, BR = 8, BCR = 2.4;
 const MW = 74, MH = 56, MR = 5, MCR = 1.6, MTH = 4.5, LIFT = 12;
@@ -145,7 +145,7 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+parallax({
   name: "modal",
   means: "A viewport sheet hovering over a docked backdrop: the pointer tilts the sheet and hovers its controls, or bounces it on the backdrop.",
   rules: [1, 3, 8, 9, 10],

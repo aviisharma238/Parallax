@@ -9,7 +9,7 @@ const DESCRIPTIONS: Record<ShelfId, string> = {
   security: "Vault doors, combination dials, padlocks, lockers, and rate gates.",
   connectivity: "Satellite dishes, mesh routers, patch panels, hubs, and relays.",
   empty: "Quiet optical and mechanical instruments for zero-result states.",
-  marks: "Interactive company tributes built with the hairline-create skill.",
+  marks: "Interactive company tributes built with the parallax-create skill.",
 };
 
 /** Nine domain shelves derived directly from lib/catalogue.ts so counts and names never drift. */

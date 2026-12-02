@@ -1,7 +1,7 @@
 /**
  * The page's copy about each figure, and the options every figure takes.
  *
- * INTENSITY copies the table in packages/hairline/src/intensity.ts, which the
+ * INTENSITY copies the table in packages/parallaxui/src/intensity.ts, which the
  * package keeps internal. test/docs.test.ts holds the two equal, so /llms.txt
  * cannot describe a map the figures do not use.
  */
@@ -440,12 +440,12 @@ export const OPTIONS: Row[] = [
 
 /** The public theme: six custom properties, set on the figure or on anything above it. */
 export const THEME: { property: string; light: string; role: string }[] = [
-  { property: "--hairline-plate", light: "#ffffff", role: "The fill of every plate. It hides what is drawn behind, so it must be the colour the figure sits on." },
-  { property: "--hairline-hi", light: "#232327", role: "The stroke of what is lit: the card pulled, the layer picked, a dot that is on." },
-  { property: "--hairline-edge", light: "#a4a4ac", role: "Silhouettes, and dots at half strength." },
-  { property: "--hairline-mid", light: "#c3c3c9", role: "Every other stroke." },
-  { property: "--hairline-lo", light: "#e0e0e4", role: "What recedes: guides, and dots that are off." },
-  { property: "--hairline-stroke", light: "0.9", role: "The stroke width, in CSS pixels at any size." },
+  { property: "--parallax-plate", light: "#ffffff", role: "The fill of every plate. It hides what is drawn behind, so it must be the colour the figure sits on." },
+  { property: "--parallax-hi", light: "#232327", role: "The stroke of what is lit: the card pulled, the layer picked, a dot that is on." },
+  { property: "--parallax-edge", light: "#a4a4ac", role: "Silhouettes, and dots at half strength." },
+  { property: "--parallax-mid", light: "#c3c3c9", role: "Every other stroke." },
+  { property: "--parallax-lo", light: "#e0e0e4", role: "What recedes: guides, and dots that are off." },
+  { property: "--parallax-stroke", light: "0.9", role: "The stroke width, in CSS pixels at any size." },
 ];
 
 export const LINKS = {

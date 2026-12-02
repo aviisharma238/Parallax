@@ -1,8 +1,8 @@
 /**
  * Turntable — the blocks on the platter and the order they are painted in,
  * with no DOM, so the one part of the figure that can go wrong all the way
- * round (tests/hairline-geometry.spec.ts sweeps it) is checked without a
- * browser. From the study's sixth figure (design/lab-hairline/cartilha-v2.html).
+ * round (test/geometry.test.ts sweeps it) is checked without a
+ * browser. From the design study.
  *
  * The camera turns and the blocks stand still, so which block is in front
  * changes with the azimuth and is worked out again every frame. `s` and `c`

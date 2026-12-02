@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 const PAD = 48;
 
 /** Set inside the frame: the plate's two corner tags (the figure's name and its read-out) and the rules line under it. */
-const QUIET = "hl-site-quiet";
+const QUIET = "px-site-quiet";
 const HIDDEN = "#name, #read, #rules { display: none !important; }";
 
 /**
