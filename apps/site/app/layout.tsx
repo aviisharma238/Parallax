@@ -4,7 +4,8 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import { Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { share } from "@/lib/share";
+import pkg from "parallax-ui/package.json";
+import { DESCRIPTION, share } from "@/lib/share";
 import "./globals.css";
 
 /** The headline's one serif word. */
@@ -87,9 +88,9 @@ const jsonLd = {
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "All",
       "url": SITE,
-      "description": "Fifty isometric line figures that answer the pointer. Interactive Components. Motion. Depth. SVG, 0 dependencies.",
+      "description": `${DESCRIPTION} SVG, 0 dependencies.`,
       "browserRequirements": "Requires JavaScript. Requires HTML5.",
-      "softwareVersion": "0.5.1",
+      "softwareVersion": pkg.version,
       "author": {
         "@type": "Person",
         "name": "Ayush Sharma",

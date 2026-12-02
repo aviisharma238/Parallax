@@ -4,8 +4,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { Basket, Branches, Cabinet, Dish, Drawer, Elevator, Exploded, Format, Hub, Keyboard, Laptop, Lockers, Loupe, Padlock, Patch, Phone, Phosphor, Plot, Plug, Query, Rail, Rebuild, Relay, Riffle, Router, Settle, Sieve, Slow, Stack, Terminal, Terrain, Turntable, Vault } from "parallax-ui/react";
 import { ENTRIES, NOTICE, SHELVES, type Entry, type Shelf, type ShelfId } from "@/lib/catalogue";
 import { LINKS, type FigureId } from "@/lib/figures";
-import { Command } from "./command";
-import { ExampleFrame } from "./example-frame";
 import { MadeFrame } from "./made-frame";
 import { Tabs, type Tab } from "./tabs";
 
@@ -127,7 +125,7 @@ function Ghost() {
  * ask for it. A figure the skill made shows its page's stage, and its drawer the page with its own controls and the
  * prompt that drew it. The header and the closing note come from the server, around the shelves.
  */
-export function Catalogue({ code, header, end }: { code: Record<FigureId, Tab[]>; header: ReactNode; end: ReactNode }) {
+export function Catalogue({ code, header, end }: { code: Record<string, Tab[]>; header: ReactNode; end: ReactNode }) {
   const [filter, setFilterState] = useState<Filter>("all");
   const [entered, setEntered] = useState(false);
   const [open, setOpen] = useState(false);
@@ -288,7 +286,7 @@ export function Catalogue({ code, header, end }: { code: Record<FigureId, Tab[]>
           if (event.target === event.currentTarget && event.propertyName === "visibility" && !open) setEntry(null);
         }}
       >
-        {entry ? <Detail key={entry.id} entry={entry} code={entry.drawn ? code[entry.id] : undefined} intensity={intensity} setIntensity={setIntensity} reads={reads} setReads={setReads} closeRef={close} onClose={shut} /> : null}
+        {entry ? <Detail key={entry.id} entry={entry} code={code[entry.id]} intensity={intensity} setIntensity={setIntensity} reads={reads} setReads={setReads} closeRef={close} onClose={shut} /> : null}
       </aside>
     </>
   );
@@ -354,6 +352,7 @@ function Detail({
           <h2 id="figure-drawer-name" className="detail-name">{entry.name}</h2>
           <p className="detail-meta">
             <span className="detail-shelf" style={tint(shelf.color)}>{ICONS[shelf.id]}{shelf.title}</span>
+            {made ? <a className="doc-more" href="/skills">hairline-create</a> : null}
             {entry.drawn || made ? null : <span className="detail-tag">planned</span>}
           </p>
         </div>
@@ -363,22 +362,19 @@ function Detail({
           </svg>
         </button>
       </div>
-      {/* a made page brings its own plate and controls, so it sits outside the stage's box */}
-      {made ? (
-        <div className="detail-page"><ExampleFrame src={`/skill/${made.file}?theme=light`} title={entry.summary} /></div>
-      ) : (
-        <div className="fig-stage detail-stage">{Figure ? <Figure intensity={intensity} onRead={setReads} /> : <Ghost />}</div>
-      )}
+      <div className="fig-stage detail-stage">
+        {Figure ? (
+          <Figure intensity={intensity} onRead={setReads} />
+        ) : made ? (
+          <MadeFrame src={`/skill/${made.file}?theme=light`} title={entry.summary} intensity={intensity} onRead={setReads} />
+        ) : (
+          <Ghost />
+        )}
+      </div>
       <p className="detail-sum">
         {entry.summary} <b>Higher intensity:</b> {entry.stronger}
       </p>
-      {made ? (
-        <div className="detail-made">
-          <Command code={made.prompt} kind="prompt" label={`Copy prompt: ${entry.name}`} />
-          <p className="doc-p">Made with <a className="doc-more" href="/skills">hairline-create</a>. It is not in the package: the page is one file, and the prompt above draws it again.</p>
-          <p className="doc-p figs-notice">{NOTICE}</p>
-        </div>
-      ) : Figure ? (
+      {Figure || made ? (
         <>
           <label className="slider">
             <span>intensity</span>
@@ -386,9 +382,10 @@ function Detail({
             <span className="tabular-nums" aria-hidden="true">{intensity.toFixed(2)}</span>
           </label>
           <p className="detail-reads">
-            reads <b aria-live="polite">{reads}</b>
+            reads <b aria-live="polite">{reads || "rest"}</b>
           </p>
           {code ? <Tabs tabs={code} label={`${entry.name} code`} /> : null}
+          {made && shelf.id === "marks" ? <p className="doc-p figs-notice">{NOTICE}</p> : null}
         </>
       ) : (
         <div className="detail-ask">

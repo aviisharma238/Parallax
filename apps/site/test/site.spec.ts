@@ -21,15 +21,16 @@ function watch(page: Page): string[] {
   return noise;
 }
 
-test("the home prerenders the drawing's empty box, then draws it with a clean console", async ({ page, request }) => {
+test("the home prerenders the drawing's empty box and figure stages, then draws them with a clean console", async ({ page, request }) => {
   const html = await (await request.get("/")).text();
-  // the drawing's box is empty on the server, and no figure is on the home
+  // the hero assembly box and showcased figure boxes prerender empty on the server (zero SSR SVG hydration mismatch)
   expect(html.match(/<div class="assembly" data-assembly="true"><\/div>/g)).toHaveLength(1);
-  expect(html).not.toContain("data-hairline");
+  expect(html).not.toMatch(/aspect-ratio:5 \/ 4[^"]*"[^>]*><svg/);
 
   const noise = watch(page);
   await page.goto("/");
   await expect(page.locator("[data-assembly] > svg")).toHaveCount(1);
+  await expect(page.locator("[data-hairline] > svg").first()).toBeAttached();
   await expect(page.locator("[data-install]").first()).toHaveText(/npm i parallax-ui/);
   await expect(page.locator("[data-version]")).toHaveText(/^v\d+\.\d+\.\d+/);
   expect(noise).toEqual([]);
@@ -307,6 +308,7 @@ test("Get started leads to the docs, whose quick start pastes three ways and cop
   const quick = page.locator("#quick-start");
   await expect(quick.getByRole("tab")).toHaveText(["React", "Vanilla", "CDN"]);
   await expect(quick.locator(".code-title")).toHaveText("app/page.tsx");
+  await quick.locator(".slide-hl").waitFor();
   await quick.getByRole("tab", { name: "CDN" }).click();
   await expect(quick.locator(".code-title")).toHaveText("index.html");
   await expect(quick.getByRole("tabpanel")).toContainText("https://esm.sh/parallax-ui");
@@ -836,4 +838,16 @@ test("every small label on /inspo is set the same: one face, size, weight and co
 test("the rules on /inspo say they are rules, so their numbers don't read as steps", async ({ page }) => {
   await page.goto("/inspo");
   await expect(page.locator(".inspo-rules .inspo-n")).toHaveText(["Rule 09", "Rule 10"]);
+});
+
+test("unknown routes render the styled 404 empty state, and the landing page fits 375px, 768px, and 1440px", async ({ page }) => {
+  await page.goto("/this-route-does-not-exist");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
+  await expect(page.locator(".empty-demo [data-hairline] > svg")).toHaveCount(1);
+
+  for (const width of [375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}px`).toBeLessThanOrEqual(width);
+  }
 });

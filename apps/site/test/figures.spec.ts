@@ -208,7 +208,7 @@ test("on a phone the shelves are a strip under the top bar, and nothing scrolls 
   }
 });
 
-test("the Marks shelf shows figures the skill made, each with its prompt and no install code", async ({ page }) => {
+test("the Marks shelf shows figures the skill made, each using the unified drawer tabs", async ({ page }) => {
   await page.goto("/figures#marks");
   const shelf = page.locator("#shelf-marks");
   await expect(shelf.locator(".fig-tile")).toHaveCount(7);
@@ -221,10 +221,11 @@ test("the Marks shelf shows figures the skill made, each with its prompt and no 
   await expect(frame.locator("body")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await tile.getByRole("button", { name: "Vercel" }).click();
   const drawer = page.locator("#figure-drawer");
-  await expect(drawer).toContainText("/hairline-create an empty state for");
   await expect(drawer).toContainText("not affiliated");
-  await expect(drawer.getByRole("tab")).toHaveCount(0);
-  await expect(drawer.locator("input[type=range]")).toHaveCount(0);
+  await expect(drawer.getByRole("tab")).toHaveText(["React", "Vanilla", "CDN"]);
+  await expect(drawer.locator(".code-body")).toContainText("/skill/hairline-vercel.html?theme=light");
+  await expect(drawer.locator("input[type=range]")).toHaveCount(1);
+  await expect(drawer.locator(".detail-reads b")).not.toBeEmpty();
   await expect(drawer.getByRole("link", { name: "hairline-create" })).toHaveAttribute("href", "/skills");
 });
 
@@ -234,10 +235,9 @@ test("Escape pressed inside a made page's frame closes the drawer, as it does ou
   await name.click();
   const drawer = page.locator("#figure-drawer");
   await expect(drawer).toHaveAttribute("data-open", "");
-  // the page's own slider, in the drawer's frame, takes the keys
-  const slider = drawer.frameLocator("iframe").locator("#intensity");
-  await slider.focus();
-  await expect(slider).toBeFocused();
+  const stage = drawer.frameLocator("iframe").locator("#stage");
+  await expect(stage.locator("svg")).toHaveCount(1);
+  await stage.click();
   await page.keyboard.press("Escape");
   await expect(drawer).not.toHaveAttribute("data-open");
   await expect(name).toBeFocused();

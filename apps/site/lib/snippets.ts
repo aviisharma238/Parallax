@@ -86,6 +86,31 @@ export function paste(name: string, id: string): { label: string; lang: string; 
   ];
 }
 
+/** A skill-made standalone figure three ways, matching the same React, Vanilla, and CDN tabs. */
+export function pasteMade(name: string, file: string, site: string): { label: string; lang: string; file: string; code: string }[] {
+  const path = `/skill/${file}?theme=light`;
+  return [
+    {
+      label: "React",
+      lang: "tsx",
+      file: "app/page.tsx",
+      code: `export default function Page() {\n  return (\n    <iframe\n      src="${path}"\n      title="${name}"\n      style={{ width: "100%", aspectRatio: "5 / 4", border: 0 }}\n    />\n  );\n}\n`,
+    },
+    {
+      label: "Vanilla",
+      lang: "ts",
+      file: "main.ts",
+      code: `const frame = document.createElement("iframe");\nframe.src = "${path}";\nframe.title = "${name}";\nframe.style.cssText = "width: 100%; aspect-ratio: 5 / 4; border: 0;";\ndocument.getElementById("figure")!.append(frame);\n`,
+    },
+    {
+      label: "CDN",
+      lang: "html",
+      file: "index.html",
+      code: `<iframe\n  src="${site}${path}"\n  title="${name}"\n  style="width: 100%; aspect-ratio: 5 / 4; border: 0"\n></iframe>\n`,
+    },
+  ];
+}
+
 /** The component's props, read from the options table so the two cannot drift. */
 export const REACT_SIGNATURE = `<Terrain
 ${OPTIONS.map((o) => `  ${o.name}?: ${o.type}`).join("\n")}

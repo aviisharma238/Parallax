@@ -9,98 +9,81 @@ interface PillarProps {
 
 function PillarCard({ icon, title, badge, description }: PillarProps) {
   return (
-    <div className="flex flex-col justify-between rounded-xl border border-line bg-white p-6 shadow-[var(--card)] transition-all duration-200 hover:shadow-[var(--lift)]">
+    <div className="land-card flex flex-col justify-between p-5">
       <div>
         <div className="flex items-center justify-between">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-stone/50 text-ink">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-stone text-ink">
             {icon}
           </div>
-          <span className="text-[11px] text-faint border border-line/80 px-2 py-0.5 rounded-full">
-            {badge}
-          </span>
+          <code className="rounded-md bg-stone px-2 py-0.5 text-[11px] text-muted">{badge}</code>
         </div>
-        <h3 className="mt-5 text-[15px] font-medium tracking-tight text-ink">
-          {title}
-        </h3>
-        <p className="mt-2 text-[13px] leading-relaxed text-muted">
-          {description}
-        </p>
+        <h3 className="mt-4 text-[14.5px] font-medium tracking-tight text-ink">{title}</h3>
+        <p className="mt-1.5 text-[13px] leading-[1.55] text-muted">{description}</p>
       </div>
     </div>
   );
 }
 
-export function Pillars() {
+/** Four core architectural guarantees matching the package and docs invariants. */
+export function Pillars({ bundleSize }: { bundleSize: string }) {
   return (
-    <section className="mt-28" aria-labelledby="pillars-heading">
-      <div className="flex flex-col items-center text-center">
-        <span className="text-[11.5px] uppercase tracking-wider text-muted">
-          Engine Architecture
-        </span>
-        <h2
-          id="pillars-heading"
-          className="mt-2 text-[26px] md:text-[32px] font-normal tracking-tight text-ink"
-        >
-          Engineered for <em className="italic">lightweight</em> speed.
+    <section className="land-section" aria-labelledby="pillars-heading">
+      <div className="land-head">
+        <span className="land-eyebrow">Architecture</span>
+        <h2 id="pillars-heading" className="land-h2">
+          Engineered for lightweight speed.
         </h2>
-        <p className="mt-3 max-w-[620px] text-[14.5px] leading-relaxed text-muted">
-          Designed from the ground up for modern developer stacks: zero heavy bloat,
-          immediate rendering, and mathematically exact strokes.
+        <p className="land-sub">
+          Built for production React and vanilla TypeScript apps with zero runtime bloat and exact vector strokes.
         </p>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* Pillar 1 */}
+      <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <PillarCard
           icon={
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
-              <line x1="16" y1="8" x2="2" y2="22" />
-              <line x1="17.5" y1="15" x2="9" y2="15" />
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M8 1.75 13.5 5v6L8 14.25 2.5 11V5L8 1.75Z" />
+              <path d="M8 8 2.5 5M8 8l5.5-3M8 8v6.25" />
             </svg>
           }
-          badge="0 npm deps"
+          badge="0 deps"
           title="Zero Dependencies"
-          description="Pure mathematical SVG stroke geometry. No Three.js, WebGL canvas overhead, or heavy animation libraries. Tiny bundle footprint."
+          description={`Pure mathematical SVG geometry. No Three.js, WebGL, or Lottie runtime—${bundleSize} gzipped for all thirty-three figures.`}
         />
 
-        {/* Pillar 2 */}
         <PillarCard
           icon={
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M2 12h2.5l2-5 4 10 4-10 2 5H22" />
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M1.75 8h2.25l1.5-4 3 8 2.5-6 1.5 2h1.75" />
             </svg>
           }
-          badge="60fps native"
+          badge="60 fps"
           title="Spring Dynamics"
-          description="Continuous harmonic damping, velocity impulses, and Catmull-Rom cubic splines running on hardware-accelerated animation frames."
+          description="Critically damped harmonic motion and pointer-coupled impulses settle cleanly without bounce or layout thrash."
         />
 
-        {/* Pillar 3 */}
         <PillarCard
           icon={
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-              <line x1="8" y1="21" x2="16" y2="21" />
-              <line x1="12" y1="17" x2="12" y2="21" />
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="2" y="2.5" width="12" height="9" rx="1.75" />
+              <path d="M5.5 14h5M8 11.5V14" />
             </svg>
           }
           badge="RSC ready"
-          title="React Server Components"
-          description="Full SSR and SSG compatibility with zero hydration mismatch errors. Ready for Next.js App Router, Remix, Vite, and Astro."
+          title="Zero Hydration Mismatch"
+          description="Server-renders a locked 5:4 aspect-ratio stage box, then mounts the interactive SVG strictly on the client."
         />
 
-        {/* Pillar 4 */}
         <PillarCard
           icon={
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="5" />
-              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="3" />
+              <path d="M8 1.75v1.5M8 12.75v1.5M1.75 8h1.5M12.75 8h1.5M3.6 3.6l1.05 1.05M11.35 11.35l1.05 1.05M3.6 12.4l1.05-1.05M11.35 4.65l1.05-1.05" />
             </svg>
           }
-          badge="CSS tokens"
-          title="Theme & Token Reactive"
-          description="Seamlessly adapts to light, dark, or system mode. Inherits Tailwind CSS and shadcn theme variables with automatic contrast."
+          badge="6 tokens"
+          title="Token & Theme Reactive"
+          description="Responds to six CSS custom properties, dark ancestors, or system color-scheme with full reduced-motion support."
         />
       </div>
     </section>

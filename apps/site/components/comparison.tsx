@@ -1,107 +1,46 @@
-export function Comparison() {
+/** Feature comparison using the same .tbl-card + .table-scroll primitives as /docs. */
+export function Comparison({ bundleSize }: { bundleSize: string }) {
   const rows = [
-    {
-      feature: "Gzipped Bundle Size",
-      parallax: "< 15 kB",
-      threejs: "500 kB+ (Heavy)",
-      lottie: "60 kB - 200 kB",
-      cssOnly: "Varies",
-    },
-    {
-      feature: "Runtime Dependencies",
-      parallax: "0 (Pure SVG)",
-      threejs: "Many (Three, R3F)",
-      lottie: "lottie-web engine",
-      cssOnly: "None",
-    },
-    {
-      feature: "Rendering Technology",
-      parallax: "Pure Vector SVG",
-      threejs: "WebGL Canvas Context",
-      lottie: "Canvas / JSON SVG",
-      cssOnly: "DOM elements",
-    },
-    {
-      feature: "SSR / RSC Compatibility",
-      parallax: "Instant / 0 mismatch",
-      threejs: "Client-only (No SSR)",
-      lottie: "Client-only (Canvas)",
-      cssOnly: "Static only",
-    },
-    {
-      feature: "Theme Reactivity",
-      parallax: "CSS Variables / Tokens",
-      threejs: "Custom Shaders / Rerender",
-      lottie: "Static hardcoded hex",
-      cssOnly: "CSS Variables",
-    },
-    {
-      feature: "Spring Physics Engine",
-      parallax: "60fps Critical Damping",
-      threejs: "Custom tick loop",
-      lottie: "Baked keyframes only",
-      cssOnly: "Linear / Bezier ease",
-    },
-    {
-      feature: "Pointer Interactivity",
-      parallax: "Real-time coordinates",
-      threejs: "Raycasting required",
-      lottie: "None or limited",
-      cssOnly: "Hover / Active only",
-    },
+    { feature: "Gzipped bundle", parallax: `${bundleSize} (all 33)`, threejs: "500 kB+", lottie: "60–200 kB", cssOnly: "Varies" },
+    { feature: "Dependencies", parallax: "0 (Pure SVG)", threejs: "Three / R3F", lottie: "lottie-web", cssOnly: "None" },
+    { feature: "Renderer", parallax: "Vector SVG", threejs: "WebGL canvas", lottie: "Canvas / JSON", cssOnly: "DOM" },
+    { feature: "SSR / RSC", parallax: "Zero mismatch", threejs: "Client only", lottie: "Client only", cssOnly: "Static" },
+    { feature: "Theme tokens", parallax: "6 CSS variables", threejs: "Custom shaders", lottie: "Static fills", cssOnly: "CSS variables" },
+    { feature: "Motion model", parallax: "Spring physics", threejs: "Custom loop", lottie: "Baked frames", cssOnly: "Keyframes" },
+    { feature: "Pointer response", parallax: "Continuous 2D", threejs: "Raycasting", lottie: "Limited", cssOnly: "Hover / active" },
   ];
 
   return (
-    <section className="section-deferred mt-32" aria-labelledby="comparison-heading">
-      <div className="flex flex-col items-center text-center">
-        <span className="text-[11.5px] uppercase tracking-wider text-muted">
-          Architectural Edge
-        </span>
-        <h2
-          id="comparison-heading"
-          className="mt-2 text-[28px] md:text-[34px] font-normal tracking-tight text-ink"
-        >
-          Why choose <em className="italic">Parallax</em>?
+    <section className="section-deferred land-section" aria-labelledby="comparison-heading">
+      <div className="land-head">
+        <span className="land-eyebrow">Comparison</span>
+        <h2 id="comparison-heading" className="land-h2">
+          Lightweight by construction.
         </h2>
-        <p className="mt-3 max-w-[620px] text-[14.5px] leading-relaxed text-muted">
-          Compare Parallax against traditional heavy 3D canvases, baked animations, and brittle CSS.
+        <p className="land-sub">
+          How mathematical SVG compares against 3D canvases, baked JSON animations, and static CSS.
         </p>
       </div>
 
-      <div className="mt-12 overflow-x-auto rounded-2xl border border-line bg-white shadow-[var(--card)]">
-        <table className="w-full text-left text-[13px] border-collapse">
+      <div className="tbl-card table-scroll mt-10" tabIndex={0} role="region" aria-label="Comparison with other animation approaches">
+        <table className="props">
           <thead>
-            <tr className="border-b border-line bg-stone/40">
-              <th className="py-4 px-5 font-medium text-ink">Capability</th>
-              <th className="py-4 px-5 font-semibold text-ink bg-stone/70 border-x border-line/60">
-                <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-ink" />
-                  Parallax
-                </span>
-              </th>
-              <th className="py-4 px-5 font-medium text-muted">Three.js / WebGL</th>
-              <th className="py-4 px-5 font-medium text-muted">Lottie / Canvas</th>
-              <th className="py-4 px-5 font-medium text-muted">CSS Keyframes</th>
+            <tr>
+              <th>Capability</th>
+              <th className="text-ink">Parallax</th>
+              <th>Three.js / WebGL</th>
+              <th>Lottie</th>
+              <th>CSS only</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-line">
+          <tbody>
             {rows.map((row) => (
-              <tr key={row.feature} className="hover:bg-stone/20 transition-colors">
-                <td className="py-3.5 px-5 font-medium text-ink whitespace-nowrap">
-                  {row.feature}
-                </td>
-                <td className="py-3.5 px-5 text-[12.5px] font-semibold text-ink bg-stone/40 border-x border-line/60 whitespace-nowrap">
-                  {row.parallax}
-                </td>
-                <td className="py-3.5 px-5 text-[12px] text-muted whitespace-nowrap">
-                  {row.threejs}
-                </td>
-                <td className="py-3.5 px-5 text-[12px] text-muted whitespace-nowrap">
-                  {row.lottie}
-                </td>
-                <td className="py-3.5 px-5 text-[12px] text-muted whitespace-nowrap">
-                  {row.cssOnly}
-                </td>
+              <tr key={row.feature}>
+                <td className="font-medium text-ink">{row.feature}</td>
+                <td className="font-medium !text-ink">{row.parallax}</td>
+                <td>{row.threejs}</td>
+                <td className="text-muted">{row.lottie}</td>
+                <td className="text-muted">{row.cssOnly}</td>
               </tr>
             ))}
           </tbody>

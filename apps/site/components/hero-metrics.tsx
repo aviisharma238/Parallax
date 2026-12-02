@@ -1,32 +1,26 @@
-export function HeroMetrics() {
+import { ENTRIES, SHELVES } from "@/lib/catalogue";
+import { FIGURES } from "@/lib/figures";
+
+/** Compact 4-column architecture strip derived from live catalogue and build-size metrics. */
+export function HeroMetrics({ bundleSize }: { bundleSize: string }) {
   const metrics = [
-    { value: "50+", label: "Isometric Figures", hint: "9 functional shelves" },
-    { value: "0", label: "External Dependencies", hint: "Pure SVG stroke math" },
-    { value: "60 FPS", label: "Spring Dynamics", hint: "Critically damped physics" },
-    { value: "< 15 kB", label: "Gzipped Bundle", hint: "Zero WebGL / 3D bloat" },
-    { value: "100%", label: "SSR / RSC Ready", hint: "Zero hydration mismatch" },
+    { value: String(FIGURES.length), label: "Package Figures", hint: "Pure SVG React & DOM" },
+    { value: String(ENTRIES.length), label: "Total Showcase", hint: `${SHELVES.length} domain shelves` },
+    { value: "0", label: "Dependencies", hint: "Zero WebGL or canvas" },
+    { value: bundleSize, label: "Gzipped Bundle", hint: "Tree-shakeable ESM" },
   ];
 
   return (
-    <div className="mt-14 w-full">
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+    <section aria-label="Library metrics" className="mt-12 w-full">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {metrics.map((m) => (
-          <div
-            key={m.label}
-            className="flex flex-col items-center justify-center rounded-xl border border-line bg-white/70 p-4 text-center backdrop-blur-sm shadow-[var(--card)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--lift)]"
-          >
-            <span className="text-[22px] sm:text-[24px] font-semibold tracking-tight text-ink">
-              {m.value}
-            </span>
-            <span className="mt-1 text-[12.5px] font-medium text-ink">
-              {m.label}
-            </span>
-            <span className="mt-0.5 text-[11px] text-faint">
-              {m.hint}
-            </span>
+          <div key={m.label} className="land-card flex flex-col items-center justify-center px-4 py-4 text-center">
+            <span className="text-[22px] font-medium tracking-tight text-ink tabular-nums">{m.value}</span>
+            <span className="mt-1 text-[13px] font-medium text-ink">{m.label}</span>
+            <span className="mt-0.5 text-[12px] text-muted">{m.hint}</span>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

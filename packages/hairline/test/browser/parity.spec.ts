@@ -32,7 +32,18 @@ for (const id of FIGURES as string[]) {
     const stage = page.locator("#host");
     await stage.locator("svg > *").first().waitFor();
     /* a figure sleeps until its IntersectionObserver reports it on screen, and that report comes on the browser's own time */
-    await page.evaluate(() => new Promise((done) => window.__realTimeout(done, 500)));
+    await page.evaluate(() => new Promise<void>((done) => {
+      const host = document.getElementById("host")!;
+      host.getBoundingClientRect();
+      const obs = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          obs.disconnect();
+          window.__realTimeout(done, 100);
+        }
+      });
+      obs.observe(host);
+      window.__realTimeout(done, 2000);
+    }));
 
     const got: Checkpoint[] = await play(page, {
       stage,

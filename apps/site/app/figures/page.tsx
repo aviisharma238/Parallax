@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Catalogue } from "@/components/catalogue";
 import { Footer, Topbar } from "@/components/chrome";
-import { SHELVES, spell, tally } from "@/lib/catalogue";
-import { FIGURES, LINKS, type FigureId } from "@/lib/figures";
+import type { Tab } from "@/components/tabs";
+import { ENTRIES, SHELVES, spell, tally } from "@/lib/catalogue";
+import { FIGURES, LINKS } from "@/lib/figures";
 import { highlight } from "@/lib/highlight";
 import { share } from "@/lib/share";
-import { paste } from "@/lib/snippets";
+import { paste, pasteMade } from "@/lib/snippets";
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://parallaxui.vercel.app";
 
 /** A block's place in the header's entrance. */
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -29,9 +32,20 @@ export const metadata: Metadata = share("/figures", "Figures", LEDE);
 export default async function Figures() {
   const code = Object.fromEntries(
     await Promise.all(
-      FIGURES.map(async (f) => [f.id, await Promise.all(paste(f.name, f.id).map(async (q) => ({ label: q.label, file: q.file, html: await highlight(q.code, q.lang) })))] as const),
-    ),
-  ) as Record<FigureId, { label: string; file: string; html: string }[]>;
+      ENTRIES.map(async (entry): Promise<readonly [string, Tab[]] | null> => {
+        const tabs = entry.drawn
+          ? paste(FIGURES.find((f) => f.id === entry.id)!.name, entry.id)
+          : entry.made
+            ? pasteMade(entry.name, entry.made.file, SITE)
+            : null;
+        if (!tabs) return null;
+        return [
+          entry.id,
+          await Promise.all(tabs.map(async (q) => ({ label: q.label, file: q.file, html: await highlight(q.code, q.lang) }))),
+        ] as const;
+      }),
+    ).then((rows) => rows.filter((r): r is readonly [string, Tab[]] => r !== null)),
+  ) as Record<string, Tab[]>;
 
   return (
     <>
