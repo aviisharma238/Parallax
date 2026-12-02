@@ -2,20 +2,30 @@ import { create, type Figure, type HairlineOptions } from "./mount";
 import { mount as basketEngine } from "./figures/basket";
 import { mount as branchesEngine } from "./figures/branches";
 import { mount as cabinetEngine } from "./figures/cabinet";
+import { mount as clearanceEngine, TOUR as clearanceTour } from "./figures/clearance";
+import { mount as clusterEngine, TOUR as clusterTour } from "./figures/cluster";
+import { mount as deployLiftoffEngine, TOUR as deployLiftoffTour } from "./figures/deploy-liftoff";
 import { mount as dishEngine } from "./figures/dish";
 import { mount as drawerEngine } from "./figures/drawer";
+import { mount as dropdownEngine, TOUR as dropdownTour } from "./figures/dropdown";
 import { mount as elevatorEngine } from "./figures/elevator";
 import { mount as explodedEngine } from "./figures/exploded";
 import { mount as formatEngine } from "./figures/format";
+import { mount as funnelEngine, TOUR as funnelTour } from "./figures/funnel";
+import { mount as genevaEngine, TOUR as genevaTour } from "./figures/geneva";
+import { mount as histogramEngine, TOUR as histogramTour } from "./figures/histogram";
+import { mount as hopperEngine, TOUR as hopperTour } from "./figures/hopper";
 import { mount as hubEngine } from "./figures/hub";
 import { mount as keyboardEngine } from "./figures/keyboard";
 import { mount as laptopEngine } from "./figures/laptop";
 import { mount as lockersEngine } from "./figures/lockers";
 import { mount as loupeEngine } from "./figures/loupe";
+import { mount as modalEngine, TOUR as modalTour } from "./figures/modal";
 import { mount as padlockEngine } from "./figures/padlock";
 import { mount as patchEngine } from "./figures/patch";
 import { mount as phoneEngine } from "./figures/phone";
 import { mount as phosphorEngine } from "./figures/phosphor";
+import { mount as pipelineEngine, TOUR as pipelineTour } from "./figures/pipeline";
 import { mount as plotEngine } from "./figures/plot";
 import { mount as plugEngine } from "./figures/plug";
 import { mount as queryEngine } from "./figures/query";
@@ -24,17 +34,23 @@ import { mount as rebuildEngine } from "./figures/rebuild";
 import { mount as relayEngine } from "./figures/relay";
 import { mount as riffleEngine } from "./figures/riffle";
 import { mount as routerEngine } from "./figures/router";
+import { mount as segmentedEngine, TOUR as segmentedTour } from "./figures/segmented";
 import { mount as settleEngine } from "./figures/settle";
+import { mount as sheetEngine, TOUR as sheetTour } from "./figures/sheet";
+import { mount as sidingsEngine, TOUR as sidingsTour } from "./figures/sidings";
 import { mount as sieveEngine } from "./figures/sieve";
 import { mount as slowEngine } from "./figures/slow";
+import { mount as sparklineEngine, TOUR as sparklineTour } from "./figures/sparkline";
 import { mount as stackEngine } from "./figures/stack";
+import { mount as stormEngine, TOUR as stormTour } from "./figures/storm";
 import { mount as terminalEngine } from "./figures/terminal";
 import { mount as terrainEngine } from "./figures/terrain";
+import { mount as terrainV2Engine, TOUR as terrainV2Tour } from "./figures/terrain-v2";
 import { mount as turntableEngine } from "./figures/turntable";
 import { mount as vaultEngine } from "./figures/vault";
 
 /**
- * parallax-ui — thirty-three isometric line figures that answer the pointer.
+ * parallax-ui — forty-nine isometric line figures that answer the pointer.
  * Interactive Components. Motion. Depth.
  *
  * One function per figure. Each takes an element and the same options, draws
@@ -379,5 +395,181 @@ export function stack(el: HTMLElement, options?: HairlineOptions): Figure {
     rest: "rest",
     engine: stackEngine,
     tour: [[200, 250], [200, 216], [200, 199], null],
+  }, el, options);
+}
+
+/** A viewport sheet hovering over a docked backdrop: the pointer tilts the sheet and hovers its controls, or bounces it on the backdrop. `intensity` raises the elevation. */
+export function modal(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "modal",
+    label: "A viewport sheet hovering over a docked backdrop: the pointer tilts the sheet and hovers its controls, or bounces it on the backdrop.",
+    rest: "rest",
+    engine: modalEngine,
+    tour: modalTour,
+  }, el, options);
+}
+
+/** Four cascading menu plates on a post: vertical motion unrolls the tiers, and hovering tilts a plate with detent pips. `intensity` widens the gap. */
+export function dropdown(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "dropdown",
+    label: "Four cascading menu plates on a post: vertical motion unrolls the tiers, and hovering tilts a plate with detent pips.",
+    rest: "rest",
+    engine: dropdownEngine,
+    tour: dropdownTour,
+  }, el, options);
+}
+
+/** A three-position rocker rail in a machined chassis: scrubbing snaps between detents with acoustic chassis vibration. `intensity` amplifies the bounce. */
+export function segmented(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "segmented",
+    label: "A three-position rocker rail in a machined chassis: scrubbing snaps between detents with acoustic chassis vibration.",
+    rest: "rest",
+    engine: segmentedEngine,
+    tour: segmentedTour,
+  }, el, options);
+}
+
+/** A precision drawer tray sliding out from under a docked plinth: pointer drag extends the sheet on ball-bearing slides. `intensity` increases travel. */
+export function sheet(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "sheet",
+    label: "A precision drawer tray sliding out from under a docked plinth: pointer drag extends the sheet on ball-bearing slides.",
+    rest: "rest",
+    engine: sheetEngine,
+    tour: sheetTour,
+  }, el, options);
+}
+
+/** Twelve density bars in a terraced tray: the pointer scrubs the bins, lifting the chosen bar with its illuminated crest line. `intensity` widens the spread. */
+export function histogram(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "histogram",
+    label: "Twelve density bars in a terraced tray: the pointer scrubs the bins, lifting the chosen bar with its illuminated crest line.",
+    rest: "rest",
+    engine: histogramEngine,
+    tour: histogramTour,
+  }, el, options);
+}
+
+/** Seventy pillars in a five by fourteen ribbon: they rise around the pointer and settle back into an undulating ridge wave. `intensity` widens the radius. */
+export function terrainV2(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "terrainV2",
+    label: "Seventy pillars in a five by fourteen ribbon: they rise around the pointer and settle back into an undulating ridge wave.",
+    rest: "rest",
+    engine: terrainV2Engine,
+    tour: terrainV2Tour,
+  }, el, options);
+}
+
+/** A 24-station trend wire between tension posts: horizontal scrubbing moves a read caliper that deflects the wire with dynamic drop pips. `intensity` increases stretch. */
+export function sparkline(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "sparkline",
+    label: "A 24-station trend wire between tension posts: horizontal scrubbing moves a read caliper that deflects the wire with dynamic drop pips.",
+    rest: "rest",
+    engine: sparklineEngine,
+    tour: sparklineTour,
+  }, el, options);
+}
+
+/** Four trays step down, each narrower with fewer beads: the stage under the pointer lifts, its neighbours rising less in turn. `intensity` lengthens the stagger. */
+export function funnel(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "funnel",
+    label: "Four trays step down, each narrower with fewer beads: the stage under the pointer lifts, its neighbours rising less in turn.",
+    rest: "rest",
+    engine: funnelEngine,
+    tour: funnelTour,
+  }, el, options);
+}
+
+/** A cloud you steer over a district rains on the roofs under it; only the rain from its middle reaches them. `intensity` increases tilt. */
+export function storm(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "storm",
+    label: "A cloud you steer over a district rains on the roofs under it; only the rain from its middle reaches them.",
+    rest: "rest",
+    engine: stormEngine,
+    tour: stormTour,
+  }, el, options);
+}
+
+/** A Geneva drive indexer: the pointer spins the rotor, advancing the star wheel one slotted notch with tactile detents. `intensity` increases speed. */
+export function geneva(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "geneva",
+    label: "A Geneva drive indexer: the pointer spins the rotor, advancing the star wheel one slotted notch with tactile detents.",
+    rest: "rest",
+    engine: genevaEngine,
+    tour: genevaTour,
+  }, el, options);
+}
+
+/** Four canal locks stepping down: the one under the pointer opens its gate, and its pool steps down to the next. `intensity` lengthens the stagger. */
+export function pipeline(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "pipeline",
+    label: "Four canal locks stepping down: the one under the pointer opens its gate, and its pool steps down to the next.",
+    rest: "rest",
+    engine: pipelineEngine,
+    tour: pipelineTour,
+  }, el, options);
+}
+
+/** Seven container pods in a hexagonal rack: the pointer targets a node, routing network traffic outward along bus tracks. `intensity` lengthens the stagger. */
+export function cluster(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "cluster",
+    label: "Seven container pods in a hexagonal rack: the pointer targets a node, routing network traffic outward along bus tracks.",
+    rest: "rest",
+    engine: clusterEngine,
+    tour: clusterTour,
+  }, el, options);
+}
+
+/** A trunk line and three sidings: the track under the pointer is checked out, its wagons rising in turn to a bright head. `intensity` raises the excursion. */
+export function sidings(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "sidings",
+    label: "A trunk line and three sidings: the track under the pointer is checked out, its wagons rising in turn to a bright head.",
+    rest: "rest",
+    engine: sidingsEngine,
+    tour: sidingsTour,
+  }, el, options);
+}
+
+/** A rocket on its pad: the pointer's height is the thrust, and raised high enough it lifts off on a flame and settles back. `intensity` raises the altitude. */
+export function deployLiftoff(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "deployLiftoff",
+    label: "A rocket on its pad: the pointer's height is the thrust, and raised high enough it lifts off on a flame and settles back.",
+    rest: "rest",
+    engine: deployLiftoffEngine,
+    tour: deployLiftoffTour,
+  }, el, options);
+}
+
+/** Each second is a column of requests: a burst lifts the ones near the pointer, and none of them gets past the bar. `intensity` raises the lift. */
+export function clearance(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "clearance",
+    label: "Each second is a column of requests: a burst lifts the ones near the pointer, and none of them gets past the bar.",
+    rest: "rest",
+    engine: clearanceEngine,
+    tour: clearanceTour,
+  }, el, options);
+}
+
+/** An industrial intake hopper over a bare conveyor runway: the pointer lifts the hopper and stirs the intake baffles, but the runway stays empty. `intensity` increases amplitude. */
+export function hopper(el: HTMLElement, options?: HairlineOptions): Figure {
+  return create({
+    id: "hopper",
+    label: "An industrial intake hopper over a bare conveyor runway: the pointer lifts the hopper and stirs the intake baffles, but the runway stays empty.",
+    rest: "rest",
+    engine: hopperEngine,
+    tour: hopperTour,
   }, el, options);
 }

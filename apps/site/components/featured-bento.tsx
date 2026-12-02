@@ -1,9 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Exploded, Keyboard, Terminal } from "parallax-ui/react";
+import { Exploded, Geneva, Keyboard, Terminal, TerrainV2 } from "parallax-ui/react";
 import { ENTRIES, SHELVES } from "@/lib/catalogue";
-import { MadeFrame } from "./made-frame";
 
 const entry = (id: string) => ENTRIES.find((e) => e.id === id)!;
 const shelfColor = (id: string) => SHELVES.find((s) => s.id === id)!.color;
@@ -49,7 +48,7 @@ function BentoCard({ shelf, shelfHref, color, name, tagline, description, classN
 
 /** Five curated live figures demonstrating package components and hairline-create outputs. */
 export function FeaturedBento() {
-  const terrainV2 = entry("terrain-v2");
+  const terrainV2 = entry("terrainV2");
   const geneva = entry("geneva");
   const exploded = entry("exploded");
   const keyboard = entry("keyboard");
@@ -77,7 +76,7 @@ export function FeaturedBento() {
           description={terrainV2.summary}
           className="md:col-span-2 lg:col-span-2"
         >
-          <MadeFrame src="/skill/hairline-terrain-v2.html?theme=light&play=1" title="Terrain v2 preview" />
+          <TerrainV2 play className="w-full h-full" />
         </BentoCard>
 
         <BentoCard
@@ -88,7 +87,7 @@ export function FeaturedBento() {
           tagline="6-Slot Indexer"
           description={geneva.summary}
         >
-          <MadeFrame src="/skill/hairline-geneva.html?theme=light&play=1" title="Geneva mechanism preview" />
+          <Geneva play className="w-full h-full" />
         </BentoCard>
 
         <BentoCard

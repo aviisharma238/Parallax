@@ -106,7 +106,7 @@ export async function kernel() {
   const result = await build({
     stdin: {
       contents: FILES.map((f) => `export * from "./${f}";`).join("\n"),
-      resolveDir: join(ROOT, "packages/hairline/src/core"),
+      resolveDir: join(ROOT, "packages/parallaxui/src/core"),
       sourcefile: "kernel.ts",
       loader: "ts",
     },
@@ -120,7 +120,8 @@ export async function kernel() {
     legalComments: "none",
     write: false,
   });
-  const body = `${INDEX}\n${result.outputFiles[0].text.trimEnd()}\n/* /hairline kernel */\n`;
+  const text = result.outputFiles[0].text.trimEnd().replaceAll("// packages/parallaxui/src/core/", "// packages/hairline/src/core/");
+  const body = `${INDEX}\n${text}\n/* /hairline kernel */\n`;
   return `/* hairline kernel sha256:${createHash("sha256").update(body).digest("hex")} */\n${body}`;
 }
 

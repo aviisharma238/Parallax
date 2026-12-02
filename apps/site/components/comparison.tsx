@@ -1,7 +1,7 @@
 /** Feature comparison using the same .tbl-card + .table-scroll primitives as /docs. */
 export function Comparison({ bundleSize }: { bundleSize: string }) {
   const rows = [
-    { feature: "Gzipped bundle", parallax: `${bundleSize} (all 33)`, threejs: "500 kB+", lottie: "60–200 kB", cssOnly: "Varies" },
+    { feature: "Gzipped bundle", parallax: `${bundleSize} (all 49)`, threejs: "500 kB+", lottie: "60–200 kB", cssOnly: "Varies" },
     { feature: "Dependencies", parallax: "0 (Pure SVG)", threejs: "Three / R3F", lottie: "lottie-web", cssOnly: "None" },
     { feature: "Renderer", parallax: "Vector SVG", threejs: "WebGL canvas", lottie: "Canvas / JSON", cssOnly: "DOM" },
     { feature: "SSR / RSC", parallax: "Zero mismatch", threejs: "Client only", lottie: "Client only", cssOnly: "Static" },

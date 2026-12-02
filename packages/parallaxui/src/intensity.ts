@@ -7,7 +7,7 @@
  * copy and its tests hold the two together.
  */
 
-export type FigureId = "riffle" | "terrain" | "exploded" | "phosphor" | "slow" | "turntable" | "keyboard" | "elevator" | "phone" | "laptop" | "terminal" | "cabinet" | "branches" | "vault" | "lockers" | "padlock" | "patch" | "dish" | "router" | "loupe" | "sieve" | "rail" | "plug" | "query" | "drawer" | "basket" | "plot" | "hub" | "relay" | "settle" | "format" | "rebuild" | "stack";
+export type FigureId = "riffle" | "terrain" | "exploded" | "phosphor" | "slow" | "turntable" | "keyboard" | "elevator" | "phone" | "laptop" | "terminal" | "cabinet" | "branches" | "vault" | "lockers" | "padlock" | "patch" | "dish" | "router" | "loupe" | "sieve" | "rail" | "plug" | "query" | "drawer" | "basket" | "plot" | "hub" | "relay" | "settle" | "format" | "rebuild" | "stack" | "modal" | "dropdown" | "segmented" | "sheet" | "histogram" | "terrainV2" | "sparkline" | "funnel" | "storm" | "geneva" | "pipeline" | "cluster" | "sidings" | "deployLiftoff" | "clearance" | "hopper";
 
 /** Each figure's number at intensity 0, 0.5 and 1. Slow's falls: a slower clock is a stronger answer. */
 export const TABLE: Record<FigureId, readonly [number, number, number]> = {
@@ -44,6 +44,22 @@ export const TABLE: Record<FigureId, readonly [number, number, number]> = {
   format: [9, 12, 14], // disorder, degrees of the worst skew
   rebuild: [8, 14, 20], // rise, viewBox units
   stack: [22, 34, 46], // lift, viewBox units
+  modal: [12, 20, 32], // elevation, viewBox units
+  dropdown: [8, 14, 22], // gap, viewBox units
+  segmented: [0.8, 1.2, 1.8], // bounce, ×
+  sheet: [20, 32, 44], // travel, viewBox units
+  histogram: [20, 45, 80], // spread, viewBox units
+  terrainV2: [2.0, 3.8, 6.0], // radius, cells
+  sparkline: [0.6, 1.0, 1.6], // stretch, ×
+  funnel: [0, 45, 90], // stagger, ms
+  storm: [14, 19, 24], // tilt, °
+  geneva: [0.4, 1.0, 2.2], // speed, ×
+  pipeline: [15, 45, 90], // stagger, ms
+  cluster: [20, 50, 100], // stagger, ms
+  sidings: [10, 16, 22], // excursion, viewBox units
+  deployLiftoff: [20, 30, 40], // altitude, viewBox units
+  clearance: [1.5, 3, 5], // lift, viewBox units
+  hopper: [12, 28, 45], // amplitude, viewBox units
 };
 
 export const DEFAULT = 0.5;

@@ -14,7 +14,7 @@ import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const PKG = "packages/hairline";
+const PKG = "packages/parallaxui";
 const NAME = "parallax-ui";
 const STATIC = process.argv.includes("--static");
 
@@ -81,7 +81,7 @@ else {
   check(manifest.type === "module", "type: module", 'type must be "module"');
   check(manifest.publishConfig?.access === "public", "publishConfig.access = public", 'publishConfig.access must be "public"');
   check(manifest.repository?.url?.includes("github.com/aviisharma238/Parallax") && manifest.repository?.directory === PKG,
-    "repository points at the package's directory", "repository.url and repository.directory must point at packages/hairline: provenance compares them with the workflow's repository");
+    "repository points at the package's directory", "repository.url and repository.directory must point at packages/parallaxui: provenance compares them with the workflow's repository");
   check(!!manifest.homepage && !!manifest.bugs?.url, "homepage and bugs", "homepage and bugs.url are missing");
 
   if (files.includes("dist/react.js") && files.includes("dist/index.js")) {

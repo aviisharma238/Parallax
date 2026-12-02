@@ -1,6 +1,6 @@
 {
   "name": "parallax-ui",
-  "version": "0.5.1",
+  "version": "0.1.2",
   "description": "Thirty-three isometric line figures that answer the pointer. Interactive Components. Motion. Depth. For React and for anything with a DOM.",
   "author": "Ayush Sharma <https://github.com/aviisharma238>",
   "license": "MIT",
@@ -50,7 +50,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aviisharma238/Parallax.git",
-    "directory": "packages/hairline"
+    "directory": "packages/parallaxui"
   },
   "bugs": {
     "url": "https://github.com/aviisharma238/Parallax/issues"
@@ -86,18 +86,18 @@
     {
       "name": "vanilla, every figure",
       "path": "dist/index.js",
-      "limit": "42.3 kB"
+      "limit": "55.0 kB"
     },
     {
       "name": "vanilla, one figure",
       "path": "dist/index.js",
       "import": "{ terrain }",
-      "limit": "6.4 kB"
+      "limit": "7.0 kB"
     },
     {
       "name": "react, every component",
       "path": "dist/react.js",
-      "limit": "42.7 kB",
+      "limit": "55.5 kB",
       "ignore": [
         "react",
         "react/jsx-runtime"

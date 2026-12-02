@@ -2,7 +2,7 @@ import {
   forwardRef, useCallback, useEffect, useLayoutEffect, useRef,
   type ComponentPropsWithoutRef, type ForwardRefExoticComponent, type RefAttributes,
 } from "react";
-import { basket, branches, cabinet, dish, drawer, elevator, exploded, format, hub, keyboard, laptop, lockers, loupe, padlock, patch, phone, phosphor, plot, plug, query, rail, rebuild, relay, riffle, router, settle, sieve, slow, stack, terminal, terrain, turntable, vault, type Figure, type HairlineOptions } from "./index";
+import { basket, branches, cabinet, clearance, cluster, deployLiftoff, dish, drawer, dropdown, elevator, exploded, format, funnel, geneva, histogram, hopper, hub, keyboard, laptop, lockers, loupe, modal, padlock, patch, phone, phosphor, pipeline, plot, plug, query, rail, rebuild, relay, riffle, router, segmented, settle, sheet, sidings, sieve, slow, sparkline, stack, storm, terminal, terrain, terrainV2, turntable, vault, type Figure, type HairlineOptions } from "./index";
 
 /**
  * parallax-ui/react — the thirty-three figures as components.
@@ -121,3 +121,19 @@ export const Format = make("Format", format);
 export const Rebuild = make("Rebuild", rebuild);
 /** A call stack of five frames: the pointer's height picks one, and the frames above lift away to open it. `intensity` lifts them further. */
 export const Stack = make("Stack", stack);
+export const Modal = make("Modal", modal);
+export const Dropdown = make("Dropdown", dropdown);
+export const Segmented = make("Segmented", segmented);
+export const Sheet = make("Sheet", sheet);
+export const Histogram = make("Histogram", histogram);
+export const TerrainV2 = make("TerrainV2", terrainV2);
+export const Sparkline = make("Sparkline", sparkline);
+export const Funnel = make("Funnel", funnel);
+export const Storm = make("Storm", storm);
+export const Geneva = make("Geneva", geneva);
+export const Pipeline = make("Pipeline", pipeline);
+export const Cluster = make("Cluster", cluster);
+export const Sidings = make("Sidings", sidings);
+export const DeployLiftoff = make("DeployLiftoff", deployLiftoff);
+export const Clearance = make("Clearance", clearance);
+export const Hopper = make("Hopper", hopper);

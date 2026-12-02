@@ -3,7 +3,7 @@ import { StrictMode, createRef } from "react";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { frames, observers, pending } from "./dom";
-import { Basket, Branches, Cabinet, Dish, Drawer, Elevator, Exploded, Format, Hub, Keyboard, Laptop, Lockers, Loupe, Padlock, Patch, Phone, Phosphor, Plot, Plug, Query, Rail, Rebuild, Relay, Riffle, Router, Settle, Sieve, Slow, Stack, Terminal, Terrain, Turntable, Vault } from "../src/react";
+import { Basket, Branches, Cabinet, Clearance, Cluster, DeployLiftoff, Dish, Drawer, Dropdown, Elevator, Exploded, Format, Funnel, Geneva, Histogram, Hopper, Hub, Keyboard, Laptop, Lockers, Loupe, Modal, Padlock, Patch, Phone, Phosphor, Pipeline, Plot, Plug, Query, Rail, Rebuild, Relay, Riffle, Router, Segmented, Settle, Sheet, Sidings, Sieve, Slow, Sparkline, Stack, Storm, Terminal, Terrain, TerrainV2, Turntable, Vault } from "../src/react";
 
 afterEach(cleanup);
 
@@ -29,9 +29,9 @@ describe("components", () => {
   });
 
   it("renders each figure into one div", () => {
-    const { container } = render(<><Riffle /><Terrain /><Exploded /><Phosphor /><Slow /><Turntable /><Keyboard /><Elevator /><Phone /><Laptop /><Terminal /><Cabinet /><Branches /><Vault /><Lockers /><Padlock /><Patch /><Dish /><Router /><Loupe /><Sieve /><Rail /><Plug /><Query /><Drawer /><Basket /><Plot /><Hub /><Relay /><Settle /><Format /><Rebuild /><Stack /></>);
+    const { container } = render(<><Riffle /><Terrain /><Exploded /><Phosphor /><Slow /><Turntable /><Keyboard /><Elevator /><Phone /><Laptop /><Terminal /><Cabinet /><Branches /><Vault /><Lockers /><Padlock /><Patch /><Dish /><Router /><Loupe /><Sieve /><Rail /><Plug /><Query /><Drawer /><Basket /><Plot /><Hub /><Relay /><Settle /><Format /><Rebuild /><Stack /><Modal /><Dropdown /><Segmented /><Sheet /><Histogram /><TerrainV2 /><Sparkline /><Funnel /><Storm /><Geneva /><Pipeline /><Cluster /><Sidings /><DeployLiftoff /><Clearance /><Hopper /></>);
     const ids = [...container.children].map((el) => el.getAttribute("data-hairline"));
-    expect(ids).toEqual(["riffle", "terrain", "exploded", "phosphor", "slow", "turntable", "keyboard", "elevator", "phone", "laptop", "terminal", "cabinet", "branches", "vault", "lockers", "padlock", "patch", "dish", "router", "loupe", "sieve", "rail", "plug", "query", "drawer", "basket", "plot", "hub", "relay", "settle", "format", "rebuild", "stack"]);
+    expect(ids).toEqual(["riffle", "terrain", "exploded", "phosphor", "slow", "turntable", "keyboard", "elevator", "phone", "laptop", "terminal", "cabinet", "branches", "vault", "lockers", "padlock", "patch", "dish", "router", "loupe", "sieve", "rail", "plug", "query", "drawer", "basket", "plot", "hub", "relay", "settle", "format", "rebuild", "stack", "modal", "dropdown", "segmented", "sheet", "histogram", "terrainV2", "sparkline", "funnel", "storm", "geneva", "pipeline", "cluster", "sidings", "deployLiftoff", "clearance", "hopper"]);
     for (const el of container.children) expect(el.querySelectorAll(":scope > svg")).toHaveLength(1);
   });
 

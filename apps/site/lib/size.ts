@@ -8,6 +8,6 @@ import { gzipSync } from "node:zlib";
  * builds before the site. Next runs the build from apps/site.
  */
 export function tiny(): string {
-  const file = readFileSync(join(process.cwd(), "../../packages/hairline/dist/index.js"));
+  const file = readFileSync(join(process.cwd(), "../../packages/parallaxui/dist/index.js"));
   return `${(gzipSync(file).length / 1000).toFixed(1)} kB`;
 }

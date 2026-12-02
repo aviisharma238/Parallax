@@ -79,34 +79,10 @@ export const SHELVES: Shelf[] = [
     color: "#3b82f6",
     figures: [
       drawn("exploded"),
-      made(
-        "modal",
-        "Modal",
-        "A viewport sheet hovering over a docked backdrop: the pointer tilts the sheet and hovers its controls, or bounces it on the backdrop.",
-        "The sheet lifts higher.",
-        "a viewport sheet hovering over a docked backdrop. The pointer across tilts the sheet and hovers its controls; pointing outside bounces the sheet on its spring. Name it modal.",
-      ),
-      made(
-        "dropdown",
-        "Dropdown",
-        "Four cascading menu plates on a post: vertical motion unrolls the tiers, and hovering tilts a plate with detent pips.",
-        "The tiers space further apart.",
-        "four cascading menu plates on an elevator post. Moving vertically unrolls the tiers along the spine; hovering a plate tilts it forward on its spring and lights its detent pip. Name it dropdown.",
-      ),
-      made(
-        "segmented",
-        "Segmented",
-        "A three-position rocker rail in a machined chassis: scrubbing snaps between detents with acoustic chassis vibration.",
-        "The latch bounce rings longer.",
-        "a three-position rocker rail in a machined channel. Moving horizontally snaps the shuttle between detents with mechanical detent clicks and chassis rebound. Name it segmented.",
-      ),
-      made(
-        "sheet",
-        "Sheet",
-        "A precision drawer tray sliding out from under a docked plinth: pointer drag extends the sheet on ball-bearing slides.",
-        "The tray extends further.",
-        "a precision drawer tray sliding out from under a docked plinth. The pointer drag pulls the tray outward along ball-bearing slides, revealing internal partition compartments. Name it sheet.",
-      ),
+      drawn("modal"),
+      drawn("dropdown"),
+      drawn("segmented"),
+      drawn("sheet"),
     ],
   },
   {
@@ -117,41 +93,11 @@ export const SHELVES: Shelf[] = [
       drawn("terrain"),
       drawn("phosphor"),
       drawn("riffle"),
-      made(
-        "histogram",
-        "Histogram",
-        "Twelve density bars in a terraced tray: the pointer scrubs the bins, lifting the chosen bar with its illuminated crest line.",
-        "The ripple spreads further to neighbours.",
-        "twelve density bars in a terraced tray. The pointer scrubs the bins, lifting the chosen bar with its illuminated crest line. Name it histogram.",
-      ),
-      made(
-        "terrain-v2",
-        "Terrain v2",
-        "Seventy pillars in a five by fourteen ribbon: they rise around the pointer and settle back into an undulating ridge wave.",
-        "A wider area rises.",
-        "seventy pillars in a five by fourteen ribbon. The pointer projects onto the ground; pillars rise around it and settle into an undulating ridge wave. Name it terrain-v2.",
-      ),
-      made(
-        "sparkline",
-        "Sparkline",
-        "A 24-station trend wire between tension posts: horizontal scrubbing moves a read caliper that deflects the wire with dynamic drop pips.",
-        "The wire deflects further.",
-        "a 24-station trend wire suspended between tension posts. Horizontal scrubbing moves a read caliper that deflects the wire span with dynamic drop pips. Name it sparkline.",
-      ),
-      made(
-        "funnel",
-        "Funnel",
-        "Four trays step down, each narrower with fewer beads: the stage under the pointer lifts, its neighbours rising less in turn.",
-        "Neighbours rise higher.",
-        "a sales funnel",
-      ),
-      made(
-        "storm",
-        "Storm",
-        "A cloud you steer over a district rains on the roofs under it; only the rain from its middle reaches them.",
-        "The cloud reaches wider.",
-        "weather over a city",
-      ),
+      drawn("histogram"),
+      drawn("terrainV2"),
+      drawn("sparkline"),
+      drawn("funnel"),
+      drawn("storm"),
     ],
   },
   {
@@ -162,13 +108,7 @@ export const SHELVES: Shelf[] = [
       drawn("slow"),
       drawn("turntable"),
       drawn("elevator"),
-      made(
-        "geneva",
-        "Geneva",
-        "A Geneva drive indexer: the pointer spins the rotor, advancing the star wheel one slotted notch with tactile detents.",
-        "The rotor spins with less resistance.",
-        "a six-slotted star wheel and drive rotor. Moving across spins the rotor; each complete revolution indexes the star wheel one step with a mechanical detent. Name it geneva.",
-      ),
+      drawn("geneva"),
     ],
   },
   {
@@ -188,35 +128,10 @@ export const SHELVES: Shelf[] = [
       drawn("format"),
       drawn("rebuild"),
       drawn("stack"),
-      made(
-        "pipeline",
-        "Pipeline",
-        "Four canal locks stepping down: the one under the pointer opens its gate, and its pool steps down to the next.",
-        "The cascade spreads faster.",
-        "a flight of canal locks stepping down, each a basin. The pointer picks a lock; its gates open and its water drops to the next, staggered from the pointer. Name it pipeline.",
-      ),
-      made(
-        "cluster",
-        "Cluster",
-        "Seven container pods in a hexagonal rack: the pointer targets a node, routing network traffic outward along bus tracks.",
-        "Traffic pulses propagate faster.",
-        "seven container pods in a hexagonal rack. The pointer targets a node, routing network traffic outward along bus tracks. Name it cluster.",
-      ),
-      made(
-        "sidings",
-        "Sidings",
-        "A trunk line and three sidings: the track under the pointer is checked out, its wagons rising in turn to a bright head.",
-        "Wagons rise faster.",
-        "git branches",
-      ),
-      made(
-        "deploy-liftoff",
-        "Deploy",
-        "A rocket on its pad: the pointer's height is the thrust, and raised high enough it lifts off on a flame and settles back.",
-        "The rocket lifts higher.",
-        "deploy.svg the pointer's height is the thrust; raised high enough, the rocket lifts off",
-        ADOPT,
-      ),
+      drawn("pipeline"),
+      drawn("cluster"),
+      drawn("sidings"),
+      drawn("deployLiftoff"),
     ],
   },
   {
@@ -227,13 +142,7 @@ export const SHELVES: Shelf[] = [
       drawn("vault"),
       drawn("lockers"),
       drawn("padlock"),
-      made(
-        "clearance",
-        "Clearance",
-        "Each second is a column of requests: a burst lifts the ones near the pointer, and none of them gets past the bar.",
-        "A burst reaches wider.",
-        "a rate limiter",
-      ),
+      drawn("clearance"),
     ],
   },
   {
@@ -262,13 +171,7 @@ export const SHELVES: Shelf[] = [
       drawn("drawer"),
       drawn("basket"),
       drawn("plot"),
-      made(
-        "hopper",
-        "Hopper",
-        "An industrial intake hopper over a bare conveyor runway: the pointer lifts the hopper and stirs the intake baffles, but the runway stays empty.",
-        "The baffles swing further.",
-        "an industrial intake hopper over a bare conveyor runway. The pointer lifts the hopper and stirs the intake baffles, but the belt runway below stays empty. Name it hopper.",
-      ),
+      drawn("hopper"),
     ],
   },
   {
@@ -335,7 +238,7 @@ export const SHELVES: Shelf[] = [
 
 export const ENTRIES: Entry[] = SHELVES.flatMap((s) => s.figures);
 
-/** "Eight shelves, thirty-three figures": the package's. The marks are the skill's, and are counted apart. */
+/** "Eight shelves, forty-nine figures": the package's. The marks are the skill's, and are counted apart. */
 export function tally(): string {
   const own = SHELVES.filter((s) => s.id !== "marks");
   return `${cap(spell(own.length))} shelves, ${spell(own.flatMap((s) => s.figures).length)} figures`;

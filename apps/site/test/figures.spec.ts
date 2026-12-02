@@ -16,16 +16,16 @@ function watch(page: Page): string[] {
 const tiles = (page: Page) => page.locator(".fig-tile");
 const shelf = (page: Page, name: string) => page.locator(".shelves .shelf", { hasText: name });
 
-test("/figures prerenders thirty-three empty boxes among fifty-six tiles, then draws them with a clean console", async ({ page, request }) => {
+test("/figures prerenders forty-nine empty boxes among fifty-six tiles, then draws them with a clean console", async ({ page, request }) => {
   const html = await (await request.get("/figures")).text();
-  expect(html.match(/<div style="aspect-ratio:5 \/ 4"><\/div>/g)).toHaveLength(33);
+  expect(html.match(/<div style="aspect-ratio:5 \/ 4"><\/div>/g)).toHaveLength(49);
   expect(html.match(/class="fig-tile"/g)).toHaveLength(56);
   expect(html).not.toContain("data-planned");
 
   const noise = watch(page);
   await page.goto("/figures");
   await expect(tiles(page)).toHaveCount(56);
-  await expect(page.locator(".fig-tile [data-hairline] > svg")).toHaveCount(33);
+  await expect(page.locator(".fig-tile [data-hairline] > svg")).toHaveCount(49);
   await expect(page.locator(".fig-tile .fig-ghost, .fig-tile[data-planned]")).toHaveCount(0);
   await expect(page.locator("h1")).toHaveText("Every figure, by what it draws.");
   await expect(page.locator(".doc-section h2")).toHaveText(SHELVES);
@@ -43,7 +43,7 @@ test("the shelves filter: All is pressed at first, a shelf shows only itself and
   await expect(shelf(page, "All")).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator(".doc-section h2")).toHaveText(["Machines"]);
   await expect(tiles(page)).toHaveCount(4);
-  await expect(page.locator(".fig-tile [data-hairline] > svg")).toHaveCount(3);
+  await expect(page.locator(".fig-tile [data-hairline] > svg")).toHaveCount(4);
   expect(new URL(page.url()).hash).toBe("#machines");
   // the plate sits under the pressed row
   await expect.poll(() => page.evaluate(() => {

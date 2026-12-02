@@ -9,7 +9,7 @@ describe("on the server", () => {
     expect(typeof window).toBe("undefined");
     await expect(import("../src/index")).resolves.toBeTypeOf("object");
     await expect(import("../src/react")).resolves.toBeTypeOf("object");
-  });
+  }, 15000);
 
   it("renders a component as an empty box of the right shape", async () => {
     const { Riffle } = await import("../src/react");

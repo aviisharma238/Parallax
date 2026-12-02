@@ -48,7 +48,7 @@ export function Pillars({ bundleSize }: { bundleSize: string }) {
           }
           badge="0 deps"
           title="Zero Dependencies"
-          description={`Pure mathematical SVG geometry. No Three.js, WebGL, or Lottie runtime—${bundleSize} gzipped for all thirty-three figures.`}
+          description={`Pure mathematical SVG geometry. No Three.js, WebGL, or Lottie runtime—${bundleSize} gzipped for all forty-nine figures.`}
         />
 
         <PillarCard

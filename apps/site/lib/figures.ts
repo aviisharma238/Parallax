@@ -8,7 +8,7 @@
 
 import { spell } from "./words";
 
-export type FigureId = "riffle" | "terrain" | "exploded" | "phosphor" | "slow" | "turntable" | "keyboard" | "elevator" | "phone" | "laptop" | "terminal" | "cabinet" | "branches" | "vault" | "lockers" | "padlock" | "patch" | "dish" | "router" | "loupe" | "sieve" | "rail" | "plug" | "query" | "drawer" | "basket" | "plot" | "hub" | "relay" | "settle" | "format" | "rebuild" | "stack";
+export type FigureId = "riffle" | "terrain" | "exploded" | "phosphor" | "slow" | "turntable" | "keyboard" | "elevator" | "phone" | "laptop" | "terminal" | "cabinet" | "branches" | "vault" | "lockers" | "padlock" | "patch" | "dish" | "router" | "loupe" | "sieve" | "rail" | "plug" | "query" | "drawer" | "basket" | "plot" | "hub" | "relay" | "settle" | "format" | "rebuild" | "stack" | "modal" | "dropdown" | "segmented" | "sheet" | "histogram" | "terrainV2" | "sparkline" | "funnel" | "storm" | "geneva" | "pipeline" | "cluster" | "sidings" | "deployLiftoff" | "clearance" | "hopper";
 
 export type FigureDoc = {
   id: FigureId;
@@ -252,9 +252,121 @@ export const FIGURES: FigureDoc[] = [
     stronger: "The frames above lift further.",
     parameter: { name: "lift", unit: "viewBox units" },
   },
+  {
+    id: "modal",
+    name: "Modal",
+    summary: "A viewport sheet hovering over a docked backdrop. The pointer tilts the sheet and hovers its controls, or bounces it on the backdrop.",
+    stronger: "The sheet hovers higher.",
+    parameter: { name: "elevation", unit: "viewBox units" },
+  },
+  {
+    id: "dropdown",
+    name: "Dropdown",
+    summary: "Four cascading menu plates on a post. Vertical motion unrolls the tiers, and hovering tilts a plate with detent pips.",
+    stronger: "The tiers open wider.",
+    parameter: { name: "gap", unit: "viewBox units" },
+  },
+  {
+    id: "segmented",
+    name: "Segmented",
+    summary: "A three-position rocker rail in a machined chassis. Scrubbing snaps between detents with acoustic chassis vibration.",
+    stronger: "The detent bounce is livelier.",
+    parameter: { name: "bounce", unit: "×" },
+  },
+  {
+    id: "sheet",
+    name: "Sheet",
+    summary: "A precision drawer tray sliding out from under a docked plinth. Pointer drag extends the sheet on ball-bearing slides.",
+    stronger: "The drawer travels further.",
+    parameter: { name: "travel", unit: "viewBox units" },
+  },
+  {
+    id: "histogram",
+    name: "Histogram",
+    summary: "Twelve density bars in a terraced tray. The pointer scrubs the bins, lifting the chosen bar with its illuminated crest line.",
+    stronger: "The lift spreads over more bins.",
+    parameter: { name: "spread", unit: "viewBox units" },
+  },
+  {
+    id: "terrainV2",
+    name: "TerrainV2",
+    summary: "Seventy pillars in a five by fourteen ribbon. They rise around the pointer and settle back into an undulating ridge wave.",
+    stronger: "The rise reaches more pillars.",
+    parameter: { name: "radius", unit: "cells" },
+  },
+  {
+    id: "sparkline",
+    name: "Sparkline",
+    summary: "A 24-station trend wire between tension posts. Horizontal scrubbing moves a read caliper that deflects the wire with dynamic drop pips.",
+    stronger: "The wire deflects further.",
+    parameter: { name: "stretch", unit: "×" },
+  },
+  {
+    id: "funnel",
+    name: "Funnel",
+    summary: "Four trays step down, each narrower with fewer beads. The stage under the pointer lifts, its neighbours rising less in turn.",
+    stronger: "The trays wait longer between stages.",
+    parameter: { name: "stagger", unit: "ms" },
+  },
+  {
+    id: "storm",
+    name: "Storm",
+    summary: "A cloud you steer over a district rains on the roofs under it. Only the rain from its middle reaches them.",
+    stronger: "The cloud spans wider.",
+    parameter: { name: "radius", unit: "viewBox units" },
+  },
+  {
+    id: "geneva",
+    name: "Geneva",
+    summary: "A Geneva drive indexer. The pointer spins the rotor, advancing the star wheel one slotted notch with tactile detents.",
+    stronger: "The rotor responds faster.",
+    parameter: { name: "speed", unit: "×" },
+  },
+  {
+    id: "pipeline",
+    name: "Pipeline",
+    summary: "Four canal locks stepping down. The one under the pointer opens its gate, and its pool steps down to the next.",
+    stronger: "Each lock waits longer before stepping.",
+    parameter: { name: "stagger", unit: "ms" },
+  },
+  {
+    id: "cluster",
+    name: "Cluster",
+    summary: "Seven container pods in a hexagonal rack. The pointer targets a node, routing network traffic outward along bus tracks.",
+    stronger: "Hops along the rack wait longer.",
+    parameter: { name: "stagger", unit: "ms" },
+  },
+  {
+    id: "sidings",
+    name: "Sidings",
+    summary: "A trunk line and three sidings. The track under the pointer is checked out, its wagons rising in turn to a bright head.",
+    stronger: "The checked-out wagons rise higher.",
+    parameter: { name: "excursion", unit: "viewBox units" },
+  },
+  {
+    id: "deployLiftoff",
+    name: "DeployLiftoff",
+    summary: "A rocket on its pad. The pointer's height is the thrust, and raised high enough it lifts off on a flame and settles back.",
+    stronger: "The rocket climbs higher.",
+    parameter: { name: "altitude", unit: "viewBox units" },
+  },
+  {
+    id: "clearance",
+    name: "Clearance",
+    summary: "Each second is a column of requests. A burst lifts the ones near the pointer, and none of them gets past the bar.",
+    stronger: "The burst rises higher.",
+    parameter: { name: "lift", unit: "viewBox units" },
+  },
+  {
+    id: "hopper",
+    name: "Hopper",
+    summary: "An industrial intake hopper over a bare conveyor runway. The pointer lifts the hopper and stirs the intake baffles, but the runway stays empty.",
+    stronger: "The hopper lifts higher.",
+    parameter: { name: "amplitude", unit: "viewBox units" },
+  },
 ];
 
-/** How many figures the package has, as the prose writes it: "thirty-three". */
+/** How many figures the package has, as the prose writes it: "forty-nine". */
 export const COUNT = spell(FIGURES.length);
 
 /** Each figure's number at intensity 0, 0.5 and 1: a copy of the package's table. */
@@ -292,6 +404,22 @@ export const INTENSITY: Record<FigureId, readonly [number, number, number]> = {
   format: [9, 12, 14],
   rebuild: [8, 14, 20],
   stack: [22, 34, 46],
+  modal: [12, 20, 32],
+  dropdown: [8, 14, 22],
+  segmented: [0.8, 1.2, 1.8],
+  sheet: [20, 32, 44],
+  histogram: [20, 45, 80],
+  terrainV2: [2.0, 3.8, 6.0],
+  sparkline: [0.6, 1.0, 1.6],
+  funnel: [0, 45, 90],
+  storm: [14, 19, 24],
+  geneva: [0.4, 1.0, 2.2],
+  pipeline: [15, 45, 90],
+  cluster: [20, 50, 100],
+  sidings: [10, 16, 22],
+  deployLiftoff: [20, 30, 40],
+  clearance: [1.5, 3, 5],
+  hopper: [12, 28, 45],
 };
 
 /** A number with its unit, as the docs' table and /llms.txt write it: "40 ms", "0.2× normal speed". */

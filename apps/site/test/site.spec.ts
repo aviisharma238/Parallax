@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const IDS = ["riffle", "terrain", "exploded", "phosphor", "slow", "turntable", "keyboard", "elevator", "phone", "laptop", "terminal", "cabinet", "branches", "vault", "lockers", "padlock", "patch", "dish", "router", "loupe", "sieve", "rail", "plug", "query", "drawer", "basket", "plot", "hub", "relay", "settle", "format", "rebuild", "stack"];
+const IDS = ["riffle", "terrain", "exploded", "phosphor", "slow", "turntable", "keyboard", "elevator", "phone", "laptop", "terminal", "cabinet", "branches", "vault", "lockers", "padlock", "patch", "dish", "router", "loupe", "sieve", "rail", "plug", "query", "drawer", "basket", "plot", "hub", "relay", "settle", "format", "rebuild", "stack", "modal", "dropdown", "segmented", "sheet", "histogram", "terrainV2", "sparkline", "funnel", "storm", "geneva", "pipeline", "cluster", "sidings", "deployLiftoff", "clearance", "hopper"];
 const MANAGERS = [
   ["npm", "npm i parallax-ui"],
   ["pnpm", "pnpm add parallax-ui"],
@@ -334,9 +334,9 @@ const BASE = "http://localhost:3000";
 
 test("a pasted link shows the page it leads to: each page's card has its own title, text and address", async ({ request }) => {
   const CARDS = [
-    ["/", "Parallax", /^Thirty-three isometric line figures/],
+    ["/", "Parallax", /^Forty-nine isometric line figures/],
     ["/figures", "Figures", /^Eight shelves, forty-nine figures, grouped by what they draw/],
-    ["/docs", "Docs", /^Thirty-three isometric line figures/],
+    ["/docs", "Docs", /^Forty-nine isometric line figures/],
     ["/skills", "Make your own figure", /^Two skills for coding agents/],
     ["/inspo", "The design story behind Parallax", /^A long brief/],
   ] as const;

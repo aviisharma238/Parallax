@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
 import { frames, host, observers, pending } from "./dom";
-import { basket, branches, cabinet, dish, drawer, elevator, exploded, format, hub, keyboard, laptop, lockers, loupe, padlock, patch, phone, phosphor, plot, plug, query, rail, rebuild, relay, riffle, router, settle, sieve, slow, stack, terminal, terrain, turntable, vault } from "../src/index";
+import { basket, branches, cabinet, clearance, cluster, deployLiftoff, dish, drawer, dropdown, elevator, exploded, format, funnel, geneva, histogram, hopper, hub, keyboard, laptop, lockers, loupe, modal, padlock, patch, phone, phosphor, pipeline, plot, plug, query, rail, rebuild, relay, riffle, router, segmented, settle, sheet, sidings, sieve, slow, sparkline, stack, storm, terminal, terrain, terrainV2, turntable, vault } from "../src/index";
 import { css } from "../src/core/styles";
 import { create } from "../src/mount";
 
-const ALL = { riffle, terrain, exploded, phosphor, slow, turntable, keyboard, elevator, phone, laptop, terminal, cabinet, branches, vault, lockers, padlock, patch, dish, router, loupe, sieve, rail, plug, query, drawer, basket, plot, hub, relay, settle, format, rebuild, stack };
+const ALL = { riffle, terrain, exploded, phosphor, slow, turntable, keyboard, elevator, phone, laptop, terminal, cabinet, branches, vault, lockers, padlock, patch, dish, router, loupe, sieve, rail, plug, query, drawer, basket, plot, hub, relay, settle, format, rebuild, stack, modal, dropdown, segmented, sheet, histogram, terrainV2, sparkline, funnel, storm, geneva, pipeline, cluster, sidings, deployLiftoff, clearance, hopper };
 const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("mount", () => {
@@ -190,6 +190,22 @@ describe("intensity", () => {
     format: [[199, 168], 12],
     rebuild: [[276, 172], 12],
     stack: [[200, 216], 12],
+    modal: [[165, 140], 12],
+    dropdown: [[200, 156], 20],
+    segmented: [[244, 182], 3],
+    sheet: [[220, 190], 12],
+    histogram: [[200, 150], 12],
+    terrainV2: [[210, 140], 12],
+    sparkline: [[200, 150], 12],
+    funnel: [[200, 160], 4],
+    storm: [[200, 120], 50],
+    geneva: [[150, 150], 12],
+    pipeline: [[190, 155], 4],
+    cluster: [[200, 165], 2],
+    sidings: [[220, 180], 75],
+    deployLiftoff: [[175, 50], 12],
+    clearance: [[220, 180], 12],
+    hopper: [[200, 160], 12],
   };
   const svg = (el: Element) => el.querySelector("svg")!.innerHTML.replace(/hl-fd\d+/g, "hl-fd");
 

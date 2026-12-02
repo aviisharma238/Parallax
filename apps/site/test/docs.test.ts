@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import * as components from "parallax-ui/react";
 import * as figures from "parallax-ui";
 import type { HairlineOptions } from "parallax-ui";
-import { TABLE } from "../../../packages/hairline/src/intensity";
+import { TABLE } from "../../../packages/parallaxui/src/intensity";
 import { NOTICE } from "@/lib/catalogue";
 import { SECTIONS } from "@/lib/docs";
 import { FIGURES, INTENSITY, OPTIONS, measure } from "@/lib/figures";
@@ -87,7 +87,7 @@ describe("the signatures", () => {
 
 describe("the Install note's size", () => {
   it("is the gzip size of the vanilla entry, to a tenth of a kB", () => {
-    const bytes = gzipSync(readFileSync(new URL("../../../packages/hairline/dist/index.js", import.meta.url))).length;
+    const bytes = gzipSync(readFileSync(new URL("../../../packages/parallaxui/dist/index.js", import.meta.url))).length;
     expect(tiny()).toBe(`${(bytes / 1000).toFixed(1)} kB`);
     expect(tiny()).toMatch(/^\d+\.\d kB$/);
   });

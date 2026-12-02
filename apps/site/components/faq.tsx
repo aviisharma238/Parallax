@@ -25,7 +25,7 @@ export function FAQ({ bundleSize, totalCount }: { bundleSize: string; totalCount
     },
     {
       q: "What is the bundle footprint?",
-      a: `All thirty-three package figures together measure ${bundleSize} gzipped (with ${spell(totalCount)} total shown across the catalogue). Importing a single figure treeshakes only what you use.`,
+      a: `All forty-nine package figures together measure ${bundleSize} gzipped (with ${spell(totalCount)} total shown across the catalogue). Importing a single figure treeshakes only what you use.`,
     },
   ];
 

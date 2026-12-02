@@ -17,7 +17,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const PKG = join(ROOT, "packages/hairline");
+const PKG = join(ROOT, "packages/parallaxui");
 const { chromium } = createRequire(join(PKG, "package.json"))("@playwright/test");
 
 const FIXTURES = {
