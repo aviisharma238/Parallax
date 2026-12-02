@@ -1,4 +1,6 @@
+import { writeFileSync } from "node:fs";
 import { defineConfig, type Options } from "tsup";
+import { css } from "./src/core/styles";
 
 const shared = { format: ["esm"], target: "es2020", dts: true, sourcemap: true } satisfies Options;
 
@@ -15,7 +17,19 @@ const self: NonNullable<Options["esbuildPlugins"]>[number] = {
   },
 };
 
+const DARK_VARS = "--hl-plate:var(--hairline-plate,#08090a);--hl-hi:var(--hairline-hi,#d0d6e0);--hl-edge:var(--hairline-edge,#5b5d64);--hl-mid:var(--hairline-mid,#3e3e44);--hl-lo:var(--hairline-lo,#29292d);";
+
 export default defineConfig([
-  { ...shared, entry: ["src/index.ts"] },
+  {
+    ...shared,
+    entry: ["src/index.ts"],
+    onSuccess: async () => {
+      const staticCss = css(false).replace(
+        ":where(.dark",
+        `@media (prefers-color-scheme:dark){:where([data-hairline]){${DARK_VARS}}}:where(.dark`,
+      );
+      writeFileSync("dist/styles.css", `:where(:root,:host){--hl-css:1}${staticCss}\n`);
+    },
+  },
   { ...shared, entry: ["src/react.tsx"], external: ["react"], esbuildPlugins: [self], banner: { js: '"use client";' } },
 ]);

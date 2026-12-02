@@ -1,13 +1,11 @@
 import { Cam, clamp, facing, fit, prism, proj, rings, unproj, type Ring } from "../core/iso";
 import { spring, stepS, type Spring } from "../core/motion";
 import { disposer, flatDot, mk, place, pointer, put, register, solid, type FigureMount, type Solid, type Tour } from "../core/stage";
+import { stepFalloff } from "../slab";
 
 const NX = 14, NY = 5, CELL = 12, FOOT = 9.2, HMAX = 52, EXT_X = NX * CELL, EXT_Y = NY * CELL, PB = 5;
 
 export const TOUR: Tour = [[160, 150], [210, 140], [260, 160], null];
-
-const falloff = (u: number) =>
-  u <= 0 ? 1 : u <= 0.417 ? 1 - (u / 0.417) * 0.6875 : u <= 1 ? 0.3125 - ((u - 0.417) / 0.583) * 0.2185 : 0.094;
 
 type Col = { i: number; j: number; h0: number; ring: Ring; inner: Ring; sp: Spring; el: Solid; drawn: number };
 
@@ -70,7 +68,7 @@ export const mount: FigureMount = ({ stage, svg, read }, value) => {
     for (const c of cols) {
       if (!over) { c.sp.t = c.h0; continue; }
       const dx = (c.i + 0.5) * CELL - over[0], dy = (c.j + 0.5) * CELL - over[1];
-      c.sp.t = HMAX * falloff(Math.hypot(dx, dy) / R);
+      c.sp.t = HMAX * stepFalloff(Math.hypot(dx, dy) / R);
     }
     if (over) {
       const i = clamp(Math.floor(over[0] / CELL), 0, NX - 1);

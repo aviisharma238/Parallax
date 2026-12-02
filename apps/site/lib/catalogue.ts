@@ -6,10 +6,9 @@ export { spell };
 /**
  * /figures: every figure on its shelf, by what it draws. A drawn figure takes
  * its copy from FIGURES, the list the docs and /llms.txt read, so the three
- * never disagree. A planned one carries its own: it is a promise of a figure,
- * with no component behind it yet. A made one (`made(...)`) carries its own
- * too: a page the skill drew from a company's mark, kept in public/skill and
- * shown in a frame, with the line that asked for it and no component behind it.
+ * never disagree. A made one (`made(...)`) carries its own: a page the skill
+ * drew from a company's mark, kept in public/skill and shown in a frame, with
+ * the line that asked for it and no component behind it.
  */
 
 export type ShelfId =
@@ -23,7 +22,7 @@ export type ShelfId =
   | "empty"
   | "marks";
 
-export type Made = { file: string; prompt: string };
+type Made = { file: string; prompt: string };
 
 export type Entry = {
   id: string;
@@ -46,12 +45,6 @@ const drawn = (id: FigureId): Entry => {
   const { name, summary, stronger } = FIGURES.find((f) => f.id === id)!;
   return { id, name, summary, stronger, drawn: true };
 };
-const planned = (
-  id: string,
-  name: string,
-  summary: string,
-  stronger: string,
-): Entry => ({ id, name, summary, stronger, drawn: false });
 
 const COMMAND = "/hairline-create";
 const ADOPT = "/hairline-adopt";

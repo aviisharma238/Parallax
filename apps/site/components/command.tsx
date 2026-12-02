@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { CopyIcon } from "./copy";
+import { useScrollEdges } from "./use-scroll-edges";
 
 /**
  * One line to type, in a pill with a copy icon. `kind` says which line it is,
@@ -13,22 +14,8 @@ import { CopyIcon } from "./copy";
  */
 export function Command({ code, kind, label }: { code: string; kind: "install" | "prompt" | "follow-up" | "usage"; label: string }) {
   const line = useRef<HTMLElement>(null);
-  const [more, setMore] = useState(false);
   const one = kind === "install";
-
-  useEffect(() => {
-    const el = line.current;
-    if (!one || !el) return;
-    const measure = () => setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
-    measure();
-    el.addEventListener("scroll", measure, { passive: true });
-    const resize = new ResizeObserver(measure);
-    resize.observe(el);
-    return () => {
-      el.removeEventListener("scroll", measure);
-      resize.disconnect();
-    };
-  }, [one, code]);
+  const { end: more } = useScrollEdges(line, one, code);
 
   return (
     <div className="pill" data-command={kind}>

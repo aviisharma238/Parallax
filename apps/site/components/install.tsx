@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { CopyIcon } from "./copy";
+import { useScrollEdges } from "./use-scroll-edges";
 
 /**
  * The install command in a pill. The command's first word is a button that
@@ -15,21 +16,7 @@ export function Install({ commands }: { commands: { label: string; code: string 
   const { label, code } = commands[at];
   const head = code.slice(0, code.indexOf(" "));
   const next = commands[(at + 1) % commands.length].label;
-  const [more, setMore] = useState(false);
-
-  useEffect(() => {
-    const el = line.current;
-    if (!el) return;
-    const measure = () => setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
-    measure();
-    el.addEventListener("scroll", measure, { passive: true });
-    const resize = new ResizeObserver(measure);
-    resize.observe(el);
-    return () => {
-      el.removeEventListener("scroll", measure);
-      resize.disconnect();
-    };
-  }, [code]);
+  const { end: more } = useScrollEdges(line, true, code);
 
   return (
     <div className="pill" data-install={label}>

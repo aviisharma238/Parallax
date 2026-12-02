@@ -15,7 +15,7 @@ const DESCRIPTIONS: Record<ShelfId, string> = {
 /** Nine domain shelves derived directly from lib/catalogue.ts so counts and names never drift. */
 export function ShelvesPreview() {
   return (
-    <section className="section-deferred land-section" aria-labelledby="shelves-heading">
+    <section className="land-section" aria-labelledby="shelves-heading">
       <div className="land-head">
         <span className="land-eyebrow">Catalogue</span>
         <h2 id="shelves-heading" className="land-h2">

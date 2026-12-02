@@ -71,7 +71,9 @@ export function create(spec: Spec, el: HTMLElement, options?: HairlineOptions): 
   const opts: HairlineOptions = { ...options };
   const doc = el.ownerDocument;
   const root = el.getRootNode();
-  inject(root.nodeType === 9 || "host" in root ? (root as Document | ShadowRoot) : doc);
+  const styleRoot = root.nodeType === 9 || "host" in root ? (root as Document | ShadowRoot) : doc;
+  const target = "host" in styleRoot ? styleRoot.host : styleRoot.documentElement;
+  if (doc.defaultView?.getComputedStyle(target).getPropertyValue("--hl-css").trim() !== "1") inject(styleRoot);
 
   /* attributes: the host's own are left alone, ours are remembered */
   const owned = new Set<string>();

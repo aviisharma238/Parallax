@@ -1,4 +1,4 @@
-import { Riffle, Slow } from "@lucasmarkes/hairline/react";
+import { Riffle, Slow } from "parallax-ui/react";
 import { Vanilla } from "./vanilla";
 
 /**

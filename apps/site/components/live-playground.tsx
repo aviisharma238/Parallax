@@ -77,7 +77,7 @@ export function LivePlayground() {
   };
 
   return (
-    <section className="section-deferred land-section" aria-labelledby="playground-heading">
+    <section className="land-section" aria-labelledby="playground-heading">
       <div className="land-head">
         <span className="land-eyebrow">Interactive Sandbox</span>
         <h2 id="playground-heading" className="land-h2">

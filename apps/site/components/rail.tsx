@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useScrollEdges } from "./use-scroll-edges";
 
-export type RailIcon = "bolt" | "braces" | "stack" | "book" | "sparkle" | "path";
+type RailIcon = "bolt" | "braces" | "stack" | "book" | "sparkle" | "path";
 export type RailGroup = { title: string; icon: RailIcon; color: string; items: { id: string; title: string }[] };
 
 const svg = (children: ReactNode) => (
@@ -125,9 +126,9 @@ function live(el: HTMLElement) {
  */
 export function Rail({ label, groups }: { label: string; groups: RailGroup[] }) {
   const [active, setActive] = useState<string | null>(null);
-  const [edges, setEdges] = useState({ start: false, end: false });
   const column = useRef<HTMLElement>(null);
   const strip = useRef<HTMLDivElement>(null);
+  const edges = useScrollEdges(strip);
   const held = useRef(0);
   const items = groups.flatMap((g) => g.items);
   const ids = items.map((s) => s.id).join(" ");
@@ -180,20 +181,6 @@ export function Rail({ label, groups }: { label: string; groups: RailGroup[] }) 
       delete document.documentElement.dataset.smooth;
     };
   }, [ids]);
-
-  useEffect(() => {
-    const el = strip.current;
-    if (!el) return;
-    const measure = () => setEdges({ start: el.scrollLeft > 1, end: el.scrollLeft + el.clientWidth < el.scrollWidth - 1 });
-    measure();
-    el.addEventListener("scroll", measure, { passive: true });
-    const resize = new ResizeObserver(measure);
-    resize.observe(el);
-    return () => {
-      el.removeEventListener("scroll", measure);
-      resize.disconnect();
-    };
-  }, []);
 
   // before paint, so the mark is never drawn by a link that is no longer marked
   useLayoutEffect(() => {

@@ -1,6 +1,7 @@
 import { Cam, clamp, facing, fit, prism, proj, rings, unproj, type Ring } from "../core/iso";
 import { spring, stepS, type Spring } from "../core/motion";
 import { flatDot, mk, place, pointer, put, register, disposer, solid, type FigureMount, type Solid } from "../core/stage";
+import { stepFalloff } from "../slab";
 
 /**
  * Terrain (Fig 9.2): Fig 0.3's falloff in two dimensions. The pointer is
@@ -13,10 +14,6 @@ import { flatDot, mk, place, pointer, put, register, disposer, solid, type Figur
  */
 
 const N = 9, CELL = 14, FOOT = 11, HMAX = 58, EXT = N * CELL, PB = 5;
-
-/** Linear's ratios, as a fraction of the radius: 1 → .31 at 42% → .09 at the edge and beyond. */
-const falloff = (u: number) =>
-  u <= 0 ? 1 : u <= 0.417 ? 1 - (u / 0.417) * 0.6875 : u <= 1 ? 0.3125 - ((u - 0.417) / 0.583) * 0.2185 : 0.094;
 
 type Col = { i: number; j: number; h0: number; ring: Ring; inner: Ring; sp: Spring; el: Solid; drawn: number };
 
@@ -76,7 +73,7 @@ export const mount: FigureMount = ({ stage, svg, read }, value) => {
     for (const c of cols) {
       if (!over) { c.sp.t = c.h0; continue; }
       const dx = (c.i + 0.5) * CELL - over[0], dy = (c.j + 0.5) * CELL - over[1];
-      c.sp.t = HMAX * falloff(Math.hypot(dx, dy) / R);
+      c.sp.t = HMAX * stepFalloff(Math.hypot(dx, dy) / R);
     }
     if (over) {
       const i = clamp(Math.floor(over[0] / CELL), 0, N - 1), j = clamp(Math.floor(over[1] / CELL), 0, N - 1);

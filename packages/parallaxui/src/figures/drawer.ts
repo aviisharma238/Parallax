@@ -1,7 +1,8 @@
-import { Cam, facing, fit, hull, open, poly, prism, proj, rings, rrect, run, type Projector, type Ring, type Sample, type Vec2, type Vec3 } from "../core/iso";
+import { Cam, facing, fit, poly, prism, proj, rings, rrect, type Ring, type Vec2, type Vec3 } from "../core/iso";
 import { tdone, tset, tval, tween } from "../core/motion";
 import { disposer, mk, pointer, put, register, solid, type FigureMount, type Solid } from "../core/stage";
 import { TABLE } from "../intensity";
+import { wallSlab } from "../slab";
 
 /**
  * Drawer: a filing cabinet of three deep drawers on a plinth, each front with
@@ -19,15 +20,6 @@ import { TABLE } from "../intensity";
 const N = 3, W = 54, D = 60, Z0 = 5, M = 3, PITCH = 26, G = 1.6, FT = 2.4; // drawers, carcass width and depth, plinth, margin round the fronts, a drawer's pitch, the gap between fronts, a front's thickness
 const T = 1.3, IN = 3.2, LOW = 2.2, HIGH = 3.6, DIV = 2.6, S = 2.1;       // a wall's thickness, the box's inset from its front's sides, below its front's foot and its top, how far the dividers sit under the walls, scale
 const ZB = Z0 + M, H = ZB + N * PITCH + M, REST = 0.7;                     // the lowest front's foot, the carcass's top, the rest pull as a share of the slider's
-
-/** On a front's face, the samples whose edge meets its top or its right side: they lie inside the silhouette. */
-const inner = (q: Sample) => 0.375 * q.nu + 0.307 * q.nv > 0;
-
-/** A plate standing in the x-z plane, from y0 back to y1 front: its silhouette, and the crease of its front face. */
-function slab(P: Projector, ring: Ring, inset: Ring, y0: number, y1: number) {
-  const at = (r: Ring, y: number) => r.map((q): Vec2 => P(q.u, y, q.v));
-  return { sil: poly(hull(at(ring, y0).concat(at(ring, y1)))), crease: open(at(run(inset, inner), y1)) };
-}
 
 type Drawer = { z0: number; z1: number; parts: SVGPathElement[]; front: Solid; pull: Solid; drawn: number };
 
@@ -80,7 +72,7 @@ export const mount: FigureMount = ({ stage, svg, read }, value) => {
     divs.setAttribute("d", xs.map((x) => box(x - 0.5, x + 0.5, D, yb, zb + T, zt - DIV, 0.4)).join(""));
     right.setAttribute("d", box(x1 - T, x1, D, yb, zb + T, zt, 0.5));
     outline.setAttribute("d", box(x0, x1, D, yb, zb, zt, 0.8));
-    put(d.front, slab(P, face(d), faceIn(d), yb, yf));
+    put(d.front, wallSlab(P, face(d), faceIn(d), yb, yf));
     const zp = (d.z0 + d.z1) / 2, xm = W / 2;
     const [br, bi] = rings(xm - 9, yf, xm + 9, yf + 2.6, 1.3, 0.6);
     put(d.pull, prism(P, front, br, bi, zp - 1.3, zp + 1.3));

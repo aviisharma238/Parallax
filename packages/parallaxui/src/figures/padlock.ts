@@ -1,6 +1,7 @@
 import { Cam, circ, clamp, fillet, fit, hull, open, poly, proj, rad, run, type Ring, type Vec2, type Vec3 } from "../core/iso";
 import { spring, stepS } from "../core/motion";
 import { disposer, mk, pointer, put, register, solid, type FigureMount } from "../core/stage";
+import { untangle } from "../slab";
 
 /**
  * Padlock: a solid body with a keyway in its face, and a U-shaped shackle, a
@@ -29,23 +30,6 @@ function samples(pts: readonly Vec2[]): Ring {
     const tx = b[0] - a[0], tz = b[1] - a[1], l = Math.hypot(tx, tz) || 1;
     return { u: p[0], v: p[1], nu: tz / l, nv: -tx / l };
   });
-}
-
-/** Where two screen segments cross, or null. */
-function cross(p: Vec2, q: Vec2, r: Vec2, s: Vec2): Vec2 | null {
-  const e0 = q[0] - p[0], e1 = q[1] - p[1], f0 = s[0] - r[0], f1 = s[1] - r[1], g0 = r[0] - p[0], g1 = r[1] - p[1];
-  const d = e0 * f1 - e1 * f0;
-  if (!d) return null;
-  const t = (g0 * f1 - g1 * f0) / d, u = (g0 * e1 - g1 * e0) / d;
-  return t > 0 && t < 1 && u > 0 && u < 1 ? [p[0] + t * e0, p[1] + t * e1] : null;
-}
-/** Cuts the loops an inner offset makes where the bar bends tighter than its radius on screen. */
-function untangle(L: Vec2[]): Vec2[] {
-  for (let i = 0; i < L.length - 3; i++) for (let j = L.length - 2; j > i + 1; j--) {
-    const x = cross(L[i], L[i + 1], L[j], L[j + 1]);
-    if (x) { L.splice(i + 1, j - i, x); break; }
-  }
-  return L;
 }
 
 /** The bar's outline: its screen centre line offset by its radius, each end a flat round cut seen from above. */

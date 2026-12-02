@@ -1,6 +1,7 @@
-import { Cam, clamp, facing, fit, hull, open, poly, prism, proj, rings, rrect, run, seg, type Projector, type Ring, type Sample, type Vec2, type Vec3 } from "../core/iso";
+import { Cam, clamp, facing, fit, poly, prism, proj, rings, rrect, seg, type Ring, type Vec2, type Vec3 } from "../core/iso";
 import { spring, stepS, type Spring } from "../core/motion";
 import { disposer, mk, place, pointer, put, register, solid, type FigureMount, type Solid } from "../core/stage";
+import { wallSlab } from "../slab";
 
 /**
  * Cabinet: a server rack of twelve 1U blades between two drilled rails, on a
@@ -24,14 +25,6 @@ const LIT = 6;
 
 /** The share of full travel a blade comes out, u reaches from the pointer: all of it under the pointer, none past the reach. */
 const falloff = (u: number) => (u >= 1 ? 0 : (1 - u) * (1 - u));
-/** On a plate's front face, the samples whose edge meets its top or its right side: they lie inside the silhouette. */
-const inner = (q: Sample) => 0.375 * q.nu + 0.307 * q.nv > 0;
-
-/** A plate standing in the x-z plane, from y0 back to y1 front: its silhouette, and the crease of its front face. */
-function slab(P: Projector, ring: Ring, inset: Ring | null, y0: number, y1: number) {
-  const at = (r: Ring, y: number) => r.map((q): Vec2 => P(q.u, y, q.v));
-  return { sil: poly(hull(at(ring, y0).concat(at(ring, y1)))), crease: inset ? open(at(run(inset, inner), y1)) : "" };
-}
 
 type Blade = {
   i: number; z: number;
@@ -91,10 +84,10 @@ export const mount: FigureMount = ({ stage, svg, read }, value) => {
     if (o === b.drawn) return;
     b.drawn = o;
     const yf = D + o + FT, zm = b.z + BH / 2;
-    const ch = slab(P, b.body, null, D, D + o + 0.5);
+    const ch = wallSlab(P, b.body, null, D, D + o + 0.5);
     // the slide: where the chassis's side rides out along its rail
     put(b.chassis, { sil: ch.sil, crease: seg(P(W, D, zm), P(W, D + o, zm)) });
-    put(b.plate, slab(P, b.face, b.faceIn, D + o, yf));
+    put(b.plate, wallSlab(P, b.face, b.faceIn, D + o, yf));
     b.marks.setAttribute("d", marks(b, yf));
     place(b.lamp, P(W - 5, yf, zm));
   }

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { PAGES } from "@/lib/share";
+import { ADOPTED, EXAMPLES, MARKS } from "@/lib/skill";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://parallaxui.vercel.app";
 
@@ -11,12 +12,26 @@ const CONFIG: Record<string, { priority: number; changeFrequency: "daily" | "wee
   "/inspo": { priority: 0.6, changeFrequency: "monthly" },
 };
 
-/** The pages a reader can land on, each at its canonical address with calibrated SEO priorities. */
+const STANDALONE: { path: string; changeFrequency: "weekly" | "monthly"; priority: number }[] = [
+  { path: "/llms.txt", changeFrequency: "weekly", priority: 0.7 },
+  ...[...EXAMPLES, ...MARKS, ...ADOPTED].map((e) => ({ path: `/skill/${e.file}`, changeFrequency: "monthly" as const, priority: 0.5 })),
+];
+
+/** The pages and standalone endpoints a reader or crawler can load at their canonical address. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PAGES.map((path) => ({
-    url: path === "/" ? SITE : `${SITE}${path}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency: CONFIG[path]?.changeFrequency ?? "weekly",
-    priority: CONFIG[path]?.priority ?? 0.7,
-  }));
+  const lastModified = new Date().toISOString();
+  return [
+    ...PAGES.map((path) => ({
+      url: path === "/" ? SITE : `${SITE}${path}`,
+      lastModified,
+      changeFrequency: CONFIG[path]?.changeFrequency ?? "weekly",
+      priority: CONFIG[path]?.priority ?? 0.7,
+    })),
+    ...STANDALONE.map(({ path, changeFrequency, priority }) => ({
+      url: `${SITE}${path}`,
+      lastModified,
+      changeFrequency,
+      priority,
+    })),
+  ];
 }

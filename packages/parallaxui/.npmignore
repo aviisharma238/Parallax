@@ -1,0 +1,14 @@
+# Exclude development, test, and source files from npm tarball
+# (package.json, README.md, LICENSE, and dist/ are shipped)
+src/
+test/
+*.config.*
+tsconfig.json
+.turbo/
+.gitignore
+test-results/
+playwright-report/
+coverage/
+*.tsbuildinfo
+*.log
+*.tgz

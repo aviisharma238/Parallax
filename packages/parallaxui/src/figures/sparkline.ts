@@ -1,20 +1,11 @@
 import { Cam, clamp, facing, fit, hull, open, poly, prism, proj, rings, seg, unproj, type Vec2 } from "../core/iso";
 import { spring, stepS } from "../core/motion";
 import { disposer, flatDot, mk, place, pointer, put, reflect, register, solid, type FigureMount, type Tour } from "../core/stage";
+import { smoothSpline } from "../slab";
 
 const BW = 124, BD = 40, BR = 6, BB = 1.8, BH = 5.0, N = 24, POST_H = 26, POST_R = 3.5;
 
 export const TOUR: Tour = [[160, 160], [200, 150], [240, 160], null];
-
-function smoothSpline(pts: readonly Vec2[]): string {
-  if (pts.length < 2) return "";
-  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-    d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)},${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)},${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
-  }
-  return d;
-}
 
 export const mount: FigureMount = ({ stage, svg, read }, value) => {
   const bag = disposer();
@@ -64,7 +55,7 @@ export const mount: FigureMount = ({ stage, svg, read }, value) => {
       pts.push(P(x, 0, z));
       struts[i].setAttribute("d", seg(P(x, 0, BH + 0.2), P(x, 0, z)));
     }
-    wirePath.setAttribute("d", smoothSpline(pts));
+    wirePath.setAttribute("d", smoothSpline(pts, 1));
 
     let nearest = 0, minDist = 999;
     for (let i = 0; i < N; i++) {

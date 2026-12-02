@@ -1,14 +1,12 @@
 import { Cam, clamp, facing, fit, prism, proj, rings, type Ring, type Vec2, type Vec3 } from "../core/iso";
 import { spring, stepS, type Spring } from "../core/motion";
 import { disposer, mk, pointer, put, register, solid, type FigureMount, type Solid, type Tour } from "../core/stage";
+import { stepFalloff } from "../slab";
 
 const N = 12, GAP = 14, RAD = 5, CAP = 40, BURST = 64, PB = 5;
 const X1 = (N - 1) * GAP, PX0 = -22, PX1 = X1 + 22, PY0 = -10, PY1 = 10;
 
 export const TOUR: Tour = [[140, 140], [220, 180], [280, 220], null];
-
-const falloff = (u: number) =>
-  u <= 0 ? 1 : u <= 0.417 ? 1 - (u / 0.417) * 0.6875 : u <= 1 ? 0.3125 - ((u - 0.417) / 0.583) * 0.2185 : 0.094;
 
 const demand = (i: number) => 9 + 44 * Math.exp(-((i - 2.6) ** 2) / 2.2) + 22 * Math.exp(-((i - 8.4) ** 2) / 1.8);
 
@@ -66,7 +64,7 @@ export const mount: FigureMount = ({ stage, svg, read }, value) => {
   function retarget() {
     const k = over === null ? -1 : clamp(Math.round(over), 0, N - 1);
     for (const c of cols) {
-      c.sp.t = over === null ? c.h0 : Math.min(CAP, demand(c.i) + BURST * falloff(Math.abs(c.i - over) / R));
+      c.sp.t = over === null ? c.h0 : Math.min(CAP, demand(c.i) + BURST * stepFalloff(Math.abs(c.i - over) / R));
       c.el.sil.classList.toggle("hi", c.i === k);
     }
     bar.sil.classList.toggle("hi", k < 0);

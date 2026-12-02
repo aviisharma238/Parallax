@@ -55,7 +55,7 @@ export function FeaturedBento() {
   const terminal = entry("terminal");
 
   return (
-    <section className="section-deferred land-section" aria-labelledby="featured-bento-heading">
+    <section className="land-section" aria-labelledby="featured-bento-heading">
       <div className="land-head">
         <span className="land-eyebrow">Curated Showcase</span>
         <h2 id="featured-bento-heading" className="land-h2">

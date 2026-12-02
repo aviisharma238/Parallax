@@ -94,6 +94,21 @@ describe("mount", () => {
     expect(sheets + document.querySelectorAll("style[data-hairline-style]").length).toBe(1);
   });
 
+  it("skips runtime injection when static styles.css already defines --hl-css", () => {
+    const outer = host();
+    const shadow = outer.attachShadow({ mode: "open" });
+    const inner = document.createElement("div");
+    shadow.appendChild(inner);
+    outer.style.setProperty("--hl-css", "1");
+    const f = terrain(inner);
+    try {
+      expect(shadow.adoptedStyleSheets?.length ?? 0).toBe(0);
+      expect(shadow.querySelectorAll("style[data-hairline-style]").length).toBe(0);
+    } finally {
+      f.destroy();
+    }
+  });
+
   // Review Focus 2 and 3: the new figures at both ends of the slider, with the pointer at the stage's corners, then gone
   it.each(["loupe", "sieve", "rail", "plug", "query", "drawer", "basket", "plot"] as const)("%s stays whole at the corners and returns to rest", async (id) => {
     for (const intensity of [0, 1]) {

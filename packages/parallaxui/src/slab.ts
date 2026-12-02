@@ -1,8 +1,8 @@
-import { hull, open, poly, ringAt, rrect, run, type Camera, type PrismPaths, type Projector, type Ring, type Sample } from "./core/iso";
+import { hull, open, poly, ringAt, rrect, run, type Camera, type PrismPaths, type Projector, type Ring, type Sample, type Vec2 } from "./core/iso";
 
 /**
- * Slabs: the tiles, plates and frames of the graph figures, drawn whole. Not
- * in src/core, so the skill's kernel and the pages it wrote stay as they are.
+ * Slabs: shared figure geometry and math helpers that sit above src/core,
+ * so the skill's kernel and the pages it wrote stay as they are.
  */
 
 /**
@@ -64,3 +64,38 @@ export const lid = (x0: number, y0: number, x1: number, y1: number, r: number, b
   rrect(x0, y0, x1, y1, r, 8),
   rrect(x0 + b, y0 + b, x1 - b, y1 - b, Math.max(0.3, r - b), 8),
 ];
+
+const INNER = (q: Sample) => 0.375 * q.nu + 0.307 * q.nv > 0;
+
+/** A plate standing in the x-z plane, from y0 back to y1 front: its silhouette, and the crease of its front face. */
+export function wallSlab(P: Projector, ring: Ring, insetRing: Ring | null, y0: number, y1: number): PrismPaths {
+  const at = (r: Ring, y: number) => r.map((q): Vec2 => P(q.u, y, q.v));
+  return { sil: poly(hull(at(ring, y0).concat(at(ring, y1)))), crease: insetRing ? open(at(run(insetRing, INNER), y1)) : "" };
+}
+
+/** Cuts self-intersections an inner offset makes where a tube bends tighter than its radius on screen. */
+export function untangle(L: Vec2[]): Vec2[] {
+  for (let i = 0; i < L.length - 3; i++) for (let j = L.length - 2; j > i + 1; j--) {
+    const p = L[i], q = L[i + 1], r = L[j], s = L[j + 1];
+    const e0 = q[0] - p[0], e1 = q[1] - p[1], f0 = s[0] - r[0], f1 = s[1] - r[1], g0 = r[0] - p[0], g1 = r[1] - p[1], d = e0 * f1 - e1 * f0;
+    if (!d) continue;
+    const t = (g0 * f1 - g1 * f0) / d, u = (g0 * e1 - g1 * e0) / d;
+    if (t > 0 && t < 1 && u > 0 && u < 1) { L.splice(i + 1, j - i, [p[0] + t * e0, p[1] + t * e1]); break; }
+  }
+  return L;
+}
+
+/** Smooth Catmull-Rom SVG path through screen points. */
+export function smoothSpline(pts: readonly Vec2[], digits = 2): string {
+  if (pts.length < 2) return "";
+  let d = `M${pts[0][0].toFixed(digits)} ${pts[0][1].toFixed(digits)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(digits)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(digits)},${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(digits)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(digits)},${p2[0].toFixed(digits)} ${p2[1].toFixed(digits)}`;
+  }
+  return d;
+}
+
+/** Linear's three-step ratios as a fraction of the radius: 1 → .31 at 42% → .09 at the edge and beyond. */
+export const stepFalloff = (u: number) =>
+  u <= 0 ? 1 : u <= 0.417 ? 1 - (u / 0.417) * 0.6875 : u <= 1 ? 0.3125 - ((u - 0.417) / 0.583) * 0.2185 : 0.094;

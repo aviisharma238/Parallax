@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ENTRIES, NOTICE, SHELVES, spell, tally } from "@/lib/catalogue";
 import { FIGURES } from "@/lib/figures";
-import { COMMAND, MARKS } from "@/lib/skill";
 import { REACT, VANILLA, CDN, paste } from "@/lib/snippets";
 
 describe("the catalogue", () => {

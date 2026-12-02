@@ -6,7 +6,7 @@ import { Install } from "./install";
 /** Pre-footer CTA reusing the shared <Install> pill and .btn primitives. */
 export function PreFooterCTA({ commands }: { commands: { label: string; code: string }[] }) {
   return (
-    <section className="section-deferred land-section mb-6" aria-labelledby="cta-heading">
+    <section className="land-section mb-6" aria-labelledby="cta-heading">
       <div className="land-card px-6 py-10 text-center sm:px-12 sm:py-14">
         <div className="mx-auto flex max-w-[540px] flex-col items-center">
           <span className="land-eyebrow">Get Started</span>

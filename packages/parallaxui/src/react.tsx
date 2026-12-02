@@ -5,7 +5,7 @@ import {
 import { basket, branches, cabinet, clearance, cluster, deployLiftoff, dish, drawer, dropdown, elevator, exploded, format, funnel, geneva, histogram, hopper, hub, keyboard, laptop, lockers, loupe, modal, padlock, patch, phone, phosphor, pipeline, plot, plug, query, rail, rebuild, relay, riffle, router, segmented, settle, sheet, sidings, sieve, slow, sparkline, stack, storm, terminal, terrain, terrainV2, turntable, vault, type Figure, type HairlineOptions } from "./index";
 
 /**
- * parallax-ui/react — the thirty-three figures as components.
+ * parallax-ui/react — the forty-nine figures as components.
  * Interactive Components. Motion. Depth.
  *
  * A component renders one empty `<div>` and mounts the figure on it in a

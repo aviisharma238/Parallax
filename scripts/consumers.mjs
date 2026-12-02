@@ -20,9 +20,20 @@ const ROOT = resolve(import.meta.dirname, "..");
 const PKG = join(ROOT, "packages/parallaxui");
 const { chromium } = createRequire(join(PKG, "package.json"))("@playwright/test");
 
+const ALL_49 = [
+  "riffle", "terrain", "exploded", "phosphor", "slow", "turntable", "keyboard",
+  "elevator", "phone", "laptop", "terminal", "cabinet", "branches", "vault",
+  "lockers", "padlock", "patch", "dish", "router", "loupe", "sieve", "rail",
+  "plug", "query", "drawer", "basket", "plot", "hub", "relay", "settle",
+  "format", "rebuild", "stack", "modal", "dropdown", "segmented", "sheet",
+  "histogram", "terrainV2", "sparkline", "funnel", "storm", "geneva",
+  "pipeline", "cluster", "sidings", "deployLiftoff", "clearance", "hopper",
+];
+
 const FIXTURES = {
   next: { dir: "fixtures/next-app", port: 4311, serve: (port) => ["npx", ["next", "start", "-p", String(port)]], figures: ["riffle", "slow", "phosphor"] },
-  vite: { dir: "fixtures/vite-vanilla", port: 4312, serve: (port) => ["npx", ["vite", "preview", "--port", String(port), "--strictPort"]], figures: ["riffle", "terrain", "exploded", "phosphor", "slow", "turntable", "keyboard", "elevator", "phone", "laptop", "terminal", "cabinet", "branches", "vault", "lockers", "padlock", "patch", "dish", "router", "loupe", "sieve", "rail", "plug", "query", "drawer", "basket", "plot", "hub", "relay", "settle", "format", "rebuild", "stack"] },
+  vite: { dir: "fixtures/vite-vanilla", port: 4312, serve: (port) => ["npx", ["vite", "preview", "--port", String(port), "--strictPort"]], figures: ALL_49 },
+  react: { dir: "fixtures/vite-react", port: 4313, serve: (port) => ["npx", ["vite", "preview", "--port", String(port), "--strictPort"]], figures: ALL_49 },
 };
 const only = process.argv[2];
 if (only && !FIXTURES[only]) { console.error(`Unknown fixture "${only}". Use: ${Object.keys(FIXTURES).join(" | ")}`); process.exit(2); }
@@ -31,7 +42,7 @@ let failures = 0;
 const fail = (msg) => { failures++; console.error(`  ✗ ${msg}`); };
 const pass = (msg) => console.log(`  ✓ ${msg}`);
 const check = (ok, good, bad) => (ok ? pass(good) : fail(bad));
-const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: "utf8", stdio: "pipe" });
+const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: "utf8", stdio: "pipe", shell: process.platform === "win32" });
 function step(label, cmd, args, cwd) {
   try { run(cmd, args, cwd); pass(label); return true; }
   catch (err) { fail(`${label}\n${String((err.stdout ?? "") + (err.stderr ?? "") || err.message).trim().split("\n").slice(-30).join("\n")}`); return false; }
@@ -69,7 +80,7 @@ for (const [name, fx] of Object.entries(FIXTURES)) {
   if (only && only !== name) continue;
   console.log(`\n▸ ${fx.dir}`);
   const dir = join(staging, name);
-  cpSync(join(ROOT, fx.dir), dir, { recursive: true, filter: (src) => !/\/(node_modules|\.next|dist)$/.test(src) });
+  cpSync(join(ROOT, fx.dir), dir, { recursive: true, filter: (src) => !/[\\/](node_modules|\.next|dist)$/.test(src) });
   if (name === "next") {
     // what `shadcn add` does with the registry item: write its file into the app
     run("node", ["registry/build.mjs"], ROOT);
@@ -84,7 +95,7 @@ for (const [name, fx] of Object.entries(FIXTURES)) {
   if (!step("build (the fixture's own typecheck and bundler)", "npm", ["run", "build"], dir)) continue;
 
   const [cmd, args] = fx.serve(fx.port);
-  const server = spawn(cmd, args, { cwd: dir, stdio: "ignore" });
+  const server = spawn(cmd, args, { cwd: dir, stdio: "ignore", shell: process.platform === "win32" });
   try {
     const url = `http://localhost:${fx.port}/`;
     if (!(await up(url))) { fail(`nothing answered at ${url}`); continue; }
@@ -108,14 +119,27 @@ for (const [name, fx] of Object.entries(FIXTURES)) {
       const box = drawn ? await page.locator(`#${id} svg`).boundingBox() : null;
       check(drawn && box.width > 100 && Math.abs(box.width / box.height - 1.25) < 0.01, `${id} is drawn, 5:4`, `${id} is not drawn (box ${JSON.stringify(box)})`);
     }
-    check((await page.locator("style[data-hairline-style]").count()) === 0 && (await page.evaluate(() => document.adoptedStyleSheets.length)) === 1,
-      "one adopted stylesheet for every figure", "the figures did not share one adopted stylesheet");
+    if (name === "react") {
+      const hasStaticCss = (await page.locator("style[data-hairline-style]").count()) === 0 && (await page.evaluate(() => document.adoptedStyleSheets.length)) === 0;
+      const fill = await page.locator("#riffle svg .sil").first().evaluate((el) => getComputedStyle(el).fill).catch(() => "");
+      check(hasStaticCss && fill === "rgb(255, 255, 255)",
+        "static styles.css styles all figures without duplicate runtime injection",
+        `unexpected runtime sheets or fill (${fill}) when styles.css is imported`);
+    } else {
+      check((await page.locator("style[data-hairline-style]").count()) === 0 && (await page.evaluate(() => document.adoptedStyleSheets.length)) === 1,
+        "one adopted stylesheet for every figure", "the figures did not share one adopted stylesheet");
+    }
 
     await page.waitForTimeout(500);
     const asked = await page.evaluate(() => { const from = window.__asked.length; return new Promise((r) => setTimeout(() => r(window.__asked.slice(from)), 500)); });
     check(asked.length > 10 && asked.every((n) => n === 1), `one loop for ${fx.figures.length} figures (${asked.length} frames, one request each)`, `expected one frame request per frame, saw ${[...new Set(asked)].join(", ")} over ${asked.length} frames`);
 
     if (name === "next") {
+      await page.goto(`${url}jsx`, { waitUntil: "networkidle" });
+      for (const id of ["jsx-exploded", "jsx-terrainV2", "jsx-geneva", "jsx-modal", "jsx-hopper"]) {
+        const ok = await page.locator(`#${id} svg > *`).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
+        check(ok, `/jsx renders ${id}`, `/jsx did not render ${id}`);
+      }
       await page.goto(`${url}registry`, { waitUntil: "networkidle" });
       const fill = await page.locator("#themed svg path").first().evaluate((el) => getComputedStyle(el).fill).catch(() => "");
       check(fill === "rgb(16, 16, 20)", "the registry item draws with the app's tokens", `the registry item's figure is filled ${fill || "(not drawn)"}, not --background`);
@@ -124,11 +148,15 @@ for (const [name, fx] of Object.entries(FIXTURES)) {
     check(noise.length === 0, "console is clean", `console:\n${noise.join("\n")}`);
     await context.close();
   } finally {
-    server.kill();
+    if (process.platform === "win32" && server.pid) {
+      try { execFileSync("taskkill", ["/pid", String(server.pid), "/t", "/f"], { stdio: "ignore" }); } catch {}
+    } else {
+      server.kill();
+    }
   }
 }
 await browser.close();
-rmSync(staging, { recursive: true, force: true });
+rmSync(staging, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 
 if (failures) { console.error(`\n${failures} consumer check${failures > 1 ? "s" : ""} failed.\n`); process.exit(1); }
 console.log("\nBoth consumers install, build and draw.\n");

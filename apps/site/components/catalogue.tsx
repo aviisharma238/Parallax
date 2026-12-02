@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Basket, Branches, Cabinet, Clearance, Cluster, DeployLiftoff, Dish, Drawer, Dropdown, Elevator, Exploded, Format, Funnel, Geneva, Histogram, Hopper, Hub, Keyboard, Laptop, Lockers, Loupe, Modal, Padlock, Patch, Phone, Phosphor, Pipeline, Plot, Plug, Query, Rail, Rebuild, Relay, Riffle, Router, Segmented, Settle, Sheet, Sidings, Sieve, Slow, Sparkline, Stack, Storm, Terminal, Terrain, TerrainV2, Turntable, Vault } from "parallax-ui/react";
 import { ENTRIES, NOTICE, SHELVES, type Entry, type Shelf, type ShelfId } from "@/lib/catalogue";
-import { LINKS, type FigureId } from "@/lib/figures";
+import { type FigureId } from "@/lib/figures";
 import { MadeFrame } from "./made-frame";
 import { Tabs, type Tab } from "./tabs";
+import { useScrollEdges } from "./use-scroll-edges";
 
 const COMPONENTS: Record<FigureId, typeof Riffle> = { riffle: Riffle, terrain: Terrain, exploded: Exploded, phosphor: Phosphor, slow: Slow, turntable: Turntable, keyboard: Keyboard, elevator: Elevator, phone: Phone, laptop: Laptop, terminal: Terminal, cabinet: Cabinet, branches: Branches, vault: Vault, lockers: Lockers, padlock: Padlock, patch: Patch, dish: Dish, router: Router, loupe: Loupe, sieve: Sieve, rail: Rail, plug: Plug, query: Query, drawer: Drawer, basket: Basket, plot: Plot, hub: Hub, relay: Relay, settle: Settle, format: Format, rebuild: Rebuild, stack: Stack, modal: Modal, dropdown: Dropdown, segmented: Segmented, sheet: Sheet, histogram: Histogram, terrainV2: TerrainV2, sparkline: Sparkline, funnel: Funnel, storm: Storm, geneva: Geneva, pipeline: Pipeline, cluster: Cluster, sidings: Sidings, deployLiftoff: DeployLiftoff, clearance: Clearance, hopper: Hopper };
 
@@ -102,18 +103,6 @@ const fromHash = (hash: string): Filter => {
   return SHELVES.some((s) => s.id === id) ? (id as ShelfId) : "all";
 };
 
-/** What stands in a planned figure's place: its plinth in outline, a figure not drawn yet. */
-function Ghost() {
-  return (
-    <svg className="fig-ghost" viewBox="0 0 400 320" aria-hidden="true">
-      <path className="fig-ghost-dash" d="M200 92 342 163 200 234 58 163Z" />
-      <path className="fig-ghost-plate" d="M200 128 258 157 200 186 142 157Z" />
-      <path d="M142 157v22l58 29v-22M258 157v22l-58 29" />
-      <path className="fig-ghost-dash" d="M200 92v-22M342 163h22M58 163H36" />
-    </svg>
-  );
-}
-
 /**
  * The figures on their shelves. The shelves are a filter: All, the default, shows every shelf, and a shelf shows only
  * itself. The choice is kept in the address as a bare #shelf, which names no element, so a link opens on it without
@@ -121,9 +110,9 @@ function Ghost() {
  * the top bar starts on, and a plate slides to the pressed row; below that it is a strip under the top bar.
  *
  * A tile shows its figure live. Picking one opens a drawer with the figure large, an intensity slider, what the figure
- * reads, and its code three ways, highlighted on the server. A planned figure has its outline instead, and a link to
- * ask for it. A figure the skill made shows its page's stage, and its drawer the page with its own controls and the
- * prompt that drew it. The header and the closing note come from the server, around the shelves.
+ * reads, and its code three ways, highlighted on the server. A figure the skill made shows its page's stage, and its
+ * drawer the page with its own controls and the prompt that drew it. The header and the closing note come from the
+ * server, around the shelves.
  */
 export function Catalogue({ code, header, end }: { code: Record<string, Tab[]>; header: ReactNode; end: ReactNode }) {
   const [filter, setFilterState] = useState<Filter>("all");
@@ -132,10 +121,10 @@ export function Catalogue({ code, header, end }: { code: Record<string, Tab[]>; 
   const [entry, setEntry] = useState<Entry | null>(null);
   const [intensity, setIntensity] = useState(0.5);
   const [reads, setReads] = useState("");
-  const [edges, setEdges] = useState({ start: false, end: false });
   const list = useRef<HTMLDivElement>(null);
   const plate = useRef<HTMLSpanElement>(null);
   const strip = useRef<HTMLDivElement>(null);
+  const edges = useScrollEdges(strip);
   const head = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -175,20 +164,6 @@ export function Catalogue({ code, header, end }: { code: Record<string, Tab[]>; 
     if (at.left - pad < box.left) el.scrollTo({ left: el.scrollLeft + at.left - pad - box.left });
     else if (at.right + pad > box.right) el.scrollTo({ left: el.scrollLeft + at.right + pad - box.right });
   }, [filter]);
-
-  useEffect(() => {
-    const el = strip.current;
-    if (!el) return;
-    const measure = () => setEdges({ start: el.scrollLeft > 1, end: el.scrollLeft + el.clientWidth < el.scrollWidth - 1 });
-    measure();
-    el.addEventListener("scroll", measure, { passive: true });
-    const resize = new ResizeObserver(measure);
-    resize.observe(el);
-    return () => {
-      el.removeEventListener("scroll", measure);
-      resize.disconnect();
-    };
-  }, []);
 
   const setFilter = (id: Filter) => {
     if (id === filter) return;
@@ -322,10 +297,10 @@ function Tile({ entry, picked, onPick }: { entry: Entry; picked: boolean; onPick
   const Figure = entry.drawn ? COMPONENTS[entry.id] : null;
   const made = entry.drawn ? undefined : entry.made;
   return (
-    <div className="fig-tile" data-planned={entry.drawn || made ? undefined : ""} data-picked={picked ? "" : undefined} onClick={(event) => onPick(entry, button.current, event.detail === 0)}>
-      <div className="fig-stage">{Figure ? <Figure play /> : made ? <MadeFrame src={`/skill/${made.file}?theme=light&play=1`} title={entry.summary} /> : <Ghost />}</div>
+    <div className="fig-tile" data-picked={picked ? "" : undefined} onClick={(event) => onPick(entry, button.current, event.detail === 0)}>
+      <div className="fig-stage">{Figure ? <Figure play /> : made ? <MadeFrame src={`/skill/${made.file}?theme=light&play=1`} title={entry.summary} /> : null}</div>
       <div className="fig-foot">
-        <button ref={button} type="button" className="fig-name" aria-label={entry.drawn || made ? undefined : `${entry.name}, planned`} aria-expanded={picked} aria-controls="figure-drawer" onClick={(event) => {
+        <button ref={button} type="button" className="fig-name" aria-expanded={picked} aria-controls="figure-drawer" onClick={(event) => {
           event.stopPropagation();
           onPick(entry, button.current, event.detail === 0);
         }}>
@@ -353,7 +328,6 @@ function Detail({
           <p className="detail-meta">
             <span className="detail-shelf" style={tint(shelf.color)}>{ICONS[shelf.id]}{shelf.title}</span>
             {made ? <a className="doc-more" href="/skills">hairline-create</a> : null}
-            {entry.drawn || made ? null : <span className="detail-tag">planned</span>}
           </p>
         </div>
         <button ref={closeRef} type="button" className="detail-close" aria-label="Close" onClick={(event) => onClose(event.detail === 0)}>
@@ -367,32 +341,21 @@ function Detail({
           <Figure intensity={intensity} onRead={setReads} />
         ) : made ? (
           <MadeFrame src={`/skill/${made.file}?theme=light`} title={entry.summary} intensity={intensity} onRead={setReads} />
-        ) : (
-          <Ghost />
-        )}
+        ) : null}
       </div>
       <p className="detail-sum">
         {entry.summary} <b>Higher intensity:</b> {entry.stronger}
       </p>
-      {Figure || made ? (
-        <>
-          <label className="slider">
-            <span>intensity</span>
-            <input type="range" min="0" max="1" step="0.01" value={intensity} onChange={(event) => setIntensity(Number(event.target.value))} />
-            <span className="tabular-nums" aria-hidden="true">{intensity.toFixed(2)}</span>
-          </label>
-          <p className="detail-reads">
-            reads <b aria-live="polite">{reads || "rest"}</b>
-          </p>
-          {code ? <Tabs tabs={code} label={`${entry.name} code`} /> : null}
-          {made && shelf.id === "marks" ? <p className="doc-p figs-notice">{NOTICE}</p> : null}
-        </>
-      ) : (
-        <div className="detail-ask">
-          <p><b>Not drawn yet.</b> This one is on the list. Ask for it, or for a variation, and it moves up.</p>
-          <a className="doc-more" href={`${LINKS.github}/issues/new?title=${encodeURIComponent(`Figure: ${entry.name}`)}`}>Request on GitHub</a>
-        </div>
-      )}
+      <label className="slider">
+        <span>intensity</span>
+        <input type="range" min="0" max="1" step="0.01" value={intensity} onChange={(event) => setIntensity(Number(event.target.value))} />
+        <span className="tabular-nums" aria-hidden="true">{intensity.toFixed(2)}</span>
+      </label>
+      <p className="detail-reads">
+        reads <b aria-live="polite">{reads || "rest"}</b>
+      </p>
+      {code ? <Tabs tabs={code} label={`${entry.name} code`} /> : null}
+      {made && shelf.id === "marks" ? <p className="doc-p figs-notice">{NOTICE}</p> : null}
     </div>
   );
 }

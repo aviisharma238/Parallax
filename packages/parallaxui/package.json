@@ -1,7 +1,7 @@
 {
   "name": "parallax-ui",
   "version": "0.1.2",
-  "description": "Thirty-three isometric line figures that answer the pointer. Interactive Components. Motion. Depth. For React and for anything with a DOM.",
+  "description": "Forty-nine isometric line figures that answer the pointer. Interactive Components. Motion. Depth. For React and for anything with a DOM.",
   "author": "Ayush Sharma <https://github.com/aviisharma238>",
   "license": "MIT",
   "type": "module",
@@ -24,12 +24,13 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "import": "./dist/index.js"
     },
     "./react": {
       "types": "./dist/react.d.ts",
-      "default": "./dist/react.js"
+      "import": "./dist/react.js"
     },
+    "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -41,7 +42,7 @@
     "test:browser": "playwright test",
     "capture": "node test/parity/capture.mjs",
     "prepack": "node -e \"fs.copyFileSync('../../README.md', './README.md'); fs.copyFileSync('../../LICENSE', './LICENSE')\"",
-    "lint:package": "publint --strict && attw --pack . --profile esm-only",
+    "lint:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css",
     "size": "size-limit"
   },
   "publishConfig": {

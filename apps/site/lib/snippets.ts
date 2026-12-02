@@ -36,7 +36,7 @@ figure.destroy();
 `;
 
 /** The same without a bundler. */
-export const cdnFor = (id: string) => `<div id="figure" style="width: 400px"></div>
+const cdnFor = (id: string) => `<div id="figure" style="width: 400px"></div>
 
 <script type="module">
   import { ${id} } from "https://esm.sh/${PACKAGE}";

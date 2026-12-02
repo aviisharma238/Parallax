@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="apps/site/public/logo.png" alt="Parallax Logo" width="88" height="88" style="border-radius: 20px;" />
+  <img src="https://raw.githubusercontent.com/aviisharma238/Parallax/main/apps/site/public/logo.png" alt="Parallax Logo" width="88" height="88" style="border-radius: 20px;" />
 </p>
 
 <h1 align="center">Parallax</h1>
 
 <p align="center">
   <strong>Interactive Components. Motion. Depth.</strong><br />
-  Thirty-three isometric line figures that answer the pointer. Built for React and vanilla DOM.
+  Forty-nine isometric line figures that answer the pointer. Built for React and vanilla DOM.
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 **Parallax** is a library of precision isometric line figures that react physically to cursor motion. Rather than static illustrations or looped CSS keyframes, each figure acts as an interactive physical instrument powered by damped harmonic spring dynamics, radial falloff, and tactile geometry.
 
 - **Zero dependencies** — Pure SVG geometry rendered directly to the DOM.
-- **Microscopic footprint** — A single figure bundles at ~6.4 kB; every figure together in vanilla weighs ~42 kB.
+- **Microscopic footprint** — A single figure (`terrain`) bundles at 6.85 kB; all 49 figures together weigh 54.61 kB in vanilla and 55.10 kB in React (minified + brotlied).
 - **Hardware-accelerated springs** — Continuous 60 FPS animation loop with critical damping and zero overshoot jitter.
 - **Theme reactive** — Seamlessly responds to light, dark, system preferences, or shadcn/Tailwind design tokens.
 - **Accessible** — Full ARIA semantics, live status regions, keyboard controls, and `prefers-reduced-motion` compliance.
@@ -112,11 +112,26 @@ No bundler or build step required:
 </script>
 ```
 
+### Static CSS (Strict CSP Environments)
+
+By default, Parallax injects its zero-specificity `:where()` stylesheet automatically via `adoptedStyleSheets` (or a `<style>` fallback). For strict `style-src` CSP environments, import the standalone static stylesheet once; runtime injection automatically detects it and skips duplicate injection:
+
+```js
+import "parallax-ui/styles.css";
+import { Terrain } from "parallax-ui/react";
+```
+
+Or via CDN:
+
+```html
+<link rel="stylesheet" href="https://esm.sh/parallax-ui/styles.css" />
+```
+
 ---
 
 ## Figures Catalog
 
-Parallax ships with thirty-three figures grouped across nine domain shelves:
+Parallax ships with forty-nine figures grouped across eight package shelves:
 
 | Figure | React Component | Interaction & Physical Metaphor | Stronger `intensity` |
 | :--- | :--- | :--- | :--- |
@@ -153,6 +168,22 @@ Parallax ships with thirty-three figures grouped across nine domain shelves:
 | `format` | `<Format />` | Unformatted source lines snapped square as code passes under cursor | Greater initial angle |
 | `rebuild` | `<Rebuild />` | Dependency graph elevating dependent packages in topological order | Blocks lift higher |
 | `stack` | `<Stack />` | Execution call stack parting upper frames to inspect inner scope | Frames part wider |
+| `modal` | `<Modal />` | Viewport dialog sheet hovering over a docked backdrop | Sheet hovers higher |
+| `dropdown` | `<Dropdown />` | Four cascading menu plates unrolling along a spine | Tiers open wider |
+| `segmented` | `<Segmented />` | Three-position rocker shuttle snapping between detents | Livelier bounce |
+| `sheet` | `<Sheet />` | Precision drawer tray sliding outward from a docked plinth | Travels further |
+| `histogram` | `<Histogram />` | Twelve density bars lifting with an illuminated crest line | Wider neighbour spread |
+| `terrainV2` | `<TerrainV2 />` | Seventy pillars in a five by fourteen undulating ridge wave | Wider radial lift |
+| `sparkline` | `<Sparkline />` | 24-station trend wire deflected by a scrubbed read caliper | Greater wire stretch |
+| `funnel` | `<Funnel />` | Four stepped trays with beads rising in staggered sequence | Longer stage stagger |
+| `storm` | `<Storm />` | Steerable storm cloud raining selectively onto city roofs | Wider cloud span |
+| `geneva` | `<Geneva />` | Six-slot Geneva drive indexing forward with rotor motion | Faster rotor speed |
+| `pipeline` | `<Pipeline />` | Four canal locks opening gates and stepping pools down | Longer lock stagger |
+| `cluster` | `<Cluster />` | Seven container pods routing traffic pulses outward on a bus | Longer hop stagger |
+| `sidings` | `<Sidings />` | Trunk line and three rail sidings checking out rolling cars | Higher wagon lift |
+| `deployLiftoff` | `<DeployLiftoff />` | Launch pad rocket lifting off on continuous thrust elevation | Higher altitude |
+| `clearance` | `<Clearance />` | Request bursts rising beneath an enforced rate-limit bar | Higher burst lift |
+| `hopper` | `<Hopper />` | Industrial intake hopper stirring baffles over a bare runway | Higher lift amplitude |
 
 ---
 
@@ -212,7 +243,7 @@ parallax/
 ├── apps/
 │   └── site/                # Next.js documentation and interactive catalogue (parallaxui.vercel.app)
 ├── packages/
-│   └── hairline/            # Core npm package (parallax-ui) containing engines and React bindings
+│   └── parallaxui/          # Core npm package (parallax-ui) containing engines, React bindings, and styles.css
 ├── figures/                 # Modular figure definitions by domain
 │   ├── coding/              # Git branches, cluster, pipeline, deployment
 │   ├── data/                # Histograms, sparklines, funnels, terrain

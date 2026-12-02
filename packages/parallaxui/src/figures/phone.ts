@@ -61,7 +61,7 @@ const at = (ring: Ring, cx: number, cy: number): Ring => ring.map((q) => ({ ...q
 
 export const mount: FigureMount = ({ stage, svg, read }, value) => {
   const bag = disposer();
-  let GAP = value, share: number | null = null, act = -1, origin = PIVOT, lastP: Vec2 | null = null;
+  let GAP = value, share: number | null = null, origin = PIVOT, lastP: Vec2 | null = null;
 
   const C = Cam(45, 0.5, 1.5), H = (STACK + 3 * GMAX) / 2;
   fit(C, [[0, 0, -H], [W + 2.2, L, -H], [W + 2.2, 0, -H], [0, L, -H], [0, 0, H], [W + 2.2, 0, H], [0, L, H]], 200, 166);
@@ -166,7 +166,6 @@ export const mount: FigureMount = ({ stage, svg, read }, value) => {
   }
   function setAct(a: number) {
     if (a >= 0) origin = a;
-    act = a;
     const lit = a >= 0 ? a : PIVOT;
     sils.forEach((s, i) => s.classList.toggle("hi", i === lit));
     read.textContent = a >= 0 ? NAMES[a] : "rest";

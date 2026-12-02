@@ -2,6 +2,7 @@ import { Cam, circ, clamp, facing, fit, open, poly, prism, proj, rad, type Vec2,
 import { spring, stepS } from "../core/motion";
 import { disposer, mk, pointer, put, register, solid, type FigureMount } from "../core/stage";
 import { TABLE } from "../intensity";
+import { untangle } from "../slab";
 
 /**
  * Query: a question mark built as a solid on a small round plinth. The hook
@@ -48,23 +49,6 @@ function lean(Q: readonly Vec2[], i: number, d: number): Vec2 {
   const a = Q[Math.max(i - 1, 0)], b = Q[Math.min(i + 1, Q.length - 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
   const nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l, k = d * (nx * LIGHT[0] + ny * LIGHT[1]);
   return [Q[i][0] + nx * k, Q[i][1] + ny * k];
-}
-
-/** Where two screen segments cross, or null. */
-function cross(p: Vec2, q: Vec2, r: Vec2, s: Vec2): Vec2 | null {
-  const e0 = q[0] - p[0], e1 = q[1] - p[1], f0 = s[0] - r[0], f1 = s[1] - r[1], g0 = r[0] - p[0], g1 = r[1] - p[1];
-  const d = e0 * f1 - e1 * f0;
-  if (!d) return null;
-  const t = (g0 * f1 - g1 * f0) / d, u = (g0 * e1 - g1 * e0) / d;
-  return t > 0 && t < 1 && u > 0 && u < 1 ? [p[0] + t * e0, p[1] + t * e1] : null;
-}
-/** Cuts the loops an inner offset makes where the bar bends tighter than its radius on screen. */
-function untangle(L: Vec2[]): Vec2[] {
-  for (let i = 0; i < L.length - 3; i++) for (let j = L.length - 2; j > i + 1; j--) {
-    const x = cross(L[i], L[i + 1], L[j], L[j + 1]);
-    if (x) { L.splice(i + 1, j - i, x); break; }
-  }
-  return L;
 }
 
 /** The bar's outline: its screen centre line offset by its radius. The curl's tip is a dome, round from anywhere; the stem's foot is cut flat, seen from above. */
@@ -124,7 +108,7 @@ export const mount: FigureMount = ({ stage, svg, read }, value) => {
       const w = at(sp.x);
       const Q = LINE.map((p) => P(...w(p[0], p[1])));
       bar.setAttribute("d", tube(Q, rho));
-      gleam.setAttribute("d", open(Q.slice(ARC[0], ARC[1]).map((c, i) => lean(Q, ARC[0] + i, GLEAM * rho))));
+      gleam.setAttribute("d", open(Q.slice(ARC[0], ARC[1]).map((_, i) => lean(Q, ARC[0] + i, GLEAM * rho))));
     }
     const lag = sp.x - roll.x;
     if (lag !== dB) {

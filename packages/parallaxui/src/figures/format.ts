@@ -19,7 +19,7 @@ import { lid, slab } from "../slab";
  */
 
 const G = 12, WD = 5.5, T = 2.4, X0 = 8, IND = 13, PB = 5, STEP = 55, STEP_OUT = 80, MAXV = 14;
-const BX0 = -9, BX1 = 118, BY0 = -8, BY1 = 9 * G + WD + 8, GUT = 1;
+const BX0 = -9, BX1 = 118, BY0 = -8, BY1 = 9 * G + WD + 8;
 // Each line: indent level, length, and how it sits crooked at rest, as fractions of the slider's far end:
 // yaw (about its own start, the indent point), dx (the indent error), dy (a small shift along the page), dz (unused: a raised line would cross its neighbour on screen).
 // Picked by search so that no two lines touch at any slider value or any mix of their springs (lines further down are never less crooked than the ones above while the formatter runs).

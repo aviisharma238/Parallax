@@ -172,7 +172,10 @@ test("under reduced motion the drawing is at rest at once, and holds still", asy
 test("the drawing never moves the page: its box is the same height before it mounts and after it is built", async ({ browser }) => {
   for (const width of [1440, 390, 320]) {
     const viewport = { width, height: 800 };
-    const height = (page: Page) => page.evaluate(() => `${document.documentElement.scrollHeight} ${Math.round(document.querySelector(".assembly")!.getBoundingClientRect().height)}`);
+    const height = (page: Page) => page.evaluate(async () => {
+      await document.fonts.ready;
+      return `${document.documentElement.scrollHeight} ${Math.round(document.querySelector(".assembly")!.getBoundingClientRect().height)}`;
+    });
     const off = await browser.newContext({ viewport, javaScriptEnabled: false });
     const bare = await off.newPage();
     await bare.goto("/");
@@ -354,13 +357,16 @@ test("a pasted link shows the page it leads to: each page's card has its own tit
   }
 });
 
-test("robots.txt lets every crawler in and names the sitemap, which lists the five pages", async ({ request }) => {
+test("robots.txt lets every crawler in and names the sitemap, which lists all pages and standalone routes", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toMatch(/^User-Agent: \*\nAllow: \/\n/);
   expect(robots).toContain(`Sitemap: ${BASE}/sitemap.xml`);
 
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])).toEqual([BASE, `${BASE}/figures`, `${BASE}/docs`, `${BASE}/skills`, `${BASE}/inspo`]);
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  expect(locs.slice(0, 6)).toEqual([BASE, `${BASE}/figures`, `${BASE}/docs`, `${BASE}/skills`, `${BASE}/inspo`, `${BASE}/llms.txt`]);
+  expect(locs.slice(6)).toHaveLength(12);
+  for (const loc of locs.slice(6)) expect(loc).toMatch(new RegExp(`^${BASE}/skill/hairline-[a-z0-9-]+\\.html$`));
 });
 
 test("the page fits a phone, with the longest install command, and its buttons", async ({ page }) => {

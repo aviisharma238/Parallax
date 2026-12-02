@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { phosphor } from "@lucasmarkes/hairline";
+import { phosphor } from "parallax-ui";
 
 export function Vanilla() {
   const ref = useRef<HTMLDivElement>(null);

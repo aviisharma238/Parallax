@@ -49,7 +49,7 @@ step("browser tests, the site's", "pnpm", ["--filter", "@parallax/site", "run", 
 
 console.log("\n▸ package");
 step("publint --strict", "pnpm", ["exec", "publint", "--strict"], { cwd: PKG });
-step("are the types wrong (esm-only)", "pnpm", ["exec", "attw", "--pack", ".", "--profile", "esm-only"], { cwd: PKG });
+step("are the types wrong (esm-only)", "pnpm", ["exec", "attw", "--pack", ".", "--profile", "esm-only", "--exclude-entrypoints", "styles.css"], { cwd: PKG });
 step("size budgets", "pnpm", ["exec", "size-limit"], { cwd: PKG });
 
 console.log("\n▸ tarball");
@@ -66,7 +66,7 @@ else {
 
   const stray = files.filter((f) => !f.startsWith("dist/") && !["package.json", "README.md", "LICENSE"].includes(f));
   check(stray.length === 0, "only dist, README.md, LICENSE and package.json", `unexpected files: ${stray.join(", ")}`);
-  for (const f of ["dist/index.js", "dist/index.d.ts", "dist/react.js", "dist/react.d.ts", "README.md", "LICENSE"]) {
+  for (const f of ["dist/index.js", "dist/index.d.ts", "dist/react.js", "dist/react.d.ts", "dist/styles.css", "README.md", "LICENSE"]) {
     check(files.includes(f), `ships ${f}`, `missing ${f}`);
   }
   check(files.every((f) => !/\.(cjs|cts)$/.test(f)), "ESM only", "a CommonJS file is in the tarball");

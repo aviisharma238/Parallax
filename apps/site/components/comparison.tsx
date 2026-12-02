@@ -11,7 +11,7 @@ export function Comparison({ bundleSize }: { bundleSize: string }) {
   ];
 
   return (
-    <section className="section-deferred land-section" aria-labelledby="comparison-heading">
+    <section className="land-section" aria-labelledby="comparison-heading">
       <div className="land-head">
         <span className="land-eyebrow">Comparison</span>
         <h2 id="comparison-heading" className="land-h2">

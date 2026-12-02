@@ -32,7 +32,7 @@ export function Footer() {
   return (
     <footer className="mx-auto flex max-w-[1080px] flex-wrap items-baseline gap-x-6 gap-y-6 border-t border-line px-[clamp(18px,5vw,28px)] py-8 text-[13px] text-muted">
       <p>
-        Parallax by <a className="text-ink font-medium" href="https://github.com/aviisharma238">Ayush Sharma</a>. Original design by <a className="text-ink font-medium" href="https://lucasmarkes.com">Lucas Marques</a>.
+        Parallax by <a className="text-ink font-medium" href="https://github.com/aviisharma238">Ayush Sharma</a>.
       </p>
       <nav className="flex gap-5 md:ml-auto">
         <a className="text-ink" href={LINKS.github}>GitHub</a>

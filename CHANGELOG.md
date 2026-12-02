@@ -1,8 +1,16 @@
 # Changelog
 
-Every release of `@lucasmarkes/hairline`. The format follows
+Every release of `parallax-ui` (formerly `@lucasmarkes/hairline`). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [semver](https://semver.org/).
+
+## 0.1.2 - 2026-12-02
+
+### Added
+
+- Renamed package to `parallax-ui` with ESM-only `"import"` exports for `.`, `./react`, `./styles.css`, and `./package.json`.
+- Expanded package exports from 33 to **49** Vanilla functions and React components (`Modal`, `Dropdown`, `Segmented`, `Sheet`, `Histogram`, `TerrainV2`, `Sparkline`, `Funnel`, `Storm`, `Geneva`, `Pipeline`, `Cluster`, `Sidings`, `DeployLiftoff`, `Clearance`, `Hopper`).
+- Added optional static `parallax-ui/styles.css` stylesheet for strict CSP environments with automatic deduplication against runtime injection.
 
 ## 0.5.1 - 2026-10-14
 

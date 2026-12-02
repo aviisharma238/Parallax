@@ -1,6 +1,7 @@
 import { Cam, clamp, facing, fit, prism, proj, rings, seg, unproj, type Ring, type Vec2 } from "../core/iso";
 import { spring, stepS, type Spring } from "../core/motion";
 import { disposer, flatDot, mk, place, pointer, put, reflect, register, solid, type FigureMount, type Solid, type Tour } from "../core/stage";
+import { smoothSpline } from "../slab";
 
 const N = 12;
 const STEP = 11, BW = 8.5, BD = 32, BR = 2.4, BCR = 0.9;
@@ -11,23 +12,6 @@ const H_REST = [9, 18, 32, 42, 40, 26, 16, 20, 30, 28, 16, 9];
 export const TOUR: Tour = [[155, 140], [180, 145], [200, 150], [225, 158], [245, 165], null];
 
 type Bar = { i: number; cx: number; h0: number; bRing: Ring; bIn: Ring; bSolid: Solid; dot: SVGEllipseElement; sp: Spring; drawn: number };
-
-function smoothSpline(pts: readonly Vec2[]): string {
-  if (pts.length < 2) return "";
-  let d = `M${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[Math.max(0, i - 1)];
-    const p1 = pts[i];
-    const p2 = pts[i + 1];
-    const p3 = pts[Math.min(pts.length - 1, i + 2)];
-    const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
-    const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
-    const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
-    const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
-    d += `C${cp1x.toFixed(2)} ${cp1y.toFixed(2)},${cp2x.toFixed(2)} ${cp2y.toFixed(2)},${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
-  }
-  return d;
-}
 
 export const mount: FigureMount = ({ stage, svg, read }, value) => {
   const bag = disposer();

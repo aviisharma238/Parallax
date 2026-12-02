@@ -30,7 +30,7 @@ export function FAQ({ bundleSize, totalCount }: { bundleSize: string; totalCount
   ];
 
   return (
-    <section className="section-deferred land-section" aria-labelledby="faq-heading">
+    <section className="land-section" aria-labelledby="faq-heading">
       <div className="land-head">
         <span className="land-eyebrow">FAQ</span>
         <h2 id="faq-heading" className="land-h2">

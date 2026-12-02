@@ -1,6 +1,7 @@
 import { Cam, circ, clamp, fit, hull, lerp, open, poly, proj, rad, rrect, run, unproj, type Ring, type Vec2, type Vec3 } from "../core/iso";
 import { spring, stepS } from "../core/motion";
 import { disposer, mk, pointer, put, register, solid, type FigureMount } from "../core/stage";
+import { untangle } from "../slab";
 
 /**
  * Plug: a wall plate with a socket, and a plug lying on the floor at the end
@@ -23,18 +24,6 @@ const PIN = 2, PL = 11, SL = 7, S0 = 4.6, S1 = 3, CR = 1.8; // pin radius, pin l
 const REST: Vec2 = [48, 8], YAW = 100, TURN = 0.7, S = 2.8; // the pins' face on the floor, its heading, the share of the way the turn takes, scale
 const EDGE = 398;                                          // where the cord leaves the picture: the viewBox's right edge, less a stroke
 const ss = (t: number) => t * t * (3 - 2 * t);
-
-/** Cuts the loops an inner offset makes where the cord bends tighter than its radius on screen. */
-function untangle(L: Vec2[]): Vec2[] {
-  for (let i = 0; i < L.length - 3; i++) for (let j = L.length - 2; j > i + 1; j--) {
-    const p = L[i], q = L[i + 1], r = L[j], s = L[j + 1];
-    const e0 = q[0] - p[0], e1 = q[1] - p[1], f0 = s[0] - r[0], f1 = s[1] - r[1], g0 = r[0] - p[0], g1 = r[1] - p[1], d = e0 * f1 - e1 * f0;
-    if (!d) continue;
-    const t = (g0 * f1 - g1 * f0) / d, u = (g0 * e1 - g1 * e0) / d;
-    if (t > 0 && t < 1 && u > 0 && u < 1) { L.splice(i + 1, j - i, [p[0] + t * e0, p[1] + t * e1]); break; }
-  }
-  return L;
-}
 
 /** A screen line up to where it first crosses x = X, ending on it. */
 function upTo(L: Vec2[], X: number): Vec2[] {
