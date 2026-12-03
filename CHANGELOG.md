@@ -8,9 +8,24 @@ Every release of `parallax-ui`. The format follows
 
 ### Added
 
-- Renamed package to `parallax-ui` with ESM-only `"import"` exports for `.`, `./react`, `./styles.css`, and `./package.json`.
-- Expanded package exports from 33 to **49** Vanilla functions and React components (`Modal`, `Dropdown`, `Segmented`, `Sheet`, `Histogram`, `TerrainV2`, `Sparkline`, `Funnel`, `Storm`, `Geneva`, `Pipeline`, `Cluster`, `Sidings`, `DeployLiftoff`, `Clearance`, `Hopper`).
-- Added optional static `parallax-ui/styles.css` stylesheet for strict CSP environments with automatic deduplication against runtime injection.
+- Published-ready `parallax-ui` package (`packages/parallaxui`) with ESM-only `"import"` exports for `.`, `./react`, `./styles.css`, and `./package.json`.
+- Expanded exports from 33 to **49** Vanilla functions and React components (`Modal`, `Dropdown`, `Segmented`, `Sheet`, `Histogram`, `TerrainV2`, `Sparkline`, `Funnel`, `Storm`, `Geneva`, `Pipeline`, `Cluster`, `Sidings`, `DeployLiftoff`, `Clearance`, `Hopper`).
+- Added static `parallax-ui/styles.css` entrypoint for strict CSP environments with automatic deduplication against runtime `adoptedStyleSheets` / `<style>` injection.
+- Added shared figure geometry/layout helpers in `packages/parallaxui/src/figures/slab.ts` (`wallSlab`, `untangle`, `smoothSpline`, `stepFalloff`).
+- Added `/llms.txt` structured Markdown links, dynamic `sitemap.ts`, and updated SEO metadata across `@parallax/site`.
+- Added `fixtures/vite-react` (`jsx` + static CSS coverage) and shadcn theme checks on `fixtures/next-app/app/registry`.
+
+### Changed
+
+- Completed migration from legacy `hairline` identity to **Parallax** (`parallax-ui`) maintained by **Ayush Sharma** (`aviisharma238/Parallax`, `parallaxui.vercel.app`).
+- Promoted `ParallaxOptions`, `ParallaxProps`, `parallax:` runtime errors, `--parallax-{plate,hi,edge,mid,lo,stroke}` CSS custom properties, and `data-parallax*` attributes (`data-parallax`, `data-parallax-theme`, `data-parallax-live`, `data-parallax-style`).
+- Renamed shadcn registry output to `apps/site/public/r/parallax.json` (`components/ui/parallax.tsx`) using `PARALLAX_REGISTRY_URL`.
+- Renamed autonomous agent skills to `skills/parallax-create` and `skills/parallax-adopt`, switching the kernel global to `PX`, figure declarations to `parallax({ ... })`, and rebuilt all 23 standalone pages into `apps/site/public/skill/parallax-*.html`.
+- Renamed browser test globals (`window.__px`), temp directory prefixes (`px-*`), and doc tab slide classes (`.slide-tab`, `[data-tab-slide]`).
+
+### Removed
+
+- Removed legacy `HairlineOptions`, `HairlineProps`, `HAIRLINE_REGISTRY_URL`, `hairline.json`, `components/ui/hairline.tsx`, `--hairline-*` CSS tokens, `data-hairline*` attributes, unused stylesheets/components in `apps/site`, and dead compatibility wrappers.
 
 ## 0.5.1 - 2026-10-14
 
