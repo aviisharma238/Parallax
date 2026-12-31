@@ -2,7 +2,7 @@
   "name": "parallax-monorepo",
   "version": "0.5.1",
   "private": true,
-  "description": "Thirty-three isometric line figures that answer the pointer. Interactive Components. Motion. Depth.",
+  "description": "Seventy-eight isometric line figures that answer the pointer. Interactive Components. Motion. Depth.",
   "author": "Ayush Sharma <https://github.com/aviisharma238>",
   "packageManager": "pnpm@10.20.0",
   "engines": {

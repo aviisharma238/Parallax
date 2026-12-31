@@ -4,6 +4,30 @@ Every release of `parallax-ui`. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [semver](https://semver.org/).
 
+## 0.1.3 - 2026-12-31
+
+### Added
+
+- Expanded `parallax-ui` and `parallax-ui/react` from 49 to **78** Vanilla functions and React components across all 8 shelves:
+  - **Interfaces:** `Burger`, `Sneaker`, `Accordion`, `Toast`, `Breadcrumbs`
+  - **Data:** `Gauge`, `Heatmap`, `Compass`
+  - **Machines:** `Cassette`, `Espresso`
+  - **Devices:** `Diskette`, `Macropad`, `Watch`, `Lens`, `Cartridge`
+  - **Coding:** `Diff`, `Cache`, `Cron`, `Scheduler`, `Migration`, `Ingest`
+  - **Security:** `Keycard`, `Firewall`
+  - **Connectivity:** `Prism`, `Switchboard`
+  - **Empty:** `Inbox`, `Mailbox`, `Bookcase`, `Filing`
+- Synced the shadcn registry wrapper (`registry/src/parallax.tsx`) to export all 78 themed components.
+- Expanded the homepage interactive sandbox (`LivePlayground`) across all 8 package shelves.
+
+### Fixed
+
+- Fixed `Sheet` rest stability and added extending side slide rails.
+- Fixed `Sparkline` continuous height interpolation (`heightAt`) for smooth caliper motion and `reducedMotion()` support.
+- Fixed `Geneva` wrap-around rotor angle tracking (`shortest`) and upgraded its 6-slot scalloped star wheel geometry.
+- Fixed `Hopper` tapered funnel silhouette hull (`hull()`) and `reducedMotion()` handling.
+- Derived dynamic figure counts in `@parallax/site` docs/comparison (`llms.ts`, `comparison.tsx`) and updated `catalogue.test.ts` shelf tallies.
+
 ## 0.1.2 - 2026-12-02
 
 ### Added

@@ -569,7 +569,7 @@ export const FIGURES: FigureDoc[] = [
   },
 ];
 
-/** How many figures the package has, as the prose writes it: "forty-nine". */
+/** How many figures the package has, as the prose writes it: "seventy-eight". */
 export const COUNT = spell(FIGURES.length);
 
 /** Each figure's number at intensity 0, 0.5 and 1: a copy of the package's table. */
