@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const IDS = ["riffle", "terrain", "exploded", "phosphor", "slow", "turntable", "keyboard", "elevator", "phone", "laptop", "terminal", "cabinet", "branches", "vault", "lockers", "padlock", "patch", "dish", "router", "loupe", "sieve", "rail", "plug", "query", "drawer", "basket", "plot", "hub", "relay", "settle", "format", "rebuild", "stack", "modal", "dropdown", "segmented", "sheet", "histogram", "terrainV2", "sparkline", "funnel", "storm", "geneva", "pipeline", "cluster", "sidings", "deployLiftoff", "clearance", "hopper"];
+const IDS = ["riffle", "terrain", "exploded", "phosphor", "slow", "turntable", "keyboard", "elevator", "phone", "laptop", "terminal", "cabinet", "branches", "vault", "lockers", "padlock", "patch", "dish", "router", "loupe", "sieve", "rail", "plug", "query", "drawer", "basket", "plot", "hub", "relay", "settle", "format", "rebuild", "stack", "modal", "dropdown", "segmented", "sheet", "histogram", "terrainV2", "sparkline", "funnel", "storm", "geneva", "pipeline", "cluster", "sidings", "deployLiftoff", "clearance", "hopper", "inbox", "diskette", "burger", "cassette", "macropad", "watch", "lens", "cartridge", "espresso", "sneaker", "accordion", "toast", "breadcrumbs", "gauge", "heatmap", "compass", "diff", "cache", "cron", "keycard", "firewall", "prism", "switchboard", "mailbox", "bookcase", "filing", "scheduler", "migration", "ingest"];
 const MANAGERS = [
   ["npm", "npm i parallax-ui"],
   ["pnpm", "pnpm add parallax-ui"],
@@ -337,8 +337,8 @@ const BASE = "http://localhost:3000";
 
 test("a pasted link shows the page it leads to: each page's card has its own title, text and address", async ({ request }) => {
   const CARDS = [
-    ["/", "Parallax", /^Forty-nine isometric line figures/],
-    ["/figures", "Figures", /^Eight shelves, forty-nine figures, grouped by what they draw/],
+    ["/", "Parallax", /^Seventy-eight isometric line figures/],
+    ["/figures", "Figures", /^Eight shelves, seventy-eight figures, grouped by what they draw/],
     ["/docs", "Docs", /^Install parallax-ui/],
     ["/skills", "Make your own figure", /^Two skills for coding agents/],
     ["/inspo", "The design story behind Parallax", /^A long brief/],

@@ -93,7 +93,7 @@
       "name": "vanilla, one figure",
       "path": "dist/index.js",
       "import": "{ terrain }",
-      "limit": "7.0 kB"
+      "limit": "8.5 kB"
     },
     {
       "name": "react, every component",

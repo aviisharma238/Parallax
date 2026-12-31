@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
 import { frames, host, observers, pending } from "./dom";
-import { basket, branches, cabinet, clearance, cluster, deployLiftoff, dish, drawer, dropdown, elevator, exploded, format, funnel, geneva, histogram, hopper, hub, keyboard, laptop, lockers, loupe, modal, padlock, patch, phone, phosphor, pipeline, plot, plug, query, rail, rebuild, relay, riffle, router, segmented, settle, sheet, sidings, sieve, slow, sparkline, stack, storm, terminal, terrain, terrainV2, turntable, vault } from "../src/index";
+import { accordion, basket, bookcase, branches, breadcrumbs, burger, cabinet, cache, cartridge, cassette, clearance, cluster, compass, cron, deployLiftoff, diff, dish, diskette, drawer, dropdown, elevator, espresso, exploded, filing, firewall, format, funnel, gauge, geneva, heatmap, histogram, hopper, hub, inbox, ingest, keyboard, keycard, laptop, lens, lockers, loupe, macropad, mailbox, migration, modal, padlock, patch, phone, phosphor, pipeline, plot, plug, prism, query, rail, rebuild, relay, riffle, router, scheduler, segmented, settle, sheet, sidings, sieve, slow, sneaker, sparkline, stack, storm, switchboard, terminal, terrain, terrainV2, toast, turntable, vault, watch } from "../src/index";
 import { css } from "../src/core/styles";
 import { create } from "../src/mount";
 
-const ALL = { riffle, terrain, exploded, phosphor, slow, turntable, keyboard, elevator, phone, laptop, terminal, cabinet, branches, vault, lockers, padlock, patch, dish, router, loupe, sieve, rail, plug, query, drawer, basket, plot, hub, relay, settle, format, rebuild, stack, modal, dropdown, segmented, sheet, histogram, terrainV2, sparkline, funnel, storm, geneva, pipeline, cluster, sidings, deployLiftoff, clearance, hopper };
+const ALL = { riffle, terrain, exploded, phosphor, slow, turntable, keyboard, elevator, phone, laptop, terminal, cabinet, branches, vault, lockers, padlock, patch, dish, router, loupe, sieve, rail, plug, query, drawer, basket, plot, hub, relay, settle, format, rebuild, stack, modal, dropdown, segmented, sheet, histogram, terrainV2, sparkline, funnel, storm, geneva, pipeline, cluster, sidings, deployLiftoff, clearance, hopper, inbox, diskette, burger, cassette, macropad, watch, lens, cartridge, espresso, sneaker, accordion, toast, breadcrumbs, gauge, heatmap, compass, diff, cache, cron, keycard, firewall, prism, switchboard, mailbox, bookcase, filing, scheduler, migration, ingest };
 const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("mount", () => {
@@ -221,6 +221,35 @@ describe("intensity", () => {
     deployLiftoff: [[175, 50], 12],
     clearance: [[220, 180], 12],
     hopper: [[200, 160], 12],
+    inbox: [[200, 242], 60],
+    diskette: [[300, 166], 100],
+    burger: [[300, 166], 100],
+    cassette: [[300, 166], 100],
+    macropad: [[300, 166], 100],
+    watch: [[300, 166], 100],
+    lens: [[300, 166], 100],
+    cartridge: [[300, 166], 100],
+    espresso: [[300, 166], 100],
+    sneaker: [[300, 166], 100],
+    accordion: [[134, 154], 12],
+    toast: [[200, 126], 60],
+    breadcrumbs: [[126, 146], 60],
+    gauge: [[262, 178], 60],
+    heatmap: [[210, 178], 12],
+    compass: [[258, 138], 8],
+    diff: [[200, 166], 60],
+    cache: [[142, 146], 10],
+    cron: [70],
+    keycard: [[260, 186], 60],
+    firewall: [[200, 166], 60],
+    prism: [[220, 128], 60],
+    switchboard: [[138, 152], 12],
+    mailbox: [[200, 174], 60],
+    bookcase: [[200, 122], 60],
+    filing: [[200, 134], 60],
+    scheduler: [70],
+    migration: [[200, 162], 60],
+    ingest: [[200, 152], 60],
   };
   const svg = (el: Element) => el.querySelector("svg")!.innerHTML.replace(/hl-fd\d+/g, "hl-fd");
 

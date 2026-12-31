@@ -16,16 +16,16 @@ function watch(page: Page): string[] {
 const tiles = (page: Page) => page.locator(".fig-tile");
 const shelf = (page: Page, name: string) => page.locator(".shelves .shelf", { hasText: name });
 
-test("/figures prerenders forty-nine empty boxes among fifty-six tiles, then draws them with a clean console", async ({ page, request }) => {
+test("/figures prerenders seventy-eight empty boxes among eighty-five tiles, then draws them with a clean console", async ({ page, request }) => {
   const html = await (await request.get("/figures")).text();
-  expect(html.match(/<div style="aspect-ratio:5 \/ 4"><\/div>/g)).toHaveLength(49);
-  expect(html.match(/class="fig-tile"/g)).toHaveLength(56);
+  expect(html.match(/<div style="aspect-ratio:5 \/ 4"><\/div>/g)).toHaveLength(78);
+  expect(html.match(/class="fig-tile"/g)).toHaveLength(85);
   expect(html).not.toContain("data-planned");
 
   const noise = watch(page);
   await page.goto("/figures");
-  await expect(tiles(page)).toHaveCount(56);
-  await expect(page.locator(".fig-tile [data-parallax] > svg")).toHaveCount(49);
+  await expect(tiles(page)).toHaveCount(85);
+  await expect(page.locator(".fig-tile [data-parallax] > svg")).toHaveCount(78);
   await expect(page.locator(".fig-tile .fig-ghost, .fig-tile[data-planned]")).toHaveCount(0);
   await expect(page.locator("h1")).toHaveText("Every figure, by what it draws.");
   await expect(page.locator(".doc-section h2")).toHaveText(SHELVES);
@@ -36,14 +36,14 @@ test("/figures prerenders forty-nine empty boxes among fifty-six tiles, then dra
 test("the shelves filter: All is pressed at first, a shelf shows only itself and names itself in the address", async ({ page }) => {
   await page.goto("/figures");
   await expect(shelf(page, "All")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".shelves .shelf-n")).toHaveText(["56", "5", "8", "4", "3", "10", "4", "6", "9", "7"]);
+  await expect(page.locator(".shelves .shelf-n")).toHaveText(["85", "10", "11", "6", "8", "16", "6", "8", "13", "7"]);
 
   await shelf(page, "Machines").click();
   await expect(shelf(page, "Machines")).toHaveAttribute("aria-pressed", "true");
   await expect(shelf(page, "All")).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator(".doc-section h2")).toHaveText(["Machines"]);
-  await expect(tiles(page)).toHaveCount(4);
-  await expect(page.locator(".fig-tile [data-parallax] > svg")).toHaveCount(4);
+  await expect(tiles(page)).toHaveCount(6);
+  await expect(page.locator(".fig-tile [data-parallax] > svg")).toHaveCount(6);
   expect(new URL(page.url()).hash).toBe("#machines");
   // the plate sits under the pressed row
   await expect.poll(() => page.evaluate(() => {
@@ -53,7 +53,7 @@ test("the shelves filter: All is pressed at first, a shelf shows only itself and
   })).toBeLessThan(1);
 
   await shelf(page, "All").click();
-  await expect(tiles(page)).toHaveCount(56);
+  await expect(tiles(page)).toHaveCount(85);
   expect(new URL(page.url()).hash).toBe("");
 });
 
@@ -270,14 +270,15 @@ test("a made tile never shows its page's controls while the page loads", async (
   await expect(frame.contentFrame().locator(".controls")).toBeHidden();
 });
 
-const terrainStage = (page: Page) => tiles(page).filter({ has: page.locator(".fig-name", { hasText: "Terrain" }) }).locator(".fig-stage svg").first();
+const terrainStage = (page: Page) => tiles(page).filter({ has: page.locator(".fig-name", { hasText: /^Terrain$/ }) }).locator(".fig-stage svg").first();
 
 test("a tile walks its figure with no hand on the page", async ({ page }) => {
   const noise = watch(page);
   await page.goto("/figures");
+  const svg = terrainStage(page);
+  await svg.scrollIntoViewIfNeeded();
   /* no hand on the page: the pointer is parked in the corner, off every tile */
   await page.mouse.move(0, 0);
-  const svg = terrainStage(page);
   await expect(svg).toBeVisible();
   const first = await svg.innerHTML();
   await expect.poll(() => svg.innerHTML(), { timeout: 15000 }).not.toBe(first);
@@ -289,6 +290,7 @@ test("under reduced motion a tile rests", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/figures");
   const svg = terrainStage(page);
+  await svg.scrollIntoViewIfNeeded();
   await expect(svg).toBeVisible();
   const first = await svg.innerHTML();
   await page.waitForTimeout(4000);
