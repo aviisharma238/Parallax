@@ -15,9 +15,8 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    # The protected `release` environment: a required reviewer approves before
-    # any step runs, and NPM_TOKEN exists only here, so a pushed tag alone
-    # cannot reach the registry.
+    # The `release` environment: matches the Trusted Publisher environment
+    # configured on npmjs.com (and pauses for review if protected on GitHub).
     environment: release
     steps:
       - uses: actions/checkout@v7
@@ -25,11 +24,11 @@ jobs:
       - name: Enable Corepack
         run: corepack enable
 
-      # registry-url writes an .npmrc wired to NODE_AUTH_TOKEN, so the gate's
-      # `npm whoami` and the publish below both authenticate with NPM_TOKEN.
+      # registry-url writes an .npmrc without needing NPM_TOKEN when npm Trusted
+      # Publishing (OIDC) is configured; Node 24 bundles npm 11+ with native OIDC support.
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
           cache: pnpm
 
@@ -59,22 +58,18 @@ jobs:
         run: node scripts/changelog.mjs "$VERSION" > "$RUNNER_TEMP/notes.md"
 
       # Everything: build, typecheck, every test layer, publint, attw, size
-      # budgets, the tarball, both consumer fixtures, npm auth and the registry.
+      # budgets, the tarball, both consumer fixtures, and the registry check.
       # It packs but never publishes.
       - name: Release gate (full)
         run: pnpm run release
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       # pnpm packs (it runs prepack, which copies the README and LICENSE in);
-      # npm publishes that exact tarball, because npm signs provenance.
+      # npm publishes that exact tarball using GitHub OIDC Trusted Publishing.
       - name: Publish with provenance
         run: |
           STAGING="$(mktemp -d)"
           pnpm -C packages/parallaxui pack --pack-destination "$STAGING"
           npm publish "$STAGING/parallax-ui-${VERSION}.tgz" --provenance --access public --tag "$DIST_TAG"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: GitHub Release
         run: |
