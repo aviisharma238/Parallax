@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Interactive Components. Motion. Depth.</strong><br />
-  Forty-nine pure mathematical SVG isometric line figures that answer the pointer, built for React and vanilla DOM.
+  Seventy-eight pure mathematical SVG isometric line figures that answer the pointer, built for React and vanilla DOM.
 </p>
 
 <p align="center">
@@ -112,7 +112,7 @@ When `parallax-ui/styles.css` is loaded (`--hl-css: 1`), runtime style injection
 ---
 
 
-## Figures Catalog (49 Exports across 8 Package Shelves)
+## Figures Catalog (78 Exports across 8 Package Shelves)
 
 | Figure | React Component | Metaphor | Stronger `intensity` |
 | :--- | :--- | :--- | :--- |
@@ -165,8 +165,37 @@ When `parallax-ui/styles.css` is loaded (`--hl-css: 1`), runtime style injection
 | `deployLiftoff` | `<DeployLiftoff />` | Launch pad rocket ascending with thrust height | Higher altitude |
 | `clearance` | `<Clearance />` | Request bursts rising beneath a rate-limit bar | Higher burst lift |
 | `hopper` | `<Hopper />` | Intake hopper stirring baffles over empty runway | Higher lift amplitude |
+| `inbox` | `<Inbox />` | Stacked open desk letter trays with bare floors | Higher upper tray lift |
+| `diskette` | `<Diskette />` | Exploded 3.5-inch floppy disk with sliding shutter | Wider layer separation |
+| `burger` | `<Burger />` | Exploded seven-layer burger with seeded top bun | Wider layer separation |
+| `cassette` | `<Cassette />` | Exploded compact audio cassette with dual reels | Wider layer separation |
+| `macropad` | `<Macropad />` | Exploded single-key hardware module with screws | Wider layer separation |
+| `watch` | `<Watch />` | Exploded mechanical wristwatch in six layers | Wider layer separation |
+| `lens` | `<Lens />` | Exploded camera prime lens with iris aperture | Wider layer separation |
+| `cartridge` | `<Cartridge />` | Exploded game cartridge with PCB edge fingers | Wider layer separation |
+| `espresso` | `<Espresso />` | Exploded espresso portafilter assembly | Wider layer separation |
+| `sneaker` | `<Sneaker />` | Exploded athletic sneaker in five layers | Wider layer separation |
+| `accordion` | `<Accordion />` | Five pleated folio leaves in a spine trough | Longer ripple stagger |
+| `toast` | `<Toast />` | Three cantilevered notification cards | Further card slide |
+| `breadcrumbs` | `<Breadcrumbs />` | Five stepped path tiles elevating ancestor trail | Higher trail lift |
+| `gauge` | `<Gauge />` | Machined circular dial tracking pointer angle | Wider angular sweep |
+| `heatmap` | `<Heatmap />` | 6x8 tile matrix with decaying thermal imprints | Wider influence radius |
+| `compass` | `<Compass />` | Gimballed compass rose tracking cursor bearing | Higher spring stiffness |
+| `diff` | `<Diff />` | Twin parallel code plates lifting changed blocks | Higher diff lift |
+| `cache` | `<Cache />` | Eight-slot circular buffer platter with radial ripple | Longer ripple stagger |
+| `cron` | `<Cron />` | Twelve-tooth escapement wheel indexing task blocks | Faster tick rate |
+| `keycard` | `<Keycard />` | Slotted badge reader seating keycard on approach | Deeper slot seat |
+| `firewall` | `<Firewall />` | Three staggered gate baffles over pulse stream | Higher gate lift |
+| `prism` | `<Prism />` | Optical prism splitting beam into three channels | Wider dispersion fan |
+| `switchboard` | `<Switchboard />` | Six-port jack panel lifting weighted patch cords | Longer ripple stagger |
+| `mailbox` | `<Mailbox />` | Empty postbox with side flag and hinged flap | Wider flap opening |
+| `bookcase` | `<Bookcase />` | Three-shelf cabinet rocking bookends on bare tiers | Wider bookend rock |
+| `filing` | `<Filing />` | Two-drawer upright filing cabinet on feet | Drawer opens further |
+| `scheduler` | `<Scheduler />` | Clock pedestal & dropper feeding job blocks on belt | Faster clock & belt |
+| `migration` | `<Migration />` | Old/new tables with sliding record & schema stamp | Higher stamp hover |
+| `ingest` | `<Ingest />` | Storage chassis & top chute accepting cube blocks | Higher cube hover |
 
-_(On `parallaxui.vercel.app`, 7 additional standalone company tributes drawn via the agent skills appear on the **Marks** shelf alongside these 49 package exports = 56 total catalogue entries.)_
+_(On `parallaxui.vercel.app`, 7 additional standalone company tributes drawn via the agent skills appear on the **Marks** shelf alongside these 78 package exports = 85 total catalogue entries.)_
 
 ---
 

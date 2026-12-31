@@ -1,14 +1,14 @@
 "use client";
 
 import { useState, type ComponentType } from "react";
-import { Branches, Drawer, Elevator, Exploded, Keyboard, Phosphor, Terrain, Terminal, Turntable, Vault } from "parallax-ui/react";
+import { Accordion, Branches, Burger, Cache, Cassette, Compass, Diff, Diskette, Drawer, Elevator, Espresso, Exploded, Gauge, Inbox, Keycard, Keyboard, Lens, Macropad, Mailbox, Phosphor, Prism, Switchboard, Terrain, Terminal, Turntable, Vault, Watch } from "parallax-ui/react";
 import { SHELVES, type ShelfId } from "@/lib/catalogue";
 import { reactFor, vanillaFor } from "@/lib/snippets";
 import { CopyIcon } from "./copy";
 
 type FrameworkTab = "react" | "vanilla";
-type SandboxShelf = "all" | Extract<ShelfId, "interfaces" | "data" | "machines" | "devices" | "coding" | "security">;
-type FigureKey = "exploded" | "terrain" | "phosphor" | "turntable" | "elevator" | "keyboard" | "terminal" | "branches" | "vault" | "drawer";
+type SandboxShelf = "all" | Extract<ShelfId, "interfaces" | "data" | "machines" | "devices" | "coding" | "security" | "connectivity" | "empty">;
+type FigureKey = "exploded" | "burger" | "accordion" | "terrain" | "phosphor" | "gauge" | "compass" | "turntable" | "elevator" | "cassette" | "espresso" | "keyboard" | "diskette" | "macropad" | "watch" | "lens" | "terminal" | "branches" | "diff" | "cache" | "vault" | "keycard" | "prism" | "switchboard" | "drawer" | "inbox" | "mailbox";
 
 interface SandboxItem {
   id: FigureKey;
@@ -27,15 +27,32 @@ const shelfMeta = (id: ShelfId) => {
 
 const SANDBOX_ITEMS: SandboxItem[] = [
   { id: "exploded", name: "Exploded", shelf: "interfaces", shelfLabel: shelfMeta("interfaces").title, color: shelfMeta("interfaces").color, defaultIntensity: 0.65, component: Exploded },
+  { id: "burger", name: "Burger", shelf: "interfaces", shelfLabel: shelfMeta("interfaces").title, color: shelfMeta("interfaces").color, defaultIntensity: 0.6, component: Burger },
+  { id: "accordion", name: "Accordion", shelf: "interfaces", shelfLabel: shelfMeta("interfaces").title, color: shelfMeta("interfaces").color, defaultIntensity: 0.5, component: Accordion },
   { id: "terrain", name: "Terrain", shelf: "data", shelfLabel: shelfMeta("data").title, color: shelfMeta("data").color, defaultIntensity: 0.75, component: Terrain },
   { id: "phosphor", name: "Phosphor", shelf: "data", shelfLabel: shelfMeta("data").title, color: shelfMeta("data").color, defaultIntensity: 0.7, component: Phosphor },
+  { id: "gauge", name: "Gauge", shelf: "data", shelfLabel: shelfMeta("data").title, color: shelfMeta("data").color, defaultIntensity: 0.55, component: Gauge },
+  { id: "compass", name: "Compass", shelf: "data", shelfLabel: shelfMeta("data").title, color: shelfMeta("data").color, defaultIntensity: 0.5, component: Compass },
   { id: "turntable", name: "Turntable", shelf: "machines", shelfLabel: shelfMeta("machines").title, color: shelfMeta("machines").color, defaultIntensity: 0.55, component: Turntable },
   { id: "elevator", name: "Elevator", shelf: "machines", shelfLabel: shelfMeta("machines").title, color: shelfMeta("machines").color, defaultIntensity: 0.65, component: Elevator },
+  { id: "cassette", name: "Cassette", shelf: "machines", shelfLabel: shelfMeta("machines").title, color: shelfMeta("machines").color, defaultIntensity: 0.6, component: Cassette },
+  { id: "espresso", name: "Espresso", shelf: "machines", shelfLabel: shelfMeta("machines").title, color: shelfMeta("machines").color, defaultIntensity: 0.6, component: Espresso },
   { id: "keyboard", name: "Keyboard", shelf: "devices", shelfLabel: shelfMeta("devices").title, color: shelfMeta("devices").color, defaultIntensity: 0.6, component: Keyboard },
+  { id: "diskette", name: "Diskette", shelf: "devices", shelfLabel: shelfMeta("devices").title, color: shelfMeta("devices").color, defaultIntensity: 0.65, component: Diskette },
+  { id: "macropad", name: "Macropad", shelf: "devices", shelfLabel: shelfMeta("devices").title, color: shelfMeta("devices").color, defaultIntensity: 0.6, component: Macropad },
+  { id: "watch", name: "Watch", shelf: "devices", shelfLabel: shelfMeta("devices").title, color: shelfMeta("devices").color, defaultIntensity: 0.6, component: Watch },
+  { id: "lens", name: "Lens", shelf: "devices", shelfLabel: shelfMeta("devices").title, color: shelfMeta("devices").color, defaultIntensity: 0.6, component: Lens },
   { id: "terminal", name: "Terminal", shelf: "coding", shelfLabel: shelfMeta("coding").title, color: shelfMeta("coding").color, defaultIntensity: 0.65, component: Terminal },
   { id: "branches", name: "Branches", shelf: "coding", shelfLabel: shelfMeta("coding").title, color: shelfMeta("coding").color, defaultIntensity: 0.6, component: Branches },
+  { id: "diff", name: "Diff", shelf: "coding", shelfLabel: shelfMeta("coding").title, color: shelfMeta("coding").color, defaultIntensity: 0.6, component: Diff },
+  { id: "cache", name: "Cache", shelf: "coding", shelfLabel: shelfMeta("coding").title, color: shelfMeta("coding").color, defaultIntensity: 0.5, component: Cache },
   { id: "vault", name: "Vault", shelf: "security", shelfLabel: shelfMeta("security").title, color: shelfMeta("security").color, defaultIntensity: 0.6, component: Vault },
-  { id: "drawer", name: "Drawer", shelf: "interfaces", shelfLabel: "Empty", color: shelfMeta("empty").color, defaultIntensity: 0.65, component: Drawer },
+  { id: "keycard", name: "Keycard", shelf: "security", shelfLabel: shelfMeta("security").title, color: shelfMeta("security").color, defaultIntensity: 0.7, component: Keycard },
+  { id: "prism", name: "Prism", shelf: "connectivity", shelfLabel: shelfMeta("connectivity").title, color: shelfMeta("connectivity").color, defaultIntensity: 0.6, component: Prism },
+  { id: "switchboard", name: "Switchboard", shelf: "connectivity", shelfLabel: shelfMeta("connectivity").title, color: shelfMeta("connectivity").color, defaultIntensity: 0.5, component: Switchboard },
+  { id: "drawer", name: "Drawer", shelf: "empty", shelfLabel: shelfMeta("empty").title, color: shelfMeta("empty").color, defaultIntensity: 0.65, component: Drawer },
+  { id: "inbox", name: "Inbox", shelf: "empty", shelfLabel: shelfMeta("empty").title, color: shelfMeta("empty").color, defaultIntensity: 0.55, component: Inbox },
+  { id: "mailbox", name: "Mailbox", shelf: "empty", shelfLabel: shelfMeta("empty").title, color: shelfMeta("empty").color, defaultIntensity: 0.6, component: Mailbox },
 ];
 
 const SHELF_FILTERS: { key: SandboxShelf; label: string }[] = [
@@ -46,6 +63,8 @@ const SHELF_FILTERS: { key: SandboxShelf; label: string }[] = [
   { key: "devices", label: "Devices" },
   { key: "coding", label: "Coding" },
   { key: "security", label: "Security" },
+  { key: "connectivity", label: "Connectivity" },
+  { key: "empty", label: "Empty" },
 ];
 
 function snippetFor(item: SandboxItem, tab: FrameworkTab, intensity: number): string {

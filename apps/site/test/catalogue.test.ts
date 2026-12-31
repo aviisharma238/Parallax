@@ -16,7 +16,7 @@ describe("the catalogue", () => {
   it("names each figure once, on nine shelves", () => {
     expect(new Set(ENTRIES.map((e) => e.id)).size).toBe(ENTRIES.length);
     expect(new Set(ENTRIES.map((e) => e.name)).size).toBe(ENTRIES.length);
-    expect(SHELVES.map((s) => s.figures.length)).toEqual([5, 8, 4, 3, 10, 4, 6, 9, 7]);
+    expect(SHELVES.map((s) => s.figures.length)).toEqual([10, 11, 6, 8, 16, 6, 8, 13, 7]);
   });
 
   it("keeps the marks apart: made by the skill, counted outside the package's tally", () => {
@@ -28,13 +28,13 @@ describe("the catalogue", () => {
     for (const f of marks.figures) {
       expect(f.drawn).toBe(false);
     }
-    expect(tally()).toBe("Eight shelves, forty-nine figures");
+    expect(tally()).toBe("Eight shelves, seventy-eight figures");
     expect(NOTICE).toMatch(/not affiliated/);
   });
 
   it("counts in words, read from the shelves", () => {
     expect([spell(7), spell(19), spell(20), spell(21), spell(40), spell(99)]).toEqual(["seven", "nineteen", "twenty", "twenty-one", "forty", "ninety-nine"]);
-    expect(tally()).toBe("Eight shelves, forty-nine figures");
+    expect(tally()).toBe("Eight shelves, seventy-eight figures");
   });
 
   it("pastes each figure three ways, and the docs' Terrain is the same as before", () => {

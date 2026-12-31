@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps, CSSProperties } from "react";
+import type { ComponentProps, ComponentType, CSSProperties } from "react";
 import * as Parallax from "parallax-ui/react";
 
 /**
@@ -18,102 +18,88 @@ const tokens = {
   "--parallax-lo": "var(--border)",
 } as CSSProperties;
 
-export function Riffle({ style, ...props }: ComponentProps<typeof Parallax.Riffle>) {
-  return <Parallax.Riffle style={{ ...tokens, ...style }} {...props} />;
+function wrap<K extends keyof typeof Parallax>(name: K) {
+  const Component = Parallax[name] as ComponentType<ComponentProps<(typeof Parallax)[K]>>;
+  return function ThemedFigure({ style, ...props }: ComponentProps<(typeof Parallax)[K]>) {
+    return <Component style={{ ...tokens, ...style }} {...props} />;
+  };
 }
 
-export function Terrain({ style, ...props }: ComponentProps<typeof Parallax.Terrain>) {
-  return <Parallax.Terrain style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Exploded({ style, ...props }: ComponentProps<typeof Parallax.Exploded>) {
-  return <Parallax.Exploded style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Phosphor({ style, ...props }: ComponentProps<typeof Parallax.Phosphor>) {
-  return <Parallax.Phosphor style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Slow({ style, ...props }: ComponentProps<typeof Parallax.Slow>) {
-  return <Parallax.Slow style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Turntable({ style, ...props }: ComponentProps<typeof Parallax.Turntable>) {
-  return <Parallax.Turntable style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Keyboard({ style, ...props }: ComponentProps<typeof Parallax.Keyboard>) {
-  return <Parallax.Keyboard style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Elevator({ style, ...props }: ComponentProps<typeof Parallax.Elevator>) {
-  return <Parallax.Elevator style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Phone({ style, ...props }: ComponentProps<typeof Parallax.Phone>) {
-  return <Parallax.Phone style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Laptop({ style, ...props }: ComponentProps<typeof Parallax.Laptop>) {
-  return <Parallax.Laptop style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Terminal({ style, ...props }: ComponentProps<typeof Parallax.Terminal>) {
-  return <Parallax.Terminal style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Cabinet({ style, ...props }: ComponentProps<typeof Parallax.Cabinet>) {
-  return <Parallax.Cabinet style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Branches({ style, ...props }: ComponentProps<typeof Parallax.Branches>) {
-  return <Parallax.Branches style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Vault({ style, ...props }: ComponentProps<typeof Parallax.Vault>) {
-  return <Parallax.Vault style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Lockers({ style, ...props }: ComponentProps<typeof Parallax.Lockers>) {
-  return <Parallax.Lockers style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Padlock({ style, ...props }: ComponentProps<typeof Parallax.Padlock>) {
-  return <Parallax.Padlock style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Patch({ style, ...props }: ComponentProps<typeof Parallax.Patch>) {
-  return <Parallax.Patch style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Dish({ style, ...props }: ComponentProps<typeof Parallax.Dish>) {
-  return <Parallax.Dish style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Router({ style, ...props }: ComponentProps<typeof Parallax.Router>) {
-  return <Parallax.Router style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Hub({ style, ...props }: ComponentProps<typeof Parallax.Hub>) {
-  return <Parallax.Hub style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Relay({ style, ...props }: ComponentProps<typeof Parallax.Relay>) {
-  return <Parallax.Relay style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Settle({ style, ...props }: ComponentProps<typeof Parallax.Settle>) {
-  return <Parallax.Settle style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Format({ style, ...props }: ComponentProps<typeof Parallax.Format>) {
-  return <Parallax.Format style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Rebuild({ style, ...props }: ComponentProps<typeof Parallax.Rebuild>) {
-  return <Parallax.Rebuild style={{ ...tokens, ...style }} {...props} />;
-}
-
-export function Stack({ style, ...props }: ComponentProps<typeof Parallax.Stack>) {
-  return <Parallax.Stack style={{ ...tokens, ...style }} {...props} />;
-}
+export const Riffle = wrap("Riffle");
+export const Terrain = wrap("Terrain");
+export const Exploded = wrap("Exploded");
+export const Phosphor = wrap("Phosphor");
+export const Slow = wrap("Slow");
+export const Turntable = wrap("Turntable");
+export const Keyboard = wrap("Keyboard");
+export const Elevator = wrap("Elevator");
+export const Phone = wrap("Phone");
+export const Laptop = wrap("Laptop");
+export const Terminal = wrap("Terminal");
+export const Cabinet = wrap("Cabinet");
+export const Branches = wrap("Branches");
+export const Vault = wrap("Vault");
+export const Lockers = wrap("Lockers");
+export const Padlock = wrap("Padlock");
+export const Patch = wrap("Patch");
+export const Dish = wrap("Dish");
+export const Router = wrap("Router");
+export const Loupe = wrap("Loupe");
+export const Sieve = wrap("Sieve");
+export const Rail = wrap("Rail");
+export const Plug = wrap("Plug");
+export const Query = wrap("Query");
+export const Drawer = wrap("Drawer");
+export const Basket = wrap("Basket");
+export const Plot = wrap("Plot");
+export const Hub = wrap("Hub");
+export const Relay = wrap("Relay");
+export const Settle = wrap("Settle");
+export const Format = wrap("Format");
+export const Rebuild = wrap("Rebuild");
+export const Stack = wrap("Stack");
+export const Modal = wrap("Modal");
+export const Dropdown = wrap("Dropdown");
+export const Segmented = wrap("Segmented");
+export const Sheet = wrap("Sheet");
+export const Histogram = wrap("Histogram");
+export const TerrainV2 = wrap("TerrainV2");
+export const Sparkline = wrap("Sparkline");
+export const Funnel = wrap("Funnel");
+export const Storm = wrap("Storm");
+export const Geneva = wrap("Geneva");
+export const Pipeline = wrap("Pipeline");
+export const Cluster = wrap("Cluster");
+export const Sidings = wrap("Sidings");
+export const DeployLiftoff = wrap("DeployLiftoff");
+export const Clearance = wrap("Clearance");
+export const Hopper = wrap("Hopper");
+export const Inbox = wrap("Inbox");
+export const Diskette = wrap("Diskette");
+export const Burger = wrap("Burger");
+export const Cassette = wrap("Cassette");
+export const Macropad = wrap("Macropad");
+export const Watch = wrap("Watch");
+export const Lens = wrap("Lens");
+export const Cartridge = wrap("Cartridge");
+export const Espresso = wrap("Espresso");
+export const Sneaker = wrap("Sneaker");
+export const Accordion = wrap("Accordion");
+export const Toast = wrap("Toast");
+export const Breadcrumbs = wrap("Breadcrumbs");
+export const Gauge = wrap("Gauge");
+export const Heatmap = wrap("Heatmap");
+export const Compass = wrap("Compass");
+export const Diff = wrap("Diff");
+export const Cache = wrap("Cache");
+export const Cron = wrap("Cron");
+export const Keycard = wrap("Keycard");
+export const Firewall = wrap("Firewall");
+export const Prism = wrap("Prism");
+export const Switchboard = wrap("Switchboard");
+export const Mailbox = wrap("Mailbox");
+export const Bookcase = wrap("Bookcase");
+export const Filing = wrap("Filing");
+export const Scheduler = wrap("Scheduler");
+export const Migration = wrap("Migration");
+export const Ingest = wrap("Ingest");

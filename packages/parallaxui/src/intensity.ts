@@ -7,7 +7,7 @@
  * copy and its tests hold the two together.
  */
 
-export type FigureId = "riffle" | "terrain" | "exploded" | "phosphor" | "slow" | "turntable" | "keyboard" | "elevator" | "phone" | "laptop" | "terminal" | "cabinet" | "branches" | "vault" | "lockers" | "padlock" | "patch" | "dish" | "router" | "loupe" | "sieve" | "rail" | "plug" | "query" | "drawer" | "basket" | "plot" | "hub" | "relay" | "settle" | "format" | "rebuild" | "stack" | "modal" | "dropdown" | "segmented" | "sheet" | "histogram" | "terrainV2" | "sparkline" | "funnel" | "storm" | "geneva" | "pipeline" | "cluster" | "sidings" | "deployLiftoff" | "clearance" | "hopper";
+export type FigureId = "riffle" | "terrain" | "exploded" | "phosphor" | "slow" | "turntable" | "keyboard" | "elevator" | "phone" | "laptop" | "terminal" | "cabinet" | "branches" | "vault" | "lockers" | "padlock" | "patch" | "dish" | "router" | "loupe" | "sieve" | "rail" | "plug" | "query" | "drawer" | "basket" | "plot" | "hub" | "relay" | "settle" | "format" | "rebuild" | "stack" | "modal" | "dropdown" | "segmented" | "sheet" | "histogram" | "terrainV2" | "sparkline" | "funnel" | "storm" | "geneva" | "pipeline" | "cluster" | "sidings" | "deployLiftoff" | "clearance" | "hopper" | "inbox" | "diskette" | "burger" | "cassette" | "macropad" | "watch" | "lens" | "cartridge" | "espresso" | "sneaker" | "accordion" | "toast" | "breadcrumbs" | "gauge" | "heatmap" | "compass" | "diff" | "cache" | "cron" | "keycard" | "firewall" | "prism" | "switchboard" | "mailbox" | "bookcase" | "filing" | "scheduler" | "migration" | "ingest";
 
 /** Each figure's number at intensity 0, 0.5 and 1. Slow's falls: a slower clock is a stronger answer. */
 export const TABLE: Record<FigureId, readonly [number, number, number]> = {
@@ -60,6 +60,35 @@ export const TABLE: Record<FigureId, readonly [number, number, number]> = {
   deployLiftoff: [20, 30, 40], // altitude, viewBox units
   clearance: [1.5, 3, 5], // lift, viewBox units
   hopper: [12, 28, 45], // amplitude, viewBox units
+  inbox: [14, 24, 36], // lift, viewBox units
+  diskette: [10, 18, 26], // gap, viewBox units
+  burger: [6, 11, 15], // gap, viewBox units
+  cassette: [9, 16, 24], // gap, viewBox units
+  macropad: [8, 14, 20], // gap, viewBox units
+  watch: [7, 12, 18], // gap, viewBox units
+  lens: [8, 15, 22], // gap, viewBox units
+  cartridge: [8, 15, 22], // gap, viewBox units
+  espresso: [8, 14, 20], // gap, viewBox units
+  sneaker: [7, 12, 18], // gap, viewBox units
+  accordion: [0, 40, 85], // stagger, ms
+  toast: [10, 18, 28], // slide, viewBox units
+  breadcrumbs: [8, 15, 24], // lift, viewBox units
+  gauge: [150, 210, 240], // sweep, degrees
+  heatmap: [1.2, 2.2, 3.6], // radius, cells
+  compass: [50, 100, 180], // stiffness, spring units
+  diff: [8, 14, 22], // lift, viewBox units
+  cache: [20, 45, 90], // stagger, ms
+  cron: [0.5, 1.0, 2.0], // rate, × normal speed
+  keycard: [0.55, 0.85, 1.0], // depth, fraction of slot
+  firewall: [10, 16, 24], // lift, viewBox units
+  prism: [12, 22, 32], // spread, degrees
+  switchboard: [0, 40, 85], // stagger, ms
+  mailbox: [55, 80, 105], // opening, degrees
+  bookcase: [8, 16, 26], // rock, degrees
+  filing: [14, 24, 34], // pull, viewBox units
+  scheduler: [0.5, 1.0, 2.0], // speed, × normal speed
+  migration: [10, 18, 28], // lift, viewBox units
+  ingest: [10, 18, 28], // altitude, viewBox units
 };
 
 export const DEFAULT = 0.5;

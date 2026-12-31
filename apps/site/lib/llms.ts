@@ -74,7 +74,7 @@ export function llms(base: string): string {
     "", `- [More on /skills](${base}/skills): Interactive skill showcase and documentation`,
     "", "## Links", "",
     `- [Site](${base}): Parallax homepage`,
-    `- [Figures](${base}/figures): Interactive showcase of all 49 package figures`,
+    `- [Figures](${base}/figures): Interactive showcase of all ${FIGURES.length} package figures`,
     `- [Docs](${base}/docs): Install, options, API reference, and theme tokens`,
     `- [Skills](${base}/skills): Create custom figures from prompts or SVGs`,
     `- [Inspo](${base}/inspo): The design story behind Parallax`,

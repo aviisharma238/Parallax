@@ -1,6 +1,6 @@
 {
   "name": "parallax-ui",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Forty-nine isometric line figures that answer the pointer. Interactive Components. Motion. Depth. For React and for anything with a DOM.",
   "author": "Ayush Sharma <https://github.com/aviisharma238>",
   "license": "MIT",

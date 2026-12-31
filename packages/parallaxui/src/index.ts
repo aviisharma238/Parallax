@@ -1,25 +1,48 @@
 import { create, type Figure, type ParallaxOptions } from "./mount";
+import { mount as accordionEngine, TOUR as accordionTour } from "./figures/accordion";
 import { mount as basketEngine } from "./figures/basket";
+import { mount as bookcaseEngine, TOUR as bookcaseTour } from "./figures/bookcase";
 import { mount as branchesEngine } from "./figures/branches";
+import { mount as breadcrumbsEngine, TOUR as breadcrumbsTour } from "./figures/breadcrumbs";
+import { mount as burgerEngine, TOUR as burgerTour } from "./figures/burger";
 import { mount as cabinetEngine } from "./figures/cabinet";
+import { mount as cacheEngine, TOUR as cacheTour } from "./figures/cache";
+import { mount as cartridgeEngine, TOUR as cartridgeTour } from "./figures/cartridge";
+import { mount as cassetteEngine, TOUR as cassetteTour } from "./figures/cassette";
 import { mount as clearanceEngine, TOUR as clearanceTour } from "./figures/clearance";
 import { mount as clusterEngine, TOUR as clusterTour } from "./figures/cluster";
+import { mount as compassEngine, TOUR as compassTour } from "./figures/compass";
+import { mount as cronEngine, TOUR as cronTour } from "./figures/cron";
 import { mount as deployLiftoffEngine, TOUR as deployLiftoffTour } from "./figures/deploy-liftoff";
+import { mount as diffEngine, TOUR as diffTour } from "./figures/diff";
+import { mount as disketteEngine, TOUR as disketteTour } from "./figures/diskette";
 import { mount as dishEngine } from "./figures/dish";
 import { mount as drawerEngine } from "./figures/drawer";
 import { mount as dropdownEngine, TOUR as dropdownTour } from "./figures/dropdown";
 import { mount as elevatorEngine } from "./figures/elevator";
+import { mount as espressoEngine, TOUR as espressoTour } from "./figures/espresso";
 import { mount as explodedEngine } from "./figures/exploded";
+import { mount as filingEngine, TOUR as filingTour } from "./figures/filing";
+import { mount as firewallEngine, TOUR as firewallTour } from "./figures/firewall";
 import { mount as formatEngine } from "./figures/format";
 import { mount as funnelEngine, TOUR as funnelTour } from "./figures/funnel";
+import { mount as gaugeEngine, TOUR as gaugeTour } from "./figures/gauge";
 import { mount as genevaEngine, TOUR as genevaTour } from "./figures/geneva";
+import { mount as heatmapEngine, TOUR as heatmapTour } from "./figures/heatmap";
 import { mount as histogramEngine, TOUR as histogramTour } from "./figures/histogram";
 import { mount as hopperEngine, TOUR as hopperTour } from "./figures/hopper";
 import { mount as hubEngine } from "./figures/hub";
+import { mount as inboxEngine, TOUR as inboxTour } from "./figures/inbox";
+import { mount as ingestEngine, TOUR as ingestTour } from "./figures/ingest";
+import { mount as keycardEngine, TOUR as keycardTour } from "./figures/keycard";
 import { mount as keyboardEngine } from "./figures/keyboard";
 import { mount as laptopEngine } from "./figures/laptop";
+import { mount as lensEngine, TOUR as lensTour } from "./figures/lens";
 import { mount as lockersEngine } from "./figures/lockers";
 import { mount as loupeEngine } from "./figures/loupe";
+import { mount as macropadEngine, TOUR as macropadTour } from "./figures/macropad";
+import { mount as mailboxEngine, TOUR as mailboxTour } from "./figures/mailbox";
+import { mount as migrationEngine, TOUR as migrationTour } from "./figures/migration";
 import { mount as modalEngine, TOUR as modalTour } from "./figures/modal";
 import { mount as padlockEngine } from "./figures/padlock";
 import { mount as patchEngine } from "./figures/patch";
@@ -28,26 +51,32 @@ import { mount as phosphorEngine } from "./figures/phosphor";
 import { mount as pipelineEngine, TOUR as pipelineTour } from "./figures/pipeline";
 import { mount as plotEngine } from "./figures/plot";
 import { mount as plugEngine } from "./figures/plug";
+import { mount as prismEngine, TOUR as prismTour } from "./figures/prism";
 import { mount as queryEngine } from "./figures/query";
 import { mount as railEngine } from "./figures/rail";
 import { mount as rebuildEngine } from "./figures/rebuild";
 import { mount as relayEngine } from "./figures/relay";
 import { mount as riffleEngine } from "./figures/riffle";
 import { mount as routerEngine } from "./figures/router";
+import { mount as schedulerEngine, TOUR as schedulerTour } from "./figures/scheduler";
 import { mount as segmentedEngine, TOUR as segmentedTour } from "./figures/segmented";
 import { mount as settleEngine } from "./figures/settle";
 import { mount as sheetEngine, TOUR as sheetTour } from "./figures/sheet";
 import { mount as sidingsEngine, TOUR as sidingsTour } from "./figures/sidings";
 import { mount as sieveEngine } from "./figures/sieve";
 import { mount as slowEngine } from "./figures/slow";
+import { mount as sneakerEngine, TOUR as sneakerTour } from "./figures/sneaker";
 import { mount as sparklineEngine, TOUR as sparklineTour } from "./figures/sparkline";
 import { mount as stackEngine } from "./figures/stack";
 import { mount as stormEngine, TOUR as stormTour } from "./figures/storm";
+import { mount as switchboardEngine, TOUR as switchboardTour } from "./figures/switchboard";
 import { mount as terminalEngine } from "./figures/terminal";
 import { mount as terrainEngine } from "./figures/terrain";
 import { mount as terrainV2Engine, TOUR as terrainV2Tour } from "./figures/terrain-v2";
+import { mount as toastEngine, TOUR as toastTour } from "./figures/toast";
 import { mount as turntableEngine } from "./figures/turntable";
 import { mount as vaultEngine } from "./figures/vault";
+import { mount as watchEngine, TOUR as watchTour } from "./figures/watch";
 
 /**
  * parallax-ui — forty-nine isometric line figures that answer the pointer.
@@ -570,5 +599,324 @@ export function hopper(el: HTMLElement, options?: ParallaxOptions): Figure {
     rest: "rest",
     engine: hopperEngine,
     tour: hopperTour,
+  }, el, options);
+}
+
+/** Two stacked open desk letter trays with bare floors: the pointer lifts and tilts the upper tray to inspect either bare floor. `intensity` raises the lift. */
+export function inbox(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "inbox",
+    label: "Two stacked open desk letter trays with bare floors: the pointer lifts and tilts the upper tray to inspect either bare floor.",
+    rest: "rest",
+    engine: inboxEngine,
+    tour: inboxTour,
+  }, el, options);
+}
+
+/** An exploded 3.5-inch floppy disk in five layers with a sliding shutter and write-protect tab. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export function diskette(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "diskette",
+    label: "An exploded 3.5-inch floppy disk in five layers: bottom shell, lower liner, magnetic disk, upper liner, and top shell. Moving across scrubs the gap; moving down picks a layer.",
+    rest: "rest",
+    engine: disketteEngine,
+    tour: disketteTour,
+  }, el, options);
+}
+
+/** An exploded seven-layer burger: bottom bun, patty, cheese, onion and pickles, lettuce, tomato, and seeded top bun. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export function burger(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "burger",
+    label: "An exploded seven-layer burger: bottom bun, patty, cheese, onion and pickles, lettuce, tomato, and top bun. Moving across scrubs the gap; moving down picks a layer.",
+    rest: "rest",
+    engine: burgerEngine,
+    tour: burgerTour,
+  }, el, options);
+}
+
+/** An exploded compact audio cassette in five layers: bottom shell, lower liner, tape reels, upper liner, and top shell. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export function cassette(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "cassette",
+    label: "An exploded compact audio cassette in five layers: bottom shell, lower liner, tape reels, upper liner, and top shell. Moving across scrubs the gap; moving down picks a layer.",
+    rest: "rest",
+    engine: cassetteEngine,
+    tour: cassetteTour,
+  }, el, options);
+}
+
+/** An exploded single-key hardware module in five layers: enclosure, battery, switch plate, controller board, and top plate with cap screws. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export function macropad(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "macropad",
+    label: "An exploded single-key hardware module in five layers: enclosure, battery, switch plate, controller board, and top plate. Moving across scrubs the gap; moving down picks a layer.",
+    rest: "rest",
+    engine: macropadEngine,
+    tour: macropadTour,
+  }, el, options);
+}
+
+/** An exploded mechanical wristwatch in six layers. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export function watch(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "watch",
+    label: "An exploded mechanical wristwatch in six layers: caseback, rotor, movement, dial, hands, and bezel.",
+    rest: "rest",
+    engine: watchEngine,
+    tour: watchTour,
+  }, el, options);
+}
+
+/** An exploded prime camera lens in five layers with a six-blade iris aperture. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export function lens(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "lens",
+    label: "An exploded prime camera lens in five layers: mount, rear element, aperture, focus barrel, and front hood.",
+    rest: "rest",
+    engine: lensEngine,
+    tour: lensTour,
+  }, el, options);
+}
+
+/** An exploded game cartridge in five layers with PCB edge fingers and grip ridges. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export function cartridge(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "cartridge",
+    label: "An exploded game cartridge in five layers: back shell, board, retainer, front shell, and grip bar.",
+    rest: "rest",
+    engine: cartridgeEngine,
+    tour: cartridgeTour,
+  }, el, options);
+}
+
+/** An exploded espresso portafilter assembly in five layers. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export function espresso(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "espresso",
+    label: "An exploded espresso portafilter assembly in five layers: spout, portafilter, basket, puck, and group screen.",
+    rest: "rest",
+    engine: espressoEngine,
+    tour: espressoTour,
+  }, el, options);
+}
+
+/** An exploded athletic sneaker in five sculpted layers. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export function sneaker(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "sneaker",
+    label: "An exploded athletic sneaker in five layers: outsole, midsole, insole, upper, and tongue.",
+    rest: "rest",
+    engine: sneakerEngine,
+    tour: sneakerTour,
+  }, el, options);
+}
+
+/** Five pleated folio leaves in a spine trough: hovering opens a leaf while neighbours fold outward in staggered ripples. `intensity` widens the stagger. */
+export function accordion(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "accordion",
+    label: "Five pleated folio leaves in a spine trough: hovering opens a leaf while neighbours fold outward.",
+    rest: "rest",
+    engine: accordionEngine,
+    tour: accordionTour,
+  }, el, options);
+}
+
+/** Three notification plates cantilevered off a corner post: hovering slides a toast forward on its rail. `intensity` increases travel. */
+export function toast(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "toast",
+    label: "Three notification plates cantilevered off a corner post: hovering slides a card forward.",
+    rest: "rest",
+    engine: toastEngine,
+    tour: toastTour,
+  }, el, options);
+}
+
+/** Five stepped path tiles linked by dashed guides: hovering any step elevates its ancestor trail. `intensity` raises the elevation. */
+export function breadcrumbs(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "breadcrumbs",
+    label: "Five stepped path tiles: hovering any tile elevates it and its ancestor trail.",
+    rest: "rest",
+    engine: breadcrumbsEngine,
+    tour: breadcrumbsTour,
+  }, el, options);
+}
+
+/** A circular desk dial with twelve tick pips and a spring-damped needle tracking pointer angle. `intensity` widens the sweep range. */
+export function gauge(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "gauge",
+    label: "A circular desk dial with twelve tick pips and a spring-damped needle tracking the pointer.",
+    rest: "rest",
+    engine: gaugeEngine,
+    tour: gaugeTour,
+  }, el, options);
+}
+
+/** A six-by-eight tile matrix where cells depress on hover and leave decaying thermal imprints. `intensity` widens the radius. */
+export function heatmap(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "heatmap",
+    label: "A six-by-eight tile matrix where cells respond to proximity with decaying imprints.",
+    rest: "rest",
+    engine: heatmapEngine,
+    tour: heatmapTour,
+  }, el, options);
+}
+
+/** A gimballed compass rose with cardinal pips and a two-half pointer needle tracking the cursor bearing. `intensity` increases spring stiffness. */
+export function compass(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "compass",
+    label: "A gimballed compass rose inside a chamfered bezel whose needle tracks the cursor bearing.",
+    rest: "rest",
+    engine: compassEngine,
+    tour: compassTour,
+  }, el, options);
+}
+
+/** Twin parallel code plates comparing six line blocks: hovering lifts modified lines along z. `intensity` raises the lift. */
+export function diff(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "diff",
+    label: "Twin parallel code plates comparing six line blocks: hovering lifts changed lines.",
+    rest: "rest",
+    engine: diffEngine,
+    tour: diffTour,
+  }, el, options);
+}
+
+/** Eight slot blocks around a circular platter linked to a central hub: hovering promotes a slot with radial ripples. `intensity` widens the stagger. */
+export function cache(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "cache",
+    label: "Eight slot blocks around a circular platter: hovering promotes a slot with radial ripples.",
+    rest: "rest",
+    engine: cacheEngine,
+    tour: cacheTour,
+  }, el, options);
+}
+
+/** A twelve-tooth escapement wheel and rocking pawl indexing four task blocks. Hovering holds and inspects a tooth. `intensity` sets the tick rate. */
+export function cron(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "cron",
+    label: "A twelve-tooth escapement wheel and pawl indexing four task blocks.",
+    rest: "rest",
+    engine: cronEngine,
+    tour: cronTour,
+  }, el, options);
+}
+
+/** A slotted desktop badge reader with three LEDs and a hovering keycard that slides into the slot on approach. `intensity` sets seat depth. */
+export function keycard(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "keycard",
+    label: "A slotted badge reader and hovering keycard that seats into the slot on approach.",
+    rest: "rest",
+    engine: keycardEngine,
+    tour: keycardTour,
+  }, el, options);
+}
+
+/** Three staggered gate baffles over a pulse channel: hovering a gate lifts it open to let pulses pass. `intensity` increases gate lift. */
+export function firewall(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "firewall",
+    label: "Three staggered gate baffles over a pulse channel: hovering opens the gate.",
+    rest: "rest",
+    engine: firewallEngine,
+    tour: firewallTour,
+  }, el, options);
+}
+
+/** A chamfered optical prism splitting an incoming beam into three output channels: tilting sweeps the active beam. `intensity` widens dispersion. */
+export function prism(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "prism",
+    label: "A chamfered optical prism splitting an incoming beam into three output channels.",
+    rest: "rest",
+    engine: prismEngine,
+    tour: prismTour,
+  }, el, options);
+}
+
+/** A six-port vertical jack panel above weighted cords: hovering seats a plug in its jack with staggered ripples. `intensity` widens the stagger. */
+export function switchboard(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "switchboard",
+    label: "A six-port jack panel above weighted cords that lift to seat on hover.",
+    rest: "rest",
+    engine: switchboardEngine,
+    tour: switchboardTour,
+  }, el, options);
+}
+
+/** An empty desk postbox with a side flag and hinged front flap: hovering drops the flag and opens the bare chamber. `intensity` widens the opening. */
+export function mailbox(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "mailbox",
+    label: "An empty desk postbox whose flag drops and front flap opens to show an empty chamber.",
+    rest: "rest",
+    engine: mailboxEngine,
+    tour: mailboxTour,
+  }, el, options);
+}
+
+/** A three-shelf open cabinet with angled bookends on bare tiers: pointer height rocks a shelf's bookends apart. `intensity` increases rock angle. */
+export function bookcase(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "bookcase",
+    label: "A three-shelf open cabinet whose angled bookends rock apart to show bare shelves.",
+    rest: "rest",
+    engine: bookcaseEngine,
+    tour: bookcaseTour,
+  }, el, options);
+}
+
+/** An upright two-drawer filing cabinet on corner feet with label frames and wire pulls: pointer height picks a drawer to open and show its empty box. `intensity` pulls the drawer further out. */
+export function filing(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "filing",
+    label: "An upright two-drawer filing cabinet on corner feet: pointer height picks a drawer and shows its bare interior.",
+    rest: "rest",
+    engine: filingEngine,
+    tour: filingTour,
+  }, el, options);
+}
+
+/** A tall clock pedestal with dropper arm feeding square job blocks down a conveyor belt: hovering inspects a job or pauses at the clock. `intensity` sets the belt speed. */
+export function scheduler(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "scheduler",
+    label: "A clock pedestal and dropper arm feeding job blocks down a conveyor belt.",
+    rest: "rest",
+    engine: schedulerEngine,
+    tour: schedulerTour,
+  }, el, options);
+}
+
+/** Old and new table housings linked by a dashed track with a sliding record block and hovering schema stamp press. Pointer x scrubs the migration. `intensity` raises the stamp height. */
+export function migration(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "migration",
+    label: "Old and new table housings with a sliding record block and hovering schema stamp press.",
+    rest: "rest",
+    engine: migrationEngine,
+    tour: migrationTour,
+  }, el, options);
+}
+
+/** A wide storage chassis with front display window and three-lane intake chute: hovering drops cube blocks into the window in staggered order. `intensity` raises the hover altitude. */
+export function ingest(el: HTMLElement, options?: ParallaxOptions): Figure {
+  return create({
+    id: "ingest",
+    label: "A storage chassis with front display window and top intake chute accepting three cube blocks.",
+    rest: "rest",
+    engine: ingestEngine,
+    tour: ingestTour,
   }, el, options);
 }

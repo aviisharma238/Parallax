@@ -2,7 +2,7 @@ import {
   forwardRef, useCallback, useEffect, useLayoutEffect, useRef,
   type ComponentPropsWithoutRef, type ForwardRefExoticComponent, type RefAttributes,
 } from "react";
-import { basket, branches, cabinet, clearance, cluster, deployLiftoff, dish, drawer, dropdown, elevator, exploded, format, funnel, geneva, histogram, hopper, hub, keyboard, laptop, lockers, loupe, modal, padlock, patch, phone, phosphor, pipeline, plot, plug, query, rail, rebuild, relay, riffle, router, segmented, settle, sheet, sidings, sieve, slow, sparkline, stack, storm, terminal, terrain, terrainV2, turntable, vault, type Figure, type ParallaxOptions } from "./index";
+import { accordion, basket, bookcase, branches, breadcrumbs, burger, cabinet, cache, cartridge, cassette, clearance, cluster, compass, cron, deployLiftoff, diff, dish, diskette, drawer, dropdown, elevator, espresso, exploded, filing, firewall, format, funnel, gauge, geneva, heatmap, histogram, hopper, hub, inbox, ingest, keycard, keyboard, laptop, lens, lockers, loupe, macropad, mailbox, migration, modal, padlock, patch, phone, phosphor, pipeline, plot, plug, prism, query, rail, rebuild, relay, riffle, router, scheduler, segmented, settle, sheet, sidings, sieve, slow, sneaker, sparkline, stack, storm, switchboard, terminal, terrain, terrainV2, toast, turntable, vault, watch, type Figure, type ParallaxOptions } from "./index";
 
 /**
  * parallax-ui/react — the forty-nine figures as components.
@@ -136,3 +136,37 @@ export const Sidings = make("Sidings", sidings);
 export const DeployLiftoff = make("DeployLiftoff", deployLiftoff);
 export const Clearance = make("Clearance", clearance);
 export const Hopper = make("Hopper", hopper);
+/** Two stacked open desk letter trays with bare floors: the pointer lifts and tilts the upper tray to inspect either bare floor. `intensity` raises the lift. */
+export const Inbox = make("Inbox", inbox);
+/** An exploded 3.5-inch floppy disk in five layers with a sliding shutter and write-protect tab. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export const Diskette = make("Diskette", diskette);
+/** An exploded seven-layer burger: bottom bun, patty, cheese, onion and pickles, lettuce, tomato, and seeded top bun. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export const Burger = make("Burger", burger);
+/** An exploded compact audio cassette in five layers: bottom shell, lower liner, tape reels, upper liner, and top shell. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export const Cassette = make("Cassette", cassette);
+/** An exploded single-key hardware module in five layers: enclosure, battery, switch plate, controller board, and top plate with cap screws. Moving across scrubs the gap; moving down picks a layer. `intensity` opens the layers further. */
+export const Macropad = make("Macropad", macropad);
+export const Watch = make("Watch", watch);
+export const Lens = make("Lens", lens);
+export const Cartridge = make("Cartridge", cartridge);
+export const Espresso = make("Espresso", espresso);
+export const Sneaker = make("Sneaker", sneaker);
+export const Accordion = make("Accordion", accordion);
+export const Toast = make("Toast", toast);
+export const Breadcrumbs = make("Breadcrumbs", breadcrumbs);
+export const Gauge = make("Gauge", gauge);
+export const Heatmap = make("Heatmap", heatmap);
+export const Compass = make("Compass", compass);
+export const Diff = make("Diff", diff);
+export const Cache = make("Cache", cache);
+export const Cron = make("Cron", cron);
+export const Keycard = make("Keycard", keycard);
+export const Firewall = make("Firewall", firewall);
+export const Prism = make("Prism", prism);
+export const Switchboard = make("Switchboard", switchboard);
+export const Mailbox = make("Mailbox", mailbox);
+export const Bookcase = make("Bookcase", bookcase);
+export const Filing = make("Filing", filing);
+export const Scheduler = make("Scheduler", scheduler);
+export const Migration = make("Migration", migration);
+export const Ingest = make("Ingest", ingest);
